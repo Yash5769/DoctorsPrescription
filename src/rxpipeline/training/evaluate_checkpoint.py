@@ -20,10 +20,14 @@ from rxpipeline.preprocessing.word_recognition_dataset import (
 )
 from rxpipeline.models.text_recognizer import ConvNeXtCTCRecognizer
 from rxpipeline.eval.metrics import corpus_cer_wer
+from rxpipeline.training.checkpoint_utils import resolve_image_size
 
 
 def main(args):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    ckpt = torch.load(args.checkpoint_path, map_location=device)
+    resolve_image_size(args, ckpt)
 
     vocab = CTCVocab.load(args.vocab_path)
     records = load_manifest(args.manifest_path)
@@ -36,7 +40,6 @@ def main(args):
     loader = DataLoader(ds, batch_size=args.batch_size, shuffle=False, collate_fn=ctc_collate_fn)
 
     model = ConvNeXtCTCRecognizer(vocab_size=vocab.size).to(device)
-    ckpt = torch.load(args.checkpoint_path, map_location=device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
 
@@ -70,8 +73,8 @@ if __name__ == "__main__":
     parser.add_argument("--checkpoint_path", required=True)
     parser.add_argument("--split", choices=["train", "val", "test"], default="test")
     parser.add_argument("--batch_size", type=int, default=32)
-    parser.add_argument("--img_height", type=int, default=64)
-    parser.add_argument("--max_width", type=int, default=512)
+    parser.add_argument("--img_height", type=int, default=None, help="Defaults to the checkpoint's value.")
+    parser.add_argument("--max_width", type=int, default=None, help="Defaults to the checkpoint's value.")
     args = parser.parse_args()
 
     main(args)
