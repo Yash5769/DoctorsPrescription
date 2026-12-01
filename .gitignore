@@ -1,0 +1,10 @@
+data/
+experiments/
+.idea/
+__pycache__/
+*.pt
+*.ckpt
+*.pyc
+
+.venv/
+debug_samples/
