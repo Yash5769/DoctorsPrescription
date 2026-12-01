@@ -37,6 +37,7 @@ from rxpipeline.preprocessing.word_recognition_dataset import (
 )
 from rxpipeline.models.text_recognizer import ConvNeXtCTCRecognizer
 from rxpipeline.eval.metrics import corpus_cer_wer
+from rxpipeline.training.checkpoint_utils import resolve_image_size, load_best_val_cer
 
 
 def evaluate(model, loader, vocab, device):
@@ -64,6 +65,16 @@ def main(args):
 
     Path(args.checkpoint_dir).mkdir(parents=True, exist_ok=True)
     Path(args.vocab_path).parent.mkdir(parents=True, exist_ok=True)
+
+    # --- image size (resolved before the datasets are built) ---
+    ckpt = None
+    if args.resume_from:
+        print(f"Resuming from checkpoint: {args.resume_from}")
+        ckpt = torch.load(args.resume_from, map_location=device)
+        resolve_image_size(args, ckpt)
+    else:
+        args.img_height = 64 if args.img_height is None else args.img_height
+        args.max_width = 512 if args.max_width is None else args.max_width
 
     # --- vocab ---
     if os.path.exists(args.vocab_path):
@@ -97,9 +108,7 @@ def main(args):
     start_epoch = 1
     best_val_cer = float("inf")
 
-    if args.resume_from:
-        print(f"Resuming from checkpoint: {args.resume_from}")
-        ckpt = torch.load(args.resume_from, map_location=device)
+    if ckpt is not None:
         model.load_state_dict(ckpt["model_state_dict"])
         start_epoch = ckpt.get("epoch", 0) + 1
 
@@ -110,7 +119,8 @@ def main(args):
             print("  No optimizer state in this checkpoint (older format) — "
                   "optimizer starts fresh, model weights still resumed correctly.")
 
-        best_val_cer = ckpt.get("val_cer", float("inf"))
+        # taken from best.pt itself: epoch_N.pt may be older or lack a score
+        best_val_cer = load_best_val_cer(args.checkpoint_dir, device)
         print(f"  Resuming at epoch {start_epoch}, best_val_cer so far: {best_val_cer:.4f}")
 
         if start_epoch > args.epochs:
@@ -156,22 +166,20 @@ def main(args):
         print(f"== epoch {epoch} done. avg_train_loss={avg_loss:.4f} "
               f"val_cer={val_metrics['cer']:.4f} val_wer={val_metrics['wer']:.4f} ==")
 
-        ckpt_path = Path(args.checkpoint_dir) / f"epoch_{epoch}.pt"
-        torch.save({
+        checkpoint = {
             "model_state_dict": model.state_dict(),
             "optimizer_state_dict": optimizer.state_dict(),
             "epoch": epoch,
-        }, ckpt_path)
+            "val_cer": val_metrics["cer"],
+            "img_height": args.img_height,
+            "max_width": args.max_width,
+        }
+        torch.save(checkpoint, Path(args.checkpoint_dir) / f"epoch_{epoch}.pt")
 
         if val_metrics["cer"] < best_val_cer:
             best_val_cer = val_metrics["cer"]
             best_path = Path(args.checkpoint_dir) / "best.pt"
-            torch.save({
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": optimizer.state_dict(),
-                "epoch": epoch,
-                "val_cer": best_val_cer,
-            }, best_path)
+            torch.save(checkpoint, best_path)
             print(f"  -> new best (val_cer={best_val_cer:.4f}), saved to {best_path}")
 
     print(f"\nTraining complete. Best val CER: {best_val_cer:.4f}")
@@ -190,8 +198,10 @@ if __name__ == "__main__":
                          help="TOTAL target epoch count (not epochs-to-add when resuming)")
     parser.add_argument("--batch_size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=1e-4)
-    parser.add_argument("--img_height", type=int, default=64)
-    parser.add_argument("--max_width", type=int, default=512)
+    parser.add_argument("--img_height", type=int, default=None,
+                         help="Fresh run default: 64. When resuming, defaults to the checkpoint's value.")
+    parser.add_argument("--max_width", type=int, default=None,
+                         help="Fresh run default: 512. When resuming, defaults to the checkpoint's value.")
     parser.add_argument("--val_fraction", type=float, default=0.1)
     parser.add_argument("--num_workers", type=int, default=2)
     parser.add_argument("--log_every", type=int, default=20)
