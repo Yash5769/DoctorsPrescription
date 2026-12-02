@@ -1,0 +1,242 @@
+{
+  "python": "3.14.0",
+  "stride": 16,
+  "datasets": {
+    "RxHandBD": {
+      "counts": {
+        "train": 4017,
+        "val": 446,
+        "test": 1115
+      },
+      "square_images": 5577,
+      "total_images": 5578,
+      "test_infeasible": {
+        "H64_W512": 1023,
+        "H160_W1280": 34
+      },
+      "unique_train_labels": 1343,
+      "test_label_unseen": 585,
+      "test_label_unseen_casefold": 442,
+      "near_duplicates_test_vs_train": {
+        "0.99": {
+          "test_images": 0,
+          "with_same_label": 0
+        },
+        "0.95": {
+          "test_images": 0,
+          "with_same_label": 0
+        },
+        "0.9": {
+          "test_images": 0,
+          "with_same_label": 0
+        }
+      },
+      "closest_pairs": [
+        {
+          "similarity": 0.7888,
+          "test": "rxhandbd_test_P0692",
+          "test_label": "Neuroxen",
+          "train": "rxhandbd_train_P1147",
+          "train_label": "Newoxew"
+        },
+        {
+          "similarity": 0.7619,
+          "test": "rxhandbd_test_P1002",
+          "test_label": "Vildamet",
+          "train": "rxhandbd_train_P1843",
+          "train_label": "vildamef"
+        },
+        {
+          "similarity": 0.7515,
+          "test": "rxhandbd_test_P0164",
+          "test_label": "Xyflo",
+          "train": "rxhandbd_train_P2379",
+          "train_label": "Zo-mups"
+        },
+        {
+          "similarity": 0.7514,
+          "test": "rxhandbd_test_P1113",
+          "test_label": "neuroxen",
+          "train": "rxhandbd_train_P2045",
+          "train_label": "Neuroxen"
+        },
+        {
+          "similarity": 0.7467,
+          "test": "rxhandbd_test_P0210",
+          "test_label": "Nexum Mups 20",
+          "train": "rxhandbd_train_P5023",
+          "train_label": "nexe mups"
+        },
+        {
+          "similarity": 0.7442,
+          "test": "rxhandbd_test_P0697",
+          "test_label": "Neuroxen",
+          "train": "rxhandbd_train_P2059",
+          "train_label": "Neuroxen"
+        },
+        {
+          "similarity": 0.7424,
+          "test": "rxhandbd_test_P0607",
+          "test_label": "Dexter",
+          "train": "rxhandbd_train_P1293",
+          "train_label": "Dexter"
+        },
+        {
+          "similarity": 0.7423,
+          "test": "rxhandbd_test_P1083",
+          "test_label": "neuroxen",
+          "train": "rxhandbd_train_P1917",
+          "train_label": "Neuroxen"
+        },
+        {
+          "similarity": 0.7414,
+          "test": "rxhandbd_test_P0217",
+          "test_label": "Methomol",
+          "train": "rxhandbd_train_P4508",
+          "train_label": "matima"
+        },
+        {
+          "similarity": 0.7365,
+          "test": "rxhandbd_test_P0980",
+          "test_label": "Zovia",
+          "train": "rxhandbd_train_P1834",
+          "train_label": "Algin"
+        },
+        {
+          "similarity": 0.7354,
+          "test": "rxhandbd_test_P0847",
+          "test_label": "Nexum",
+          "train": "rxhandbd_train_P2318",
+          "train_label": "Nexum"
+        },
+        {
+          "similarity": 0.735,
+          "test": "rxhandbd_test_P0613",
+          "test_label": "Fenadin",
+          "train": "rxhandbd_train_P1891",
+          "train_label": "Fenafir"
+        }
+      ]
+    },
+    "DoctorPrescriptionBD": {
+      "counts": {
+        "train": 2903,
+        "val": 756,
+        "test": 747
+      },
+      "square_images": 0,
+      "total_images": 4406,
+      "test_infeasible": {
+        "H64_W512": 4,
+        "H160_W1280": 0
+      },
+      "unique_train_labels": 78,
+      "test_label_unseen": 0,
+      "test_label_unseen_casefold": 0,
+      "near_duplicates_test_vs_train": {
+        "0.99": {
+          "test_images": 4,
+          "with_same_label": 4
+        },
+        "0.95": {
+          "test_images": 9,
+          "with_same_label": 8
+        },
+        "0.9": {
+          "test_images": 10,
+          "with_same_label": 9
+        }
+      },
+      "closest_pairs": [
+        {
+          "similarity": 0.9971,
+          "test": "doctorbd_test_724",
+          "test_label": "Tamen",
+          "train": "doctorbd_train_2900",
+          "train_label": "Tamen"
+        },
+        {
+          "similarity": 0.9958,
+          "test": "doctorbd_test_414",
+          "test_label": "Ketozol",
+          "train": "doctorbd_train_1647",
+          "train_label": "Ketozol"
+        },
+        {
+          "similarity": 0.9911,
+          "test": "doctorbd_test_206",
+          "test_label": "Dancel",
+          "train": "doctorbd_train_803",
+          "train_label": "Dancel"
+        },
+        {
+          "similarity": 0.9907,
+          "test": "doctorbd_test_744",
+          "test_label": "Tridosil",
+          "train": "doctorbd_train_2962",
+          "train_label": "Tridosil"
+        },
+        {
+          "similarity": 0.9883,
+          "test": "doctorbd_test_534",
+          "test_label": "Montex",
+          "train": "doctorbd_train_2121",
+          "train_label": "Montex"
+        },
+        {
+          "similarity": 0.987,
+          "test": "doctorbd_test_464",
+          "test_label": "Maxima",
+          "train": "doctorbd_train_1878",
+          "train_label": "Maxima"
+        },
+        {
+          "similarity": 0.9841,
+          "test": "doctorbd_test_375",
+          "test_label": "Flugal",
+          "train": "doctorbd_train_2527",
+          "train_label": "Progut"
+        },
+        {
+          "similarity": 0.9729,
+          "test": "doctorbd_test_424",
+          "test_label": "Leptic",
+          "train": "doctorbd_train_1682",
+          "train_label": "Leptic"
+        },
+        {
+          "similarity": 0.9682,
+          "test": "doctorbd_test_454",
+          "test_label": "M-Kast",
+          "train": "doctorbd_train_1805",
+          "train_label": "M-Kast"
+        },
+        {
+          "similarity": 0.9027,
+          "test": "doctorbd_test_77",
+          "test_label": "Azyth",
+          "train": "doctorbd_train_300",
+          "train_label": "Azyth"
+        },
+        {
+          "similarity": 0.8996,
+          "test": "doctorbd_test_611",
+          "test_label": "Omastin",
+          "train": "doctorbd_train_2443",
+          "train_label": "Omastin"
+        },
+        {
+          "similarity": 0.8765,
+          "test": "doctorbd_test_612",
+          "test_label": "Omastin",
+          "train": "doctorbd_train_2464",
+          "train_label": "Omastin"
+        }
+      ]
+    }
+  },
+  "all": {
+    "unique_labels": 1813,
+    "labels_seen_once": 1122
+  }
+}

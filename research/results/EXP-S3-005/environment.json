@@ -1,0 +1,36 @@
+{
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "torch": "2.14.1+cu130",
+  "cuda_runtime": "13.0",
+  "cudnn": 92400,
+  "device": "cuda",
+  "numpy": "2.5.5",
+  "gpu": "NVIDIA GeForce RTX 3070",
+  "gpu_memory_gb": 8.59,
+  "code_sha256": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "augment.py": "5bc7254dbb21164a4bb48c5d964439e63844957de81ef76a8d7c2a6dc98a8860",
+    "evaluate.py": "aeaf97efebf98e811cfe414f19ee31365255a5512ad227f30486111de5845279",
+    "iam.py": "ed2f167603daacda25f9c56055ead7f597c26f4cf5b7c309c8dca276b0d2b826",
+    "model.py": "47c54a80fbdbc2df20ed47a2730da7475dc228e2423699af24d9175121966023",
+    "preprocess.py": "6018909653f19e2e1647243892c913565a78003bfe8479475df23a3e8476d104",
+    "train.py": "752edd40acae1526d3f27f8aa23f78f3d096ebc1afb2649002166d1fc498cd2c"
+  },
+  "git": {
+    "commit": "e60de280d98a322bead1b96481f834fe492fea1f",
+    "dirty": true
+  },
+  "parameters": 7322240,
+  "train_lines": 6482,
+  "val_lines": 976,
+  "vocab_size": 80,
+  "train_lines_too_short_for_ctc": 3,
+  "split_sha256": {
+    "train_ids": "ca5580e4eb38ef81eea22b452251e203a952fee66c0ec6e4cf8ed7f4554266f7",
+    "val_ids": "22e2fe2416c6dfbcf02048443d9f3599bf579a7c9e6958ace86ccde808868773"
+  },
+  "overrides": [
+    "train.epochs=3"
+  ]
+}

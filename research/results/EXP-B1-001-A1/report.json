@@ -1,0 +1,367 @@
+{
+  "lines": 976,
+  "reference_chars": 40661,
+  "edits": 1641,
+  "cer": 0.0404,
+  "edit_types": {
+    "S": 1144,
+    "I": 207,
+    "D": 290
+  },
+  "edit_type_share": {
+    "S": 0.697,
+    "I": 0.126,
+    "D": 0.177
+  },
+  "line_accuracy": 0.3186,
+  "lines_with_1_edit": 266,
+  "lines_with_2_edits": 164,
+  "lines_with_5_or_more_edits": 87,
+  "cer_variants_after_normalising": {
+    "as_is": 0.0404,
+    "ignore_case": 0.0391,
+    "ignore_spaces": 0.0435,
+    "ignore_case_and_spaces": 0.0419,
+    "letters_only_case_folded": 0.04
+  },
+  "error_kinds": {
+    "sub:lower": 866,
+    "del:lower": 159,
+    "ins:lower": 122,
+    "sub:upper": 93,
+    "sub:punctuation": 80,
+    "del:space": 68,
+    "case_only_substitution": 51,
+    "del:punctuation": 51,
+    "ins:space": 49,
+    "sub:digit": 30,
+    "sub:space": 24,
+    "ins:punctuation": 20,
+    "ins:upper": 14,
+    "del:upper": 11,
+    "ins:digit": 2,
+    "del:digit": 1
+  },
+  "top_substitutions": [
+    {
+      "ref": "a",
+      "hyp": "o",
+      "count": 48
+    },
+    {
+      "ref": "r",
+      "hyp": "s",
+      "count": 29
+    },
+    {
+      "ref": "e",
+      "hyp": "o",
+      "count": 27
+    },
+    {
+      "ref": "v",
+      "hyp": "r",
+      "count": 26
+    },
+    {
+      "ref": "u",
+      "hyp": "n",
+      "count": 26
+    },
+    {
+      "ref": "e",
+      "hyp": "i",
+      "count": 25
+    },
+    {
+      "ref": "o",
+      "hyp": "a",
+      "count": 24
+    },
+    {
+      "ref": "r",
+      "hyp": "n",
+      "count": 23
+    },
+    {
+      "ref": "e",
+      "hyp": "a",
+      "count": 18
+    },
+    {
+      "ref": "a",
+      "hyp": "u",
+      "count": 18
+    },
+    {
+      "ref": "l",
+      "hyp": "t",
+      "count": 16
+    },
+    {
+      "ref": "u",
+      "hyp": "a",
+      "count": 16
+    },
+    {
+      "ref": "k",
+      "hyp": "h",
+      "count": 15
+    },
+    {
+      "ref": "\"",
+      "hyp": "'",
+      "count": 15
+    },
+    {
+      "ref": "m",
+      "hyp": "n",
+      "count": 14
+    }
+  ],
+  "top_deletions": [
+    {
+      "char": " ",
+      "count": 68
+    },
+    {
+      "char": ".",
+      "count": 28
+    },
+    {
+      "char": "e",
+      "count": 27
+    },
+    {
+      "char": "r",
+      "count": 23
+    },
+    {
+      "char": "o",
+      "count": 16
+    },
+    {
+      "char": "s",
+      "count": 11
+    },
+    {
+      "char": "t",
+      "count": 11
+    },
+    {
+      "char": "u",
+      "count": 11
+    }
+  ],
+  "top_insertions": [
+    {
+      "char": " ",
+      "count": 49
+    },
+    {
+      "char": "e",
+      "count": 23
+    },
+    {
+      "char": "i",
+      "count": 12
+    },
+    {
+      "char": "r",
+      "count": 12
+    },
+    {
+      "char": "s",
+      "count": 11
+    },
+    {
+      "char": "n",
+      "count": 10
+    },
+    {
+      "char": "I",
+      "count": 9
+    },
+    {
+      "char": "t",
+      "count": 9
+    }
+  ],
+  "cer_by_reference_length": {
+    "36-50": {
+      "lines": 639,
+      "cer": 0.0395
+    },
+    "<=20": {
+      "lines": 43,
+      "cer": 0.0682
+    },
+    "21-35": {
+      "lines": 139,
+      "cer": 0.0452
+    },
+    ">50": {
+      "lines": 155,
+      "cer": 0.039
+    }
+  },
+  "writers": 56,
+  "writer_cer": {
+    "min": 0.0029,
+    "median": 0.0403,
+    "max": 0.1277,
+    "worst_5": [
+      [
+        "611",
+        0.1277
+      ],
+      [
+        "544",
+        0.1184
+      ],
+      [
+        "182",
+        0.1019
+      ],
+      [
+        "612",
+        0.0883
+      ],
+      [
+        "317",
+        0.0833
+      ]
+    ]
+  },
+  "cer_95pct_interval_over_writers": [
+    0.0327,
+    0.0506
+  ],
+  "most_common_word_errors_same_word_count": [
+    {
+      "ref": "\"I",
+      "hyp": "I",
+      "count": 3
+    },
+    {
+      "ref": "be",
+      "hyp": "he",
+      "count": 3
+    },
+    {
+      "ref": "between",
+      "hyp": "betueen",
+      "count": 2
+    },
+    {
+      "ref": "for",
+      "hyp": "For",
+      "count": 2
+    },
+    {
+      "ref": "join",
+      "hyp": "soin",
+      "count": 2
+    },
+    {
+      "ref": "same",
+      "hyp": "some",
+      "count": 2
+    },
+    {
+      "ref": "had",
+      "hyp": "hat",
+      "count": 2
+    },
+    {
+      "ref": "there",
+      "hyp": "thire",
+      "count": 2
+    },
+    {
+      "ref": "already",
+      "hyp": "alveady",
+      "count": 2
+    },
+    {
+      "ref": "fifty",
+      "hyp": "fitty",
+      "count": 2
+    },
+    {
+      "ref": "She",
+      "hyp": "she",
+      "count": 2
+    },
+    {
+      "ref": "officer",
+      "hyp": "efficer",
+      "count": 2
+    },
+    {
+      "ref": "it?\"",
+      "hyp": "it?'",
+      "count": 2
+    },
+    {
+      "ref": "us",
+      "hyp": "as",
+      "count": 2
+    },
+    {
+      "ref": "\"You",
+      "hyp": "'You",
+      "count": 2
+    }
+  ],
+  "worst_lines": [
+    {
+      "id": "m02-083-11",
+      "ref": "of the O.G.O. contingent in the Panama region,",
+      "hyp": "of the O.F.0. ceatinsent in the Penepe vesien",
+      "edits": 13
+    },
+    {
+      "id": "m04-000-01",
+      "ref": "single-decker Welsh bus could have got",
+      "hyp": "singlo-dooke. Welsh bus could have yot itself",
+      "edits": 12
+    },
+    {
+      "id": "d03-112-01",
+      "ref": "VINEYARDS (1 Kings 4.25; S. of Sol. 8.11).",
+      "hyp": "ViNENARDS (AHings 4.25; 8 of 1ol. 3.1N)",
+      "edits": 11
+    },
+    {
+      "id": "m04-164-05",
+      "ref": "sir. It said Llangrwl.\" Llewelyn Jones sat",
+      "hyp": "Sir. It simply said Llangrul.\" Llewelign Jones sat",
+      "edits": 11
+    },
+    {
+      "id": "m04-000-02",
+      "ref": "itself into orbit. Shooting up over the pass a bit",
+      "hyp": "into oubit. Shooting up ovis the pass a bit",
+      "edits": 10
+    },
+    {
+      "id": "m04-007-07",
+      "ref": "and Miss Ethel Yates, hikers from",
+      "hyp": "and #st. Miss Ethal Yaters, hilios from",
+      "edits": 10
+    },
+    {
+      "id": "m01-090-04",
+      "ref": "breakfast. It was a beautiful day, as firsts-of-June",
+      "hyp": "breatrfurl. It was a beantiful day, as firsis-of Jue",
+      "edits": 9
+    },
+    {
+      "id": "m02-106-06",
+      "ref": "circles, Harry had the feeling that Moke (or what",
+      "hyp": "cindes, Hanry had the feefing that Make Cor whaten",
+      "edits": 9
+    }
+  ]
+}

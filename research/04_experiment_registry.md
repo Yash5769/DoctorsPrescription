@@ -1,0 +1,149 @@
+# Experiment registry
+
+Every run gets an ID, including failed ones. Entries are appended, never rewritten.
+
+## EXP-000: existing ConvNeXt-BiLSTM-CTC (retrospective)
+Trained before this log existed; evaluated 2026-12-01.
+
+| Item | Value |
+|---|---|
+| Data | RxHandBD + Doctor's BD, `manifest.jsonl`; train 6,920 / val 1,202 / test 1,862 |
+| Model | ImageNet ConvNeXt-Tiny to stage 3 (stride 16), 2-layer BiLSTM (256), CTC, greedy |
+| Settings | From saved PyCharm configuration: H160, W1280, batch 32, AdamW 1e-4, 120 epochs. Whether they held for the whole run is **unrecorded** |
+| Augmentation | autocontrast with probability 0.3 |
+| Training/validation loss history | **not saved** |
+| Hardware | PyTorch build installed at audit time is CPU-only; hardware actually used is unrecorded |
+| Checkpoint | `experiments/stage2_word_recognition/checkpoints/best.pt`, epoch 108 (not in git) |
+
+| Subset | CER | WER | Exact |
+|---|---|---|---|
+| Validation, all | 0.1650 | 0.4014 | – |
+| Test, all (1,862) | 0.3365 | 0.6640 | 35.8% |
+| Test, RxHandBD (1,115) | 0.4917 | – | 6.9% |
+| Test, Doctor's BD (747) | 0.0959 | – | 78.8% |
+
+Single seed, no intervals. Test set has been inspected, so treat as exploratory only.
+
+### Failed or misleading runs
+- **EXP-000a:** same checkpoint at script defaults H64 / W512: val CER 0.5178, test 0.6457. Cause: evaluation size differed from training.
+- **EXP-000b:** validation subset (every 4th sample), CER by size: 48 → 0.7226; 64 → 0.5183; 96 → 0.2681; 128 → 0.1961. At 64, batch size 1 gave 0.5558 versus 0.5183 at 32: padding changes predictions.
+
+## EXP-B1-001: first full B1 baseline (started 2026-12-02)
+Recorded before the run, so the plan cannot drift to fit the result.
+
+| Item | Setting |
+|---|---|
+| Question | How well does B1 generalise to unseen writers on IAM (Aachen split) with a plain 100-epoch schedule? |
+| Command | `python -m rxpipeline.htr.train --config configs/htr/b1_iam.toml --exp_id EXP-B1-001 --set train.save_every=25` |
+| Data | Aachen train 6,482 / validation 976 lines; XML labels; no preprocessing options; height 64, width cap 1,600 |
+| Model | B1, 7.32 M parameters, 3-layer BiLSTM (256), CTC shortcut weight 0.1, dropout 0.2 |
+| Optimisation | AdamW, learning rate 1e-3 and weight decay 5e-5; steps down by 10× at epochs 50 and 75; batch 16; gradient clip 5; no mixed precision |
+| Augmentation | Rotation ±1°, shear ±0.3, vertical scale 0.9–1.1, brightness, contrast, gamma, stroke thickness (probability 0.5) |
+| Reproducibility | Seed 1; deterministic mode; CTC loss on the CPU |
+| Selection | Best epoch by validation CER only |
+| Expected | Not a target. For orientation, compact CTC models in the literature reach about 4.6–4.7% test CER with longer schedules; a 100-epoch run may fall short, and a shortfall is a finding, not a failure |
+| Test set | Not touched by this run; evaluated once, afterwards, with explicit confirmation |
+| Single seed | One run is not enough for a comparison claim; seed spread comes in Stage 5 |
+
+### Result (validation set only; finished 2026-12-02)
+- **Best epoch 94:** CER **4.04%**, WER **17.03%**, exact lines **31.9%** (976 lines). Final epoch 100: CER 4.09%, WER 17.28%. Training loss fell from 3.19 to 0.043 while validation loss stayed at 0.24–0.25 after epoch 25, so the model fits the training writers much better than new ones; CER kept improving slowly, mainly after each learning-rate drop (epoch 50: 4.96%, epoch 60: 4.26%, epoch 75: 4.15%).
+- **Interruption:** the process was killed from outside after epoch 18 (no error in the log). Resumed from `last.pt` at epoch 19 with the same settings; resume exactness had been tested (EXP-S3-006/007). `summary.json` reports 6,007 s for the resumed part only (epochs 19–100, mean 74 s per epoch).
+- **Cannot compare with published figures yet:** those are test-set results; this is validation, and no test evaluation has been run.
+- Files: `research/results/EXP-B1-001/` (config, environment, metrics, validation predictions), checkpoints and console log in `runs/EXP-B1-001/` (not in git).
+
+### EXP-B1-001-A1: error analysis on validation (`error_analysis.py`)
+| Measure | Value |
+|---|---|
+| Edits (substitutions / deletions / insertions) | 1,641 = 69.7% / 17.7% / 12.6% |
+| CER 95% interval, resampling the 56 writers | 3.27% – 5.06% |
+| Per-writer CER (min / median / max) | 0.3% / 4.0% / 12.8% |
+| CER ignoring case | 3.91% (case-only substitutions are 51 of 1,641 edits) |
+| Space errors (deleted + inserted + substituted) | 141 edits (8.6%) |
+| Punctuation errors | 151 edits (9.2%); apostrophe for quotation mark 15 times |
+| Most frequent letter confusions | a→o 48, r→s 29, e→o 27, v→r 26, u→n 26, e→i 25, o→a 24 |
+| CER by reference length | up to 20 characters 6.8% (43 lines); 21–35: 4.5%; 36–50: 4.0%; over 50: 3.9% |
+| Lines with exactly 1 / 2 / 5 or more edits | 266 / 164 / 87 of 976 |
+
+Reading: most errors are genuine look-alike letter confusions (a/o, r/s, e/o, u/n), not formatting. Long lines are not harder, so the earlier concern about length does not apply to B1. Writers matter: the worst writers (611, 544, 182) have CER of 10–13%.
+
+### EXP-B1-001-A2: errors by IAM segmentation flag (`error_by_segmentation.py`)
+| Flag | Lines | CER | Exact lines |
+|---|---|---|---|
+| ok | 840 | 3.75% | 34.1% |
+| err | 136 | 5.71% | 18.4% |
+
+The 14% of lines flagged `err` produce 20% of all edits, and 10 of the 40 worst lines are `err` lines. Some of the worst lines (for example `m04-000-01`, `m04-164-05`) show the model reading words the label does not contain, which suggests the image crop and the label disagree. This is label or segmentation noise to be reviewed, not a model failure; I have not yet looked at those images, so it is a hypothesis.
+
+## Stage 3 experiments (2026-12-02)
+Code in `src/rxpipeline/htr/`; design and reasoning in [06_baseline_design.md](06_baseline_design.md). Outputs in `research/results/<ID>/` (config, environment, per-epoch metrics, summary, validation predictions); checkpoints stay in `runs/<ID>/` (not in git). All runs: environment `doctors-gpu`, seed 1 unless stated.
+
+| ID | Purpose | Config | Result |
+|---|---|---|---|
+| EXP-A003 | Compare `lines.txt` and XML labels | script `verify_iam_labels.py` | 8,891 of 13,353 lines differ as text; recorded as first run |
+| EXP-A003b | Same, ignoring spacing and quote encoding | same script, extended | **0 differences**; writers and segmentation flags agree; 929 XML lines use an escaped quote; 8,527 `lines.txt` lines have a space before punctuation. Only 3 test lines repeat a training sentence exactly |
+| EXP-A004 | Measure preprocessing options (600 train lines, seed 0) | `preprocess_report.py` | Background median 254.3 (mean); Otsu threshold 173 (mean); skew estimates median 0°, 5th to 95th percentile −0.5° to 0.5°; black-pixel fraction none 0.066, stretch 0.083, median 0.065, binarize 0.092, deskew 0.065 |
+| EXP-S3-001 | Memorise 100 lines | `b1_overfit100.toml`, CTC on GPU, no augmentation, 120 epochs | CER 0.00023, WER 0.0013, 99% exact; 161 s. Gate passed |
+| EXP-S3-002 | Repeat of 001, same seed | same | **0 of 120 epochs identical**; first difference at epoch 1; max train-loss difference 0.19; final CER equal (0.00023) but weights differ. Cause: GPU CTC backward is non-deterministic (PyTorch warned). Failed repeatability |
+| EXP-S3-003 | Memorise 100 lines, CTC on CPU | `ctc_on_cpu = true` | CER 0.00023, 99% exact; 152.6 s |
+| EXP-S3-004 | Repeat of 003 | same | **120 of 120 epochs identical**; identical best checkpoint hash. Gate passed |
+| EXP-S3-005 | Pilot, full training set, 3 epochs | `b1_iam.toml`, `epochs = 3`, augmentation on | Validation CER 0.488 / 0.271 / 0.254 (epochs 1 / 2 / 3), WER 0.688 after epoch 3; 62 s per epoch. Schedule artefact: learning rate dropped to 1e-4 then 1e-5 inside 3 epochs. Not a performance result |
+| EXP-S3-006 | Reference for resume test | overfit config, augmentation on, 4 epochs | – |
+| EXP-S3-007 | Stop after 2 epochs, resume to 4 | same, `--resume` | Identical to 006 in all logged fields. Gate passed. (A first draft of the resume code failed on GPU because generator states were reloaded onto the GPU; fixed before this run.) |
+
+Test-split evaluation: none performed. No new results on the Aachen test set exist yet.
+
+## EXP-E001: GPU environment check (2026-12-02)
+Environment `doctors-gpu` (see research log). Same command and settings as EXP-000 on validation, at 160 / 1280:
+CER 0.1650, WER 0.4014, identical to the CPU result to four decimals. Single run; shows the GPU environment loads the old checkpoint correctly, not that training is reproducible.
+
+## EXP-A002: IAM exploratory analysis (2026-12-02)
+Command: `python -I research/scripts/eda_iam.py --iam data/raw/iam --out research/results/EXP-A002 --splits_out research/splits`
+Outputs: `research/results/EXP-A002/report.json`; split line IDs in `research/splits/` (Aachen and official).
+No training. Python 3.14.0, standard library only.
+
+Aachen splits, per line:
+
+| | Train | Validation | Test |
+|---|---|---|---|
+| Characters per line, median (5th–95th) | 43 (26–60) | 43 (23–59) | 43 (25–59) |
+| Words per line, median | 8 | 9 | 9 |
+| Image width px, median | 1,754 | 1,746 | 1,770 |
+| Image height px, median (5th–95th) | 119 (75–183) | 115 (71–163) | 128 (78–191) |
+| Width / height, median | 14.3 | 15.1 | 13.4 |
+
+Character set: 79 symbols in train; every test character appears in train; six characters occur fewer than 20 times (`Z`, `*`, `Q`, `X`, `/`, `+`).
+Test words absent from the train vocabulary: **15.5%**. Plain CTC without a language model must spell these from characters alone.
+
+CTC feasibility (lines whose own scaled width gives too few time steps, train / validation / test; train = 6,482 lines):
+
+| Height, stride | Train | Validation | Test |
+|---|---|---|---|
+| 64, 16 | **1,171** | 133 | 545 |
+| 96, 16 | 50 | 1 | 49 |
+| 128, 16 | 3 | 0 | 6 |
+| 64, 8 | 3 | 0 | 6 |
+| any height, 4 | 0 | 0 | 0 |
+
+At height 128 a typical line is about 1,800 px wide: 5,693 of 6,482 train lines exceed a 1,280 px cap, so a width cap would squash most lines.
+
+Consequences for Stage 3 design: (1) height 64 with stride 16 is unsuitable for lines; (2) the width cap and image height must be chosen together; (3) the 787 `err` train lines need a decision (keep for fidelity to published numbers, check separately).
+Not yet done: label noise review, ink and noise statistics, skew estimates, per-writer line counts.
+
+## EXP-A001: dataset audit (2026-12-02)
+Command: `python research/scripts/audit_word_data.py --out research/results/EXP-A001`
+Output: `research/results/EXP-A001/report.json`. Summary in the dataset register.
+
+Observation to test (not yet shown to be the cause): RxHandBD's square crops give few time steps, which may explain part of its weak score. Planned EXP-001: rerun with the aspect-preserving original if it exists, same split and settings.
+
+## EXP-B1-001-T: single test evaluation (2026-12-02)
+Run once, after training and validation analysis, with nothing changed: `python -m rxpipeline.htr.evaluate --run runs/EXP-B1-001 --split test --confirm_final` (best.pt, epoch 94, Aachen test, 2,915 lines). Logged in `test_evaluations.jsonl`; predictions in `research/results/EXP-B1-001/`.
+
+| Measure | Validation | Test |
+|---|---|---|
+| CER | 4.04% | **6.63%** (95% interval over writers 5.59%–7.81%) |
+| WER | 17.03% | 23.83% |
+| Exact lines | 31.9% | 25.0% |
+
+Descriptive analysis (`EXP-B1-001-T1`, no decisions taken from it): edits 67.5% substitutions / 21.8% deletions / 10.7% insertions; per-writer CER median 5.1%, max 49.3% (writer 618; then 545 at 32%, 561 at 26%); CER by length: up to 20 chars 9.1%, 21–35 6.9%, 36–50 5.9%, over 50 8.3%; ignoring case 6.38%; top confusions a→o 196, o→a 138, r→s 107, s→r 97, u→n 91, t→l 90.
+
+**Stage 4 gate: not met.** The gate asks for test CER within about 1 point of 4.62%; ours is about 2.0 points above. Single seed, 100-epoch schedule, own line preparation (height 64, no word-box crops). Possible reasons, **untested**: shorter schedule than published work; the test set has a few very hard writers (618 at 49% CER) and the validation set has none that bad, so validation was optimistic; the earlier test-width feasibility finding (more wide lines in test); no language model. None of these is claimed as the cause. Test results are not used to choose anything; further changes are judged on validation only, and this test result is now spent for B1 as configured.

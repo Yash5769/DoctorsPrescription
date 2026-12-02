@@ -1,0 +1,99 @@
+{
+  "lines_txt": 13353,
+  "lines_xml": 13353,
+  "ids_only_in_lines_txt": 0,
+  "ids_only_in_xml": 0,
+  "writer_mismatch_forms": [],
+  "writer_mismatch_count": 0,
+  "text_mismatch_count": 8891,
+  "text_mismatch_examples": [
+    {
+      "id": "a01-000u-03",
+      "lines_txt": "M Ps tomorrow . Mr. Michael Foot has",
+      "xml": "M Ps tomorrow. Mr. Michael Foot has"
+    },
+    {
+      "id": "a01-000u-06",
+      "lines_txt": "Griffiths , M P for Manchester Exchange .",
+      "xml": "Griffiths, M P for Manchester Exchange."
+    },
+    {
+      "id": "a01-000x-02",
+      "lines_txt": "meeting of Labour 0M Ps tomorrow . Mr. Michael",
+      "xml": "meeting of Labour 0M Ps tomorrow. Mr. Michael"
+    },
+    {
+      "id": "a01-000x-04",
+      "lines_txt": "and he is to be backed by Mr. Will Griffiths ,",
+      "xml": "and he is to be backed by Mr. Will Griffiths,"
+    },
+    {
+      "id": "a01-000x-05",
+      "lines_txt": "0M P for Manchester Exchange .",
+      "xml": "0M P for Manchester Exchange."
+    },
+    {
+      "id": "a01-003-00",
+      "lines_txt": "Though they may gather some Left-wing support , a",
+      "xml": "Though they may gather some Left-wing support, a"
+    },
+    {
+      "id": "a01-003-02",
+      "lines_txt": "turn down the Foot-Griffiths resolution . Mr.",
+      "xml": "turn down the Foot-Griffiths resolution. Mr."
+    },
+    {
+      "id": "a01-003-05",
+      "lines_txt": "life peers into existence , they should not",
+      "xml": "life peers into existence, they should not"
+    },
+    {
+      "id": "a01-003-06",
+      "lines_txt": "now put forward nominees . He believes",
+      "xml": "now put forward nominees. He believes"
+    },
+    {
+      "id": "a01-003-09",
+      "lines_txt": "which would appear to \" prop up \" an out-dated",
+      "xml": "which would appear to &quot;prop up&quot; an out-dated"
+    }
+  ],
+  "status_mismatch_count": 0,
+  "content_checks": {
+    "empty": 0,
+    "leading_or_trailing_space": 0,
+    "double_space": 0,
+    "non_ascii": 0,
+    "control_characters": 0,
+    "length_1_to_3_chars": 1
+  },
+  "text_shared_between_aachen_splits": {
+    "train_test_distinct_texts": 2,
+    "train_validation_distinct_texts": 2,
+    "test_lines_whose_exact_text_is_in_train": 3,
+    "test_lines": 2915
+  },
+  "most_repeated_texts": [
+    {
+      "text": "' What a frightful event ! ' he wrote . ' I tremble ! What",
+      "count": 9
+    },
+    {
+      "text": "This remarkable man of medicine , whom Sir Francis",
+      "count": 9
+    },
+    {
+      "text": "When the sailing season was past , he sent Pearl back to",
+      "count": 7
+    },
+    {
+      "text": "Dr. Samuel Hahnemann .",
+      "count": 7
+    },
+    {
+      "text": "Mauro's first action was to write to his revered",
+      "count": 7
+    }
+  ],
+  "note": "Sentences can be copied by several writers; sharing text across writers is not sharing handwriting."
+}

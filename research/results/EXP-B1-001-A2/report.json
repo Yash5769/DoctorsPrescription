@@ -1,0 +1,25 @@
+{
+  "ok": {
+    "lines": 840,
+    "edits": 1306,
+    "chars": 34798,
+    "exact": 286,
+    "ge5": 68,
+    "len_diff_ge8": 0,
+    "cer": 0.0375,
+    "line_accuracy": 0.3405
+  },
+  "err": {
+    "lines": 136,
+    "edits": 335,
+    "chars": 5863,
+    "exact": 25,
+    "ge5": 19,
+    "len_diff_ge8": 1,
+    "cer": 0.0571,
+    "line_accuracy": 0.1838
+  },
+  "share_of_all_edits_from_err_lines": 0.2041,
+  "err_lines_among_40_worst": 10,
+  "err_lines_among_100_worst": 23
+}
