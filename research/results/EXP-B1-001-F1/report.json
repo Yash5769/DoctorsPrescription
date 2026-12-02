@@ -1,0 +1,27 @@
+{
+  "split": "test",
+  "lines": [
+    {
+      "id": "d05-013-05",
+      "width": 456,
+      "steps_available": 57,
+      "steps_needed": 58,
+      "ref_len": 56,
+      "edits": 24
+    },
+    {
+      "id": "n02-028-01",
+      "width": 366,
+      "steps_available": 45,
+      "steps_needed": 57,
+      "ref_len": 56,
+      "edits": 33
+    }
+  ],
+  "infeasible_lines": 2,
+  "edits_in_infeasible_lines": 57,
+  "total_edits": 8080,
+  "total_ref_chars": 121924,
+  "cer": 0.06627,
+  "cer_if_infeasible_lines_were_perfect": 0.0658
+}

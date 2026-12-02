@@ -1,0 +1,33 @@
+{
+  "run": "runs/EXP-B1-001",
+  "lines": 976,
+  "results": {
+    "1": {
+      "cer": 0.04183,
+      "wer": 0.17577,
+      "line_accuracy": 0.31045,
+      "loss": 0.24809
+    },
+    "8": {
+      "cer": 0.04038,
+      "wer": 0.1703,
+      "line_accuracy": 0.31865,
+      "loss": 0.24447,
+      "lines_different_from_first_size": 81
+    },
+    "32": {
+      "cer": 0.04036,
+      "wer": 0.1703,
+      "line_accuracy": 0.31865,
+      "loss": 0.24442,
+      "lines_different_from_first_size": 87
+    },
+    "128": {
+      "cer": 0.04036,
+      "wer": 0.1703,
+      "line_accuracy": 0.31865,
+      "loss": 0.24428,
+      "lines_different_from_first_size": 89
+    }
+  }
+}

@@ -7,6 +7,7 @@
 | [03_roadmap_and_protocol.md](03_roadmap_and_protocol.md) | Stages, planned experiments, metrics, governance |
 | [04_experiment_registry.md](04_experiment_registry.md) | Experiments and results by ID |
 | [05_research_log.md](05_research_log.md) | Dated actions, decisions, problems |
+| [07_issues_and_impact.md](07_issues_and_impact.md) | Failed, open and unverified items and their effect on results |
 | [06_baseline_design.md](06_baseline_design.md) | Stage 3 design decisions, gates and limits |
 | [references.bib](references.bib) | Citations |
 | [scripts/](scripts/), [results/](results/) | Analysis code and its saved outputs |

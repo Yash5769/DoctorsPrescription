@@ -192,3 +192,6 @@ Recorded before the runs.
 
 ### ABL-AUG1 launch problem (2026-12-02)
 My first launch used a config whose augmentation edit had silently failed (wrong Python for the edit script), so two runs started with the **unchanged** augmentation. I stopped them after about 1–2 epochs, moved their files to `runs/VOID/` and `research/results/VOID-EXP-B1-A1-S{1,2}-wrong-config/` (kept, not deleted; not results), fixed the config and relaunched under the same IDs. The relaunched run's saved `config.json` shows the strong settings (checked before continuing). Seeds 1–3 run one after another.
+
+## Corrections after checking the benchmark (2026-12-03)
+The Retsinas et al. paper reports 4.62 / 15.89 on the **test** set after **240 epochs** (not 800), partition inherited from Puigcerver 2017. Details and other checks: [07_issues_and_impact.md](07_issues_and_impact.md). Batch-size sensitivity (EXP-B1-001-S1) and CTC feasibility (EXP-B1-001-F1) are recorded there.

@@ -7,7 +7,7 @@ Evidence level: **T** = table or text read in the paper; **A** = abstract only; 
 
 | Method | CER % | WER % | Extra data / LM | Split reported | Level |
 |---|---|---|---|---|---|
-| [Retsinas et al., best practices](https://arxiv.org/pdf/2404.11339) (CNN-BiLSTM-CTC) | 4.62 | 15.89 | lexicon-free | see paper | T |
+| [Retsinas et al., best practices](https://arxiv.org/pdf/2404.11339) (CNN-BiLSTM-CTC) | 4.62 | 15.89 | lexicon-free, 240 epochs | test set; partition from Puigcerver 2017, sizes not stated | T |
 | [HTR-VT](https://arxiv.org/pdf/2409.08573) (ViT encoder, CTC) | 4.7 | 14.9 | none | 6,482 / 976 / 2,915 | T |
 | [TrOCR small / base / large](https://arxiv.org/abs/2109.10282) | 4.22 / 3.42 / 2.89 | not given | large synthetic pretraining, no external LM | 6,161 / 966 / 2,915 | T |
 | [DTrOCR](https://arxiv.org/pdf/2308.15996) | 2.38 | not given | large synthetic pretraining, no external LM | 6,161 train, 2,915 test | T |

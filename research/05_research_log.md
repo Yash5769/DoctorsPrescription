@@ -98,3 +98,4 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - Opening 4 sample images showed they are not the researcher's own handwriting: they are varied photos and scans of third-party clinical documents (hospital letterheads, named doctors with registration numbers and email, patient names, an old US prescription). They carry identifiers and unknown reuse terms.
 - The folder holds only JPGs; no annotation or label files were found. Where the annotations are stored is an open question.
 - Constraints applied: data stays outside git (checked), no identifiers in any output, no upload to third-party services, no accuracy claims from it yet.
+- Researcher confirms (2026-12-03): no annotations exist yet for these images. They stay unlabeled and qualitative-only.
