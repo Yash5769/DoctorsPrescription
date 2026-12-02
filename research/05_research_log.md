@@ -86,3 +86,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - Looked at the 6 worst validation lines: 3 label errors (model right), 1 ambiguous crossing-out, 2 real failures. Labels left unchanged for comparability.
 - Not done: random-sample noise estimate; writer 618 (test) not examined.
 - Next: Stage 5, three seeds of B1, then ablations on validation.
+
+## 2026-12-02: B1 seed repeats finished
+- Seeds 2 and 3 completed without interruption: validation CER 4.23% and 4.14%. Three-seed mean 4.14% ± 0.10. Test set untouched.

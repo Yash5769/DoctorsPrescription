@@ -161,3 +161,17 @@ Validation only; images viewed by one reviewer (not a clinician or second annota
 | m01-090-04 | Fast cursive ("firsts-of-June") | Genuine model error |
 
 Reading: 3 of the 6 worst lines are wrong labels where the model was right, 1 is ambiguous, 2 are genuine failures. So the top of the error list overstates model error. This is a sample of the worst lines, not an estimate of the noise rate across the dataset. Labels are **not** corrected: published results use the official labels, so we keep them for comparability and report this as a limit on any CER (the true error is somewhat lower than measured). Estimating the noise rate would need a random sample of lines (not done). Writer 618 (test) was deliberately not examined, to keep the test set out of diagnosis.
+
+## EXP-B1-002 and EXP-B1-003: seed repeats of B1 (started 2026-12-02)
+Recorded before the runs. Identical to EXP-B1-001 except the seed (2 and 3). Question: how much does validation CER vary across seeds? Run one after the other on the GPU. Selection by validation CER only; test set not touched. Any interruption and resume will be noted here.
+Command: `python -m rxpipeline.htr.train --config configs/htr/b1_iam.toml --exp_id EXP-B1-00N --set train.save_every=25 --set train.seed=N` (key location checked in the config before launch).
+
+### Result of the seed repeats (validation only; finished 2026-12-02)
+| Run | Seed | Best epoch CER | WER | Exact lines |
+|---|---|---|---|---|
+| EXP-B1-001 | 1 | 4.04% | 17.03% | 31.9% |
+| EXP-B1-002 | 2 | 4.23% | 17.62% | 31.0% |
+| EXP-B1-003 | 3 | 4.14% | 17.11% | 33.1% |
+| Mean ± sample SD | | **4.14% ± 0.10** | 17.25% ± 0.31 | 32.0% ± 1.1 |
+
+Three seeds are few, so the SD is itself uncertain; it shows the seed effect is about 0.1 CER points, much smaller than the writer-resampling interval (about ±0.9) and than the validation-to-test gap. Differences between model variants below roughly 0.2 points should not be called real without more seeds. No interruptions in 002 and 003. Test set untouched for these runs.
