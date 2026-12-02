@@ -99,3 +99,5 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - The folder holds only JPGs; no annotation or label files were found. Where the annotations are stored is an open question.
 - Constraints applied: data stays outside git (checked), no identifiers in any output, no upload to third-party services, no accuracy claims from it yet.
 - Researcher confirms (2026-12-03): no annotations exist yet for these images. They stay unlabeled and qualitative-only.
+
+- Interim (2026-12-03): ABL-AUG1 seeds 1 and 2 finished (best validation CER 3.94% each; controls 4.04% and 4.23%); seed 3 running. Results pushed as an interim checkpoint, verdict pending.
