@@ -89,3 +89,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-02: B1 seed repeats finished
 - Seeds 2 and 3 completed without interruption: validation CER 4.23% and 4.14%. Three-seed mean 4.14% ± 0.10. Test set untouched.
+
+## 2026-12-02: ABL-AUG1 started
+- Pre-registered stronger-augmentation ablation (registry). First launch used the wrong config; caught within minutes, quarantined, relaunched with the config verified from the run's `config.json`. Three seeds running, about 2 h each.

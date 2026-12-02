@@ -175,3 +175,20 @@ Command: `python -m rxpipeline.htr.train --config configs/htr/b1_iam.toml --exp_
 | Mean ± sample SD | | **4.14% ± 0.10** | 17.25% ± 0.31 | 32.0% ± 1.1 |
 
 Three seeds are few, so the SD is itself uncertain; it shows the seed effect is about 0.1 CER points, much smaller than the writer-resampling interval (about ±0.9) and than the validation-to-test gap. Differences between model variants below roughly 0.2 points should not be called real without more seeds. No interruptions in 002 and 003. Test set untouched for these runs.
+
+## ABL-AUG1: stronger augmentation, 3 seeds (started 2026-12-02)
+Recorded before the runs.
+
+| Item | Setting |
+|---|---|
+| Question | Does stronger augmentation lower validation CER, given training loss 0.04 vs validation 0.24 (overfitting)? |
+| Control | EXP-B1-001/002/003 (seeds 1–3): CER 4.04 / 4.23 / 4.14%, mean 4.14% ± 0.10 |
+| Change | Only `[augment]`, in `configs/htr/b1_iam_augstrong.toml`: p 0.5→0.8, rotation ±1°→±2°, shear ±0.3→±0.5, vertical scale 0.9–1.1→0.8–1.2, brightness ±0.15→±0.2, contrast 0.8–1.2→0.7–1.3, gamma 0.8–1.2→0.7–1.3, morphology probability 0.25→0.3 |
+| Runs | EXP-B1-A1-S1, -S2, -S3 (seeds 1–3), same 100-epoch schedule, one after another |
+| Metric | Best validation CER; compare means with the seed SD (0.10) |
+| Decision rule (set now) | Call it an improvement only if the 3-seed mean is lower than the control by more than 0.2 points and no seed is worse than the control's worst (4.23%). Otherwise report no demonstrated effect |
+| Known confounds | Several knobs change together, so a result cannot say which one matters; stronger augmentation may need a longer schedule than 100 epochs, so a null result is not proof it cannot help |
+| Test set | Not touched |
+
+### ABL-AUG1 launch problem (2026-12-02)
+My first launch used a config whose augmentation edit had silently failed (wrong Python for the edit script), so two runs started with the **unchanged** augmentation. I stopped them after about 1–2 epochs, moved their files to `runs/VOID/` and `research/results/VOID-EXP-B1-A1-S{1,2}-wrong-config/` (kept, not deleted; not results), fixed the config and relaunched under the same IDs. The relaunched run's saved `config.json` shows the strong settings (checked before continuing). Seeds 1–3 run one after another.

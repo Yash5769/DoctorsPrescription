@@ -1,0 +1,51 @@
+# B1 baseline on IAM lines, Aachen split. Choices are explained in research/03_roadmap_and_protocol.md.
+[data]
+iam_root = "data/raw/iam"
+splits_dir = "research/splits"
+train_ids = "iam_aachen_train_lines.txt"
+val_ids = "iam_aachen_validation_lines.txt"
+test_ids = "iam_aachen_test_lines.txt"   # read only by rxpipeline.htr.evaluate with --confirm_final
+label_source = "xml"                      # "xml" (natural spacing) or "lines_txt" (tokenised); changes WER
+ops = []                                  # preprocessing: any of "stretch", "median", "binarize", "deskew"
+height = 64
+max_width = 1600
+cache_dir = "data/processed/iam_cache"
+subset_n = 0
+val_on_train_subset = false
+
+[model]
+stem_channels = 32
+stages = [[2, 64], [3, 128], [2, 256]]
+lstm_hidden = 256
+lstm_layers = 3
+dropout = 0.2
+shortcut_weight = 0.1                     # 0 disables the CTC shortcut head
+
+[train]
+seed = 1
+epochs = 100
+batch_size = 16
+eval_batch_size = 32
+lr = 1e-3
+weight_decay = 5e-5
+scheduler = "multistep"                   # "multistep", "cosine" or "constant"
+milestones = [0.5, 0.75]
+warmup_epochs = 0
+grad_clip = 5.0
+amp = false
+augment = true
+deterministic = true
+ctc_on_cpu = true                         # deterministic CTC gradients (GPU CTC backward is not)
+eval_every = 1
+save_every = 0
+num_workers = 0
+
+[augment]                                 # ABL-AUG1: stronger augmentation, everything else as b1_iam.toml
+p = 0.8
+rotate_deg = 2.0
+shear = 0.5
+scale_y = [0.8, 1.2]
+brightness = 0.2
+contrast = [0.7, 1.3]
+gamma = [0.7, 1.3]
+morph = 0.3
