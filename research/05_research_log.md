@@ -81,3 +81,8 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - Stage 4 gate (within about 1 point of 4.62%) not met; gap about 2 points. Causes untested (see registry, EXP-B1-001-T).
 - Writer 618 has CER 49%; the test set has writers much harder than any in validation.
 - Next: examine writer 618 and label noise by eye; decide on Stage 5 changes using validation only.
+
+## 2026-12-02: label-noise review (EXP-B1-001-R1)
+- Looked at the 6 worst validation lines: 3 label errors (model right), 1 ambiguous crossing-out, 2 real failures. Labels left unchanged for comparability.
+- Not done: random-sample noise estimate; writer 618 (test) not examined.
+- Next: Stage 5, three seeds of B1, then ablations on validation.

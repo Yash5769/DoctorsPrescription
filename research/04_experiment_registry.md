@@ -147,3 +147,17 @@ Run once, after training and validation analysis, with nothing changed: `python 
 Descriptive analysis (`EXP-B1-001-T1`, no decisions taken from it): edits 67.5% substitutions / 21.8% deletions / 10.7% insertions; per-writer CER median 5.1%, max 49.3% (writer 618; then 545 at 32%, 561 at 26%); CER by length: up to 20 chars 9.1%, 21–35 6.9%, 36–50 5.9%, over 50 8.3%; ignoring case 6.38%; top confusions a→o 196, o→a 138, r→s 107, s→r 97, u→n 91, t→l 90.
 
 **Stage 4 gate: not met.** The gate asks for test CER within about 1 point of 4.62%; ours is about 2.0 points above. Single seed, 100-epoch schedule, own line preparation (height 64, no word-box crops). Possible reasons, **untested**: shorter schedule than published work; the test set has a few very hard writers (618 at 49% CER) and the validation set has none that bad, so validation was optimistic; the earlier test-width feasibility finding (more wide lines in test); no language model. None of these is claimed as the cause. Test results are not used to choose anything; further changes are judged on validation only, and this test result is now spent for B1 as configured.
+
+## EXP-B1-001-R1: manual review of the 6 worst validation lines (2026-12-02)
+Validation only; images viewed by one reviewer (not a clinician or second annotator; no agreement measured). IAM images are not copied into the repository (licence).
+
+| Line | What the image shows | Verdict |
+|---|---|---|
+| m04-000-01 | Line ends with "itself"; the label omits it | **Label/segmentation error**: model read it correctly |
+| m04-000-02 | Line starts "into orbit"; the label starts "itself into orbit" | **Label error** (the word belongs to the previous line) |
+| m04-164-05 | "It simply said"; the label has "It said" | **Label error**: model read "simply" correctly |
+| m04-007-07 | A word is scribbled out before "Miss"; label skips it | Ambiguous: crossed-out text, model outputs garbage |
+| m02-083-11 | Underline running through the text, "O.G.O." | Genuine model error |
+| m01-090-04 | Fast cursive ("firsts-of-June") | Genuine model error |
+
+Reading: 3 of the 6 worst lines are wrong labels where the model was right, 1 is ambiguous, 2 are genuine failures. So the top of the error list overstates model error. This is a sample of the worst lines, not an estimate of the noise rate across the dataset. Labels are **not** corrected: published results use the official labels, so we keep them for comparability and report this as a limit on any CER (the true error is somewhat lower than measured). Estimating the noise rate would need a random sample of lines (not done). Writer 618 (test) was deliberately not examined, to keep the test set out of diagnosis.
