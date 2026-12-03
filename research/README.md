@@ -10,6 +10,7 @@
 | [07_issues_and_impact.md](07_issues_and_impact.md) | Failed, open and unverified items and their effect on results |
 | [06_baseline_design.md](06_baseline_design.md) | Stage 3 design decisions, gates and limits |
 | [references.bib](references.bib) | Citations |
+| [report/HTR_results_report.pdf](report/HTR_results_report.pdf) | Presentation report of datasets and results (rebuild with `report/make_report.py`) |
 | [scripts/](scripts/), [results/](results/) | Analysis code and its saved outputs |
 | [splits/](splits/), [data_manifests/](data_manifests/) | Split line IDs, checksums, record metadata |
 
