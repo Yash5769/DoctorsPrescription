@@ -195,3 +195,26 @@ My first launch used a config whose augmentation edit had silently failed (wrong
 
 ## Corrections after checking the benchmark (2026-12-03)
 The Retsinas et al. paper reports 4.62 / 15.89 on the **test** set after **240 epochs** (not 800), partition inherited from Puigcerver 2017. Details and other checks: [07_issues_and_impact.md](07_issues_and_impact.md). Batch-size sensitivity (EXP-B1-001-S1) and CTC feasibility (EXP-B1-001-F1) are recorded there.
+
+### ABL-AUG1 result (validation only; finished 2026-12-03)
+| Seed | Control best CER (epoch) | Stronger augmentation best CER (epoch) | Difference |
+|---|---|---|---|
+| 1 | 4.04% (94) | 3.94% (98) | −0.10 |
+| 2 | 4.23% (86) | 3.94% (98) | −0.29 |
+| 3 | 4.14% (92) | 3.92% (88) | −0.22 |
+| Mean ± SD | 4.13% ± 0.10 | **3.93% ± 0.01** | **−0.20** |
+
+Other measures, mean of three seeds: WER 17.25% → 16.48%; exact lines 32.0% → 32.5%. Training loss at the end stays clearly higher with stronger augmentation (less memorisation); validation loss 0.205 vs 0.243.
+
+**Verdict by the pre-set rule:** met, but only just. The mean gain is 0.201 points against a threshold of "more than 0.2", and no strong-augmentation seed is worse than 4.23%. All three paired differences are in the same direction, and the worst strong run (3.94%) beats the best control run (4.04%). Read this as a modest, consistent gain of about 0.2 CER points (0.8 WER points), not a large one. Limits: three seeds, validation set only, several settings changed together (which one matters is unknown), no test evaluation of the new configuration yet.
+Decision: `b1_iam_augstrong.toml` becomes the default for later runs. Files: `research/results/EXP-B1-A1-S{1,2,3}/`.
+
+## ABL-SCHED1: 240-epoch schedule (planned 2026-12-03, before running)
+| Item | Setting |
+|---|---|
+| Question | How much of the gap to the published 4.62% test CER is schedule length? The paper trains 240 epochs; we used 100 |
+| Config | `configs/htr/b1_iam_augstrong_240.toml`: identical to ABL-AUG1's strong config except `epochs = 240` (learning-rate steps at epochs 120 and 180, the same positions as the paper) |
+| Runs | EXP-B1-L1-S1, -S2, -S3 (seeds 1–3), one after another, about 5 hours each |
+| Comparison | ABL-AUG1 (100 epochs, 3.93% ± 0.01 validation CER) |
+| Decision rule (set now) | A longer schedule counts as better only if the 3-seed mean beats 3.93% by more than 0.2 points; otherwise 100 epochs stays the default for later ablations |
+| Test set | Not touched |

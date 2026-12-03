@@ -1,0 +1,12 @@
+{
+  "exp_id": "EXP-B1-A1-S3",
+  "best_val_cer": 0.039226777501783036,
+  "final_best_checkpoint_metrics": {
+    "cer": 0.039226777501783036,
+    "wer": 0.16602110324562575,
+    "line_accuracy": 0.3350409836065574,
+    "loss": 0.20466409342699363
+  },
+  "total_seconds": 7751.2,
+  "epochs": 100
+}

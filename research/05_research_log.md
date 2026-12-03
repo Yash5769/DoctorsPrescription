@@ -101,3 +101,7 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - Researcher confirms (2026-12-03): no annotations exist yet for these images. They stay unlabeled and qualitative-only.
 
 - Interim (2026-12-03): ABL-AUG1 seeds 1 and 2 finished (best validation CER 3.94% each; controls 4.04% and 4.23%); seed 3 running. Results pushed as an interim checkpoint, verdict pending.
+
+## 2026-12-03: ABL-AUG1 finished; ABL-SCHED1 planned
+- Stronger augmentation: 3-seed mean validation CER 3.93% vs 4.13% control (gain 0.20, rule met by 0.001). Adopted as the default config. Documented in the registry.
+- Next experiment (pre-registered): 240-epoch schedule, 3 seeds, to test how much of the benchmark gap is schedule length.

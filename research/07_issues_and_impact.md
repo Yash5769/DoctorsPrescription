@@ -9,7 +9,7 @@ Written 2026-12-03. "Can alter results" means could change a number or a claim i
 | 4 | Label noise | Estimate rate from a random sample | Yes: CER is overstated if labels are wrong | **Partly checked, EXP-B1-001-R1/R2.** Worst 6 lines: 3 label errors. Random 12 of the 87 validation lines with 5 or more edits: 0 label errors (all errors were genuine misreadings). So label errors are concentrated in the very worst lines; the noise rate among the rest is low but the sample is small (95% upper bound about 22% of high-error lines). Labels not changed |
 | 5 | Validation optimistic, test harder | Understand writer outliers | Yes | Open: writer 618 (49% test CER) not examined, to keep test out of diagnosis. Per-writer test CER reported as descriptive only |
 | 6 | Single-seed test result | Test seeds 2 and 3 | Yes: one number | Open by design. Test evaluated once; more test looks only for final configurations |
-| 7 | Stronger-augmentation verdict | Seed 3 and decision rule | Yes | Running |
+| 7 | Stronger-augmentation verdict | Seed 3 and decision rule | Yes | **Resolved**: mean gain 0.20 CER points, rule met narrowly; see registry (ABL-AUG1) |
 | 8 | Reproducibility: empty `pyproject.toml`, no locked requirements for the project | Lock versions | Yes (repeatability by others) | Package list exists for GPU environment (`data_manifests/env_gpu_requirements.txt`); project packaging still open |
 | 9 | IAM terms of use not read (fki site refuses connection, retried 2026-12-03, same result) | Read terms | Licence limits, not numbers | Open. Zenodo record states CC BY-NC 4.0, recorded in the dataset register |
 | 10 | EXP-000 settings, hardware, loss history unrecorded | Cannot recover | Prescription baseline only | Cannot fix; stays labelled exploratory |
