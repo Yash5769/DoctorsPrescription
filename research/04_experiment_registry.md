@@ -218,3 +218,6 @@ Decision: `b1_iam_augstrong.toml` becomes the default for later runs. Files: `re
 | Comparison | ABL-AUG1 (100 epochs, 3.93% ± 0.01 validation CER) |
 | Decision rule (set now) | A longer schedule counts as better only if the 3-seed mean beats 3.93% by more than 0.2 points; otherwise 100 epochs stays the default for later ablations |
 | Test set | Not touched |
+
+### ABL-SCHED1 interruption (2026-12-03)
+The computer shut down unexpectedly during seed 1 (Windows events 41 and 6008: rebooted without a clean shutdown, back at 15:13; cause unknown). The last completed epoch was 205 of 240. Resumed from `last.pt` with `--resume` (a copy of that file kept as `last_before_resume_epoch205.pt`); seeds 2 and 3 queued after it. Resume exactness was tested earlier (EXP-S3-006/007).
