@@ -221,3 +221,6 @@ Decision: `b1_iam_augstrong.toml` becomes the default for later runs. Files: `re
 
 ### ABL-SCHED1 interruption (2026-12-03)
 The computer shut down unexpectedly during seed 1 (Windows events 41 and 6008: rebooted without a clean shutdown, back at 15:13; cause unknown). The last completed epoch was 205 of 240. Resumed from `last.pt` with `--resume` (a copy of that file kept as `last_before_resume_epoch205.pt`); seeds 2 and 3 queued after it. Resume exactness was tested earlier (EXP-S3-006/007).
+
+### ABL-SCHED1 second interruption (2026-12-03)
+Seed 1 stopped again after epoch 232 (last log write 15:48). No reboot or error was found; the likely cause is that the background process ended with the assistant's session, but this is not proven. Resumed at epoch 233 at 18:00 from `last.pt` (copy kept), now run by `runs/run_l1.sh` in a visible terminal tab; the script skips finished seeds and resumes unfinished ones.

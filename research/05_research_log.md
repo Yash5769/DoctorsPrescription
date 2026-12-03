@@ -108,3 +108,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-03: unexpected shutdown during ABL-SCHED1
 - Seed 1 stopped after epoch 205 when the PC shut down unexpectedly; resumed at 206, seeds 2 and 3 queued.
+
+## 2026-12-03: second interruption of ABL-SCHED1
+- Training had stopped after epoch 232 (15:48) without a reboot. Resumed at 233 in a visible terminal with a restartable runner.
