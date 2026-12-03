@@ -224,3 +224,6 @@ The computer shut down unexpectedly during seed 1 (Windows events 41 and 6008: r
 
 ### ABL-SCHED1 second interruption (2026-12-03)
 Seed 1 stopped again after epoch 232 (last log write 15:48). No reboot or error was found; the likely cause is that the background process ended with the assistant's session, but this is not proven. Resumed at epoch 233 at 18:00 from `last.pt` (copy kept), now run by `runs/run_l1.sh` in a visible terminal tab; the script skips finished seeds and resumes unfinished ones.
+
+### ABL-SCHED1 third interruption (2026-12-04)
+Seeds 1 and 2 had finished all 240 epochs. Seed 3 stopped after epoch 125 because the computer was powered off at 01:57 (Windows event 1074: power off initiated through Explorer in the logged-in session). Resumed at epoch 126 at 02:18 from `last.pt` (copy kept) with `runs/run_l1.sh`. The decision rule is unchanged.
