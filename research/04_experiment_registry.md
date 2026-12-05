@@ -263,8 +263,8 @@ Pre-launch check EXP-B1-P1-V1 (validation images): every config differs from the
 | control EXP-B1-A1-S1 | 3.94% (98) | - | 16.50% | 31.8% | - |
 | stretch | 3.90% (95) | 0.03 | 16.67% | 32.9% | not promoted |
 | median | 3.91% (96) | 0.03 | 16.58% | 33.2% | not promoted |
-| binarize | running | | | | |
-| deskew | not started | | | | |
+| binarize | 3.99% (71) | -0.06 (worse) | 17.04% | 31.8% | not promoted |
+| deskew | running | | | | |
 
 ### ABL-PRE1 interruption (2026-12-05)
 The binarize run stopped after epoch 82 (last write 23:03:56). Windows application events show the Claude desktop app being updated at 23:04:06 (its service stopped and restarted), which closes the app's terminal tabs. Resumed at epoch 83 on 2026-12-06 at 01:19 from `last.pt` (copy kept).
