@@ -117,3 +117,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-05: ABL-SCHED1 result recorded
 - All three 240-epoch seeds finished. Mean validation CER 3.75% vs 3.93% at 100 epochs: gain 0.186, rule (more than 0.2) not met. 100 epochs stays the default. Test set untouched.
+
+## 2026-12-05: ABL-PRE1 set up
+- Preprocessing screen pre-registered: four operations, seed 1 each, with promotion and adoption rules. Pre-launch check passed (EXP-B1-P1-V1).

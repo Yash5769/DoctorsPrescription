@@ -239,3 +239,21 @@ Seeds 1 and 2 had finished all 240 epochs. Seed 3 stopped after epoch 125 becaus
 Other measures, mean of three seeds: WER 16.48% → 15.62%; exact lines 32.5% → 34.0%. Last-epoch CER (no best-epoch selection), mean of three: 3.97% → 3.78%. Training time per seed about 2.1 h → 5.0 h.
 
 **Verdict by the pre-set rule: not met.** The mean gain is 0.186 points; the rule required more than 0.2. **100 epochs stays the default** for later ablations. The threshold was not changed after seeing the results. All three seeds improved and every 240-epoch run beats every 100-epoch run, so there is evidence of a small real gain; it is below the size set in advance as worth 2.4 times the training cost. Limits: three seeds, validation set only, and a longer run offers more epochs to pick the best from. The 240-epoch models were not evaluated on test, so how much of the test gap to 4.62% the schedule explains is **not measured**; a 0.19-point validation gain suggests it is a small part, assuming it carries over to test (unverified). All three runs used `b1_iam_augstrong_240.toml`; seed 1 was resumed twice and seed 3 once. Files: `research/results/EXP-B1-L1-S{1,2,3}/`.
+
+## ABL-PRE1: preprocessing screen (planned 2026-12-05, before running)
+| Item | Setting |
+|---|---|
+| Question | Does any single preprocessing operation lower validation CER on IAM lines? |
+| Arms | `stretch`, `median`, `binarize`, `deskew`, each alone, applied to training and validation images |
+| Configs | `configs/htr/b1_iam_pre_<op>.toml`: identical to `b1_iam_augstrong.toml` except `data.ops`; 100 epochs |
+| Runs | EXP-B1-P1-{STRETCH,MEDIAN,BINARIZE,DESKEW}-S1, seed 1, one after another with `research/scripts/run_abl_pre1.sh`, about 2.1 h each |
+| Control | EXP-B1-A1-S1 (same seed and settings, no preprocessing): 3.94%. Source files are byte-identical to those of the control run (EXP-B1-P1-V1) |
+| Screen rule (set now) | An operation gets seeds 2 and 3 only if its seed-1 best validation CER is at least 0.10 points below 3.94% |
+| Adoption rule (set now) | A promoted operation becomes a default only if its three-seed mean beats 3.93% by more than 0.2 points |
+| Prior expectation | EXP-A004 found skew within ±0.5° for 90% of sampled lines and clean backgrounds, so little or no gain is expected |
+| Departure from the Stage 5 gate | The gate asks for three seeds per arm. Arms that fail the screen have one seed only: they are reported as "not promoted", not as shown to have no effect. Chosen to save about 17 GPU hours |
+| Limits | One seed in the screen; four comparisons against one control run; operations are not combined |
+| Test set | Not touched |
+
+Pre-launch check EXP-B1-P1-V1 (validation images): every config differs from the control only in `data.ops`; lines changed: stretch 976, median 976, binarize 976, deskew 274 of 976; image sizes unchanged. Files: `research/results/EXP-B1-P1-V1/`.
+

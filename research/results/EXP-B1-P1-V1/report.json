@@ -1,0 +1,32 @@
+{
+  "split": "validation",
+  "lines": 976,
+  "control_dark_fraction": 0.0576,
+  "ops": {
+    "stretch": {
+      "lines_changed": 976,
+      "all_shapes_unchanged": true,
+      "mean_abs_pixel_difference": 5.324,
+      "dark_fraction": 0.0797
+    },
+    "median": {
+      "lines_changed": 976,
+      "all_shapes_unchanged": true,
+      "mean_abs_pixel_difference": 0.692,
+      "dark_fraction": 0.0559
+    },
+    "binarize": {
+      "lines_changed": 976,
+      "all_shapes_unchanged": true,
+      "mean_abs_pixel_difference": 10.254,
+      "dark_fraction": 0.0899
+    },
+    "deskew": {
+      "lines_changed": 274,
+      "all_shapes_unchanged": true,
+      "mean_abs_pixel_difference": 3.184,
+      "dark_fraction": 0.0573
+    }
+  },
+  "source_files_differing_from_control_run": []
+}
