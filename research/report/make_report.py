@@ -127,17 +127,6 @@ def seed_table(rows):
     return table(["Experiment", "Seed", "Best epoch", "CER", "WER", "Exact lines"], body)
 
 
-long_rows, long_status = [], []
-for seed, r in enumerate(long_, 1):
-    m = metrics(r)
-    if not m:
-        long_status.append((r, seed, "not started", "–", "–", "–"))
-        continue
-    b = best(m)
-    state = "finished" if len(m) >= 240 else f"running: {len(m)} of 240"
-    long_status.append((r, seed, state, b["epoch"], pct(b["val_cer"]), pct(b["val_wer"])))
-    long_rows.append((r, m))
-
 test = json.loads((RUNS / "EXP-B1-001" / "test_evaluations.jsonl").read_text().splitlines()[0])
 A1 = json.loads((RES / "EXP-B1-001-A1" / "report.json").read_text(encoding="utf-8"))
 T1 = json.loads((RES / "EXP-B1-001-T1" / "report.json").read_text(encoding="utf-8"))
@@ -146,8 +135,8 @@ v001 = best(b001)
 
 curve_series = [("100 epochs, mean of 3", BLUE, mean_curve(ctl)),
                 ("stronger augmentation, mean of 3", ORANGE, mean_curve(aug))]
-if long_rows:
-    curve_series.append(("240 epochs, seed 1", AQUA, [(x["epoch"], x["val_cer"]) for x in long_rows[0][1]]))
+L = seed_rows(long_)
+curve_series.append(("240 epochs, 3 seeds", AQUA, mean_curve(long_)))
 
 loss_series = [("training loss", BLUE, [(x["epoch"], x["train_loss"]) for x in b001]),
                ("validation loss", ORANGE, [(x["epoch"], x["val_loss"]) for x in b001])]
@@ -162,12 +151,12 @@ names = {"<=20": "20 or fewer", "21-35": "21–35", "36-50": "36–50", ">50": "
 len_rows = [(names[k], A1["cer_by_reference_length"][k]["lines"], pct(A1["cer_by_reference_length"][k]["cer"], 1),
              T1["cer_by_reference_length"][k]["lines"], pct(T1["cer_by_reference_length"][k]["cer"], 1)) for k in order]
 
-cm, am = agg(C, 3)[0], agg(A, 3)[0]
+cm, am, lm = agg(C, 3)[0], agg(A, 3)[0], agg(L, 3)[0]
 
 page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Handwritten text recognition and prescription understanding: results report</title>
 <style>
-@page {{ size: A4; margin: 16mm 15mm; }}
+@page {{ size: A4; margin: 14mm 15mm 11mm; }}
 body {{ font: 10.2pt/1.45 "Segoe UI", Arial, sans-serif; color: {INK}; margin: 0; }}
 h1 {{ font-size: 21pt; line-height: 1.2; margin: 0 0 4px; }}
 h2 {{ font-size: 13.5pt; margin: 18px 0 6px; border-bottom: 1.5px solid {INK}; padding-bottom: 2px; break-after: avoid; }}
@@ -175,7 +164,7 @@ h3 {{ font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }}
 p, ul {{ margin: 5px 0; }} ul {{ padding-left: 18px; }}
 table {{ border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9pt; }}
 th {{ text-align: left; border-bottom: 1px solid {INK}; padding: 3px 6px 3px 0; }}
-td {{ border-bottom: 1px solid {GRID}; padding: 3px 6px 3px 0; vertical-align: top; font-variant-numeric: tabular-nums; }}
+td {{ border-bottom: 1px solid {GRID}; padding: 2.5px 6px 2.5px 0; vertical-align: top; font-variant-numeric: tabular-nums; }}
 tr, svg, .keep {{ break-inside: avoid; }}
 .ax {{ font-size: 9px; fill: {MUTED}; }} .lg {{ font-size: 10px; fill: {INK}; }}
 .sub {{ color: {MUTED}; }} .cap {{ color: {MUTED}; font-size: 8.5pt; }}
@@ -200,7 +189,7 @@ tr, svg, .keep {{ break-inside: avoid; }}
 <li>A reproducible line-level recogniser (7.32 million parameters) was built and trained on the IAM handwriting database.</li>
 <li>Stronger augmentation lowered validation character error by {100 * (cm - am):.2f} points, a small but consistent gain that only just passed the rule set before the runs.</li>
 <li>Test error of the first baseline is {pct(test['cer'])}, above the published 4.62% of a comparable model. The target set for this stage was <b>not met</b>.</li>
-<li>A longer 240-epoch schedule, as used in that paper, is being tested now.</li>
+<li>A longer 240-epoch schedule, as used in that paper, lowered validation error by {100 * (am - lm):.2f} points. This is below the 0.2 points required in advance, so 100 epochs stays the default.</li>
 </ul>
 <p><b>Measures.</b> CER (character error rate) = character edits needed to turn predictions into references, divided by reference characters. WER is the same for words. Lower is better. "Exact lines" = share of lines with no error.</p>
 
@@ -236,14 +225,13 @@ tr, svg, .keep {{ break-inside: avoid; }}
 <h3>4.2 Stronger augmentation, 100 epochs</h3>{seed_table(A)}
 <p>Changed together: probability 0.5→0.8, rotation ±1°→±2°, slant ±0.3→±0.5, vertical scale 0.9–1.1→0.8–1.2, wider brightness, contrast and gamma, stroke change 25%→30%. Rule set in advance: mean gain above 0.2 points and no seed worse than 4.23%. Measured gain: {100 * (cm - am):.3f} points. Because several settings changed, the effect of each is unknown.</p>
 <div class="keep"><h3>4.3 Validation error during training</h3>
-{line_chart(curve_series, 0.03, 0.12, 0.015, "validation CER", lambda v: f"{100 * v:.1f}%", 240 if long_rows else 100)}
-<p class="cap">Values above 12% (the first epochs) are not drawn. The 240-epoch line is a single seed.</p></div>
+{line_chart(curve_series, 0.03, 0.12, 0.015, "validation CER", lambda v: f"{100 * v:.1f}%", 240)}
+<p class="cap">Values above 12% (the first epochs) are not drawn. The two 100-epoch lines end at epoch 100. The stronger-augmentation and 240-epoch runs share settings up to epoch 50, so their lines overlap there.</p></div>
 <div class="keep"><h3>4.4 Training and validation loss, baseline seed 1</h3>
 {line_chart(loss_series, 0.0, 0.8, 0.2, "loss", lambda v: f"{v:.1f}", 100)}
 <p class="cap">Values above 0.8 (first epochs) are not drawn. Validation loss stops falling while training loss keeps dropping: the model fits the training writers better than new ones.</p></div>
-<div class="keep"><h3>4.5 240-epoch schedule (interim, {now})</h3>
-{table(["Experiment", "Seed", "State", "Best epoch so far", "CER", "WER"], long_status)}
-<p>Interim numbers are not a result. The schedule counts as better only if the three-seed mean beats {pct(am)} by more than 0.2 points. Seed 1 was interrupted by an unexpected computer shutdown after epoch 205 and resumed from its checkpoint.</p></div>
+<div class="keep"><h3>4.5 240-epoch schedule, stronger augmentation</h3>{seed_table(L)}
+<p>Rule set in advance: the three-seed mean must beat {pct(am)} (100 epochs) by more than 0.2 points. Measured gain: {100 * (am - lm):.3f} points, so the rule was <b>not met</b> and 100 epochs stays the default. All three seeds improved, but training takes about 5.0 hours per seed instead of 2.1. The runs were interrupted three times in total (two for seed 1, one for seed 3) and resumed from saved state.</p></div>
 
 <h2 class="page">5. Test result and error analysis (baseline, seed 1)</h2>
 {table(["Measure", "Validation (976 lines)", "Test (2,915 lines)"], [
@@ -259,7 +247,7 @@ tr, svg, .keep {{ break-inside: avoid; }}
 {table(["Reference characters", "Validation lines", "Validation CER", "Test lines", "Test CER"], len_rows)}
 <h3>5.3 Checks that could change the numbers</h3>
 {table(["Question", "Finding"], [
- ("Comparison with published 4.62%", "Reported on a test set after 240 epochs without extra data; split inherited from earlier work. Our run used 100 epochs and different line images, so the gap mixes several differences"),
+ ("Comparison with published 4.62%", "Reported on a test set after 240 epochs without extra data; split inherited from earlier work. Our tested run used 100 epochs and different line images, so the gap mixes several differences. 240 epochs gained 0.19 points on validation; not measured on test"),
  ("Lines impossible for the model", "2 of 2,915 test lines are too narrow; even if perfect, CER would be 6.58% instead of 6.63%"),
  ("Effect of evaluation batch size", "Validation CER 4.18% for single unpadded lines, 4.04% for padded batches"),
  ("Segmentation-flagged lines", "Validation CER 5.71% on flagged lines, 3.75% on the others"),
@@ -277,7 +265,7 @@ tr, svg, .keep {{ break-inside: avoid; }}
 {table(["Problem", "Handling"], [
  ("Evaluation at a different image size from training (CER 52% instead of 16.5%)", "Image size is now stored in checkpoints"),
  ("GPU CTC gradients made repeated runs differ", "CTC loss computed on the CPU; repeat runs identical"),
- ("A run was killed at epoch 18; later the computer shut down at epoch 205", "Resumed from saved state"),
+ ("Training runs stopped early four times (killed process, shutdown, ended session, power off)", "Resumed from saved state"),
  ("First augmentation runs started with unchanged settings", "Stopped, set aside as void, relaunched after checking the saved configuration")])}
 
 <h2>8. Limitations</h2>
@@ -291,8 +279,8 @@ tr, svg, .keep {{ break-inside: avoid; }}
 <h2>9. Status and next steps</h2>
 {table(["Stage", "Work", "State"], [
  ("1", "Literature, datasets, licences", "first pass done"), ("2", "IAM acquisition and exploration", "done"),
- ("3", "Pipeline, tests, baseline", "done"), ("4", "Training, test evaluation, error analysis", "done; target not met"),
- ("5", "Comparative experiments", "in progress (augmentation done, schedule running; transformer models pending)"),
+ ("3", "Pipeline, tests, baseline", "done"), ("4", "Training, test evaluation, error analysis", "run; target not met"),
+ ("5", "Comparative experiments", "in progress (augmentation and schedule done; transformer and preprocessing experiments pending)"),
  ("6", "Prescription data and annotation", "not started"), ("7", "Domain adaptation, lexicon, confidence", "not started"),
  ("8", "Full evaluation and ablations", "not started"), ("9", "Paper", "not started")])}
 <p class="cap">Sources: experiment registry, dataset register and result files under research/ in the project repository. Retsinas et al., arXiv:2404.11339. IAM: Marti and Bunke, 2002.</p>

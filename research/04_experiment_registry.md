@@ -227,3 +227,15 @@ Seed 1 stopped again after epoch 232 (last log write 15:48). No reboot or error 
 
 ### ABL-SCHED1 third interruption (2026-12-04)
 Seeds 1 and 2 had finished all 240 epochs. Seed 3 stopped after epoch 125 because the computer was powered off at 01:57 (Windows event 1074: power off initiated through Explorer in the logged-in session). Resumed at epoch 126 at 02:18 from `last.pt` (copy kept) with `runs/run_l1.sh`. The decision rule is unchanged.
+
+### ABL-SCHED1 result (validation only; all runs finished 2026-12-04)
+| Seed | 100 epochs best CER (epoch) | 240 epochs best CER (epoch) | Difference |
+|---|---|---|---|
+| 1 | 3.94% (98) | 3.71% (232) | −0.22 |
+| 2 | 3.94% (98) | 3.78% (210) | −0.16 |
+| 3 | 3.92% (88) | 3.75% (195) | −0.17 |
+| Mean ± SD | 3.93% ± 0.01 | **3.75% ± 0.03** | **−0.19** |
+
+Other measures, mean of three seeds: WER 16.48% → 15.62%; exact lines 32.5% → 34.0%. Last-epoch CER (no best-epoch selection), mean of three: 3.97% → 3.78%. Training time per seed about 2.1 h → 5.0 h.
+
+**Verdict by the pre-set rule: not met.** The mean gain is 0.186 points; the rule required more than 0.2. **100 epochs stays the default** for later ablations. The threshold was not changed after seeing the results. All three seeds improved and every 240-epoch run beats every 100-epoch run, so there is evidence of a small real gain; it is below the size set in advance as worth 2.4 times the training cost. Limits: three seeds, validation set only, and a longer run offers more epochs to pick the best from. The 240-epoch models were not evaluated on test, so how much of the test gap to 4.62% the schedule explains is **not measured**; a 0.19-point validation gain suggests it is a small part, assuming it carries over to test (unverified). All three runs used `b1_iam_augstrong_240.toml`; seed 1 was resumed twice and seed 3 once. Files: `research/results/EXP-B1-L1-S{1,2,3}/`.

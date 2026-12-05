@@ -111,3 +111,9 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-03: second interruption of ABL-SCHED1
 - Training had stopped after epoch 232 (15:48) without a reboot. Resumed at 233 in a visible terminal with a restartable runner.
+
+## 2026-12-04: third interruption of ABL-SCHED1
+- PC powered off at 01:57 during seed 3 (after epoch 125); resumed at 126 at 02:18.
+
+## 2026-12-05: ABL-SCHED1 result recorded
+- All three 240-epoch seeds finished. Mean validation CER 3.75% vs 3.93% at 100 epochs: gain 0.186, rule (more than 0.2) not met. 100 epochs stays the default. Test set untouched.
