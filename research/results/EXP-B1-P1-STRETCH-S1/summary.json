@@ -1,0 +1,12 @@
+{
+  "exp_id": "EXP-B1-P1-STRETCH-S1",
+  "best_val_cer": 0.03903002877450137,
+  "final_best_checkpoint_metrics": {
+    "cer": 0.03903002877450137,
+    "wer": 0.16668892747428876,
+    "line_accuracy": 0.32889344262295084,
+    "loss": 0.2043565140395868
+  },
+  "total_seconds": 7758.5,
+  "epochs": 100
+}

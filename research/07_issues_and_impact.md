@@ -19,4 +19,4 @@ Written 2026-12-03. "Can alter results" means could change a number or a claim i
 | 14 | `own_annotations`: no labels | Transcribe, record source, remove identifiers | Only if used for numbers | Qualitative use only |
 | 15 | Void launch of ABL-AUG1 (wrong config) | Quarantine | No | Resolved; files kept under `VOID` names |
 | 16 | EXP-S3-002 (GPU CTC non-determinism) | CTC on CPU | Yes | Resolved (S3-003/004) |
-| 17 | ABL-SCHED1 interrupted three times (shutdown, ended session, power off) | Resume from `last.pt` | Unlikely: resume exactness was tested (EXP-S3-006/007) on a short run, not on these runs | Resolved; all three seeds reached epoch 240 |
+| 17 | Training interruptions: ABL-SCHED1 three times (shutdown, desktop-app update, power off), ABL-PRE1 once (desktop-app update) | Resume from `last.pt` | Unlikely: resume exactness was tested (EXP-S3-006/007) on a short run, not on these runs | Resolved; all three seeds reached epoch 240. App updates can recur unless runs are started outside the desktop app |
