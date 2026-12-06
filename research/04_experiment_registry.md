@@ -273,3 +273,14 @@ The binarize run stopped after epoch 82 (last write 23:03:56). Windows applicati
 
 ### Correction to the ABL-SCHED1 second interruption
 The same signature is present at 2026-12-03 15:48:33 (Claude desktop app service stopped for an update; `bash.exe` reported hung and closed), matching the stop after epoch 232. This replaces the earlier unproven explanation.
+
+## EXT-DL1: external code and weights for B3 and B4 (2026-12-06)
+Downloaded with the researcher's explicit approval. Stored outside the repository (not committed): `C:\Users\yash\external\`.
+
+| Item | Source | Version | Licence | Notes |
+|---|---|---|---|---|
+| B3 code, HTR-VT | https://github.com/Intellindust-AI-Lab/HTR-VT (authors' repository; the paper links the older address YutingLi0606/HTR-VT) | commit `649ce7feca3ba55787498b0e1f4c48a38d403e07`, 7.9 MB | Apache-2.0 (LICENSE.txt in repo) | Not run yet. Code read and checked against the paper's split before use. |
+| B4 weights, TrOCR base **stage 1** | https://huggingface.co/microsoft/trocr-base-stage1 (revision `59270604e602d5094b8d344298053f9fd3979dcf`) | `model.safetensors` 1.54 GB, SHA-256 `881612edf38f0bd647f22e22fced77a71f379219ed9043ad121ab0b1e5f762f9` | Licence not yet read from the model card; check before any redistribution | Loads on the GPU environment (384.9 M parameters). |
+| Python packages | pip: transformers 5.26.0, huggingface_hub 2.6.0, safetensors 0.8.0, tokenizers 0.23.3 | | | Added to the GPU environment; list updated in `data_manifests/env_gpu_requirements.txt`. torch unchanged (2.14.1+cu130). |
+
+Choice of stage-1 weights: the published `trocr-*-handwritten` checkpoints were already fine-tuned on IAM, so they would leak IAM training information into a comparison on IAM. Stage 1 was pretrained on other data. Whether stage 1 saw IAM test lines still has to be checked against the TrOCR paper before B4 results are reported. B4 stays a separate "pretrained" track. No training was run and no test data touched.

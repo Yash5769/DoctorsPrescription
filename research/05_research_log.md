@@ -127,3 +127,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 ## 2026-12-06: ABL-PRE1 interim and cause of two stops
 - stretch and median finished; neither reaches the 0.10 screen margin. binarize resumed at epoch 83.
 - The stops of 2026-12-03 15:48 and 2026-12-05 23:04 both coincide with Claude desktop app updates, which close its terminal tabs. Long runs are safer in a terminal outside the app.
+
+## 2026-12-06: external downloads for B3 and B4 (EXT-DL1)
+- With approval: HTR-VT authors' code (Apache-2.0, pinned commit) and TrOCR base stage-1 weights (1.54 GB), outside the repo; transformers added to the GPU environment. Stage-1 chosen so IAM-fine-tuned weights do not leak. Nothing trained yet. Next: read the HTR-VT code against our split, then write pre-registered B3 and B4 configs.
