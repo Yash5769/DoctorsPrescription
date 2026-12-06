@@ -1,0 +1,12 @@
+{
+  "exp_id": "EXP-B1-P1-DESKEW-S1",
+  "best_val_cer": 0.039275964683603455,
+  "final_best_checkpoint_metrics": {
+    "cer": 0.039275964683603455,
+    "wer": 0.1640176305596367,
+    "line_accuracy": 0.3422131147540984,
+    "loss": 0.21106701222110968
+  },
+  "total_seconds": 8251.2,
+  "epochs": 100
+}

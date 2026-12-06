@@ -233,6 +233,8 @@ tr, svg, .keep {{ break-inside: avoid; }}
 <div class="keep"><h3>4.5 240-epoch schedule, stronger augmentation</h3>{seed_table(L)}
 <p>Rule set in advance: the three-seed mean must beat {pct(am)} (100 epochs) by more than 0.2 points. Measured gain: {100 * (am - lm):.3f} points, so the rule was <b>not met</b> and 100 epochs stays the default. All three seeds improved, but training takes about 5.0 hours per seed instead of 2.1. The runs were interrupted three times in total (two for seed 1, one for seed 3) and resumed from saved state.</p></div>
 
+<div class="keep"><h3>4.6 Preprocessing screen, one seed each</h3>{table(["Step", "Best validation CER", "Gain over 3.94% control", "WER", "Promoted"], [("stretch", "3.90%", "0.03", "16.67%", "no"), ("median", "3.91%", "0.03", "16.58%", "no"), ("binarize", "3.99%", "-0.06", "17.04%", "no"), ("deskew", "3.93%", "0.01", "16.40%", "no")])}<p>Rule set in advance: a step gets more seeds only if it beats the control by at least 0.10 points. None did, so preprocessing stays off. One seed per step means this shows "not promoted", not "no effect".</p></div>
+
 <h2 class="page">5. Test result and error analysis (baseline, seed 1)</h2>
 {table(["Measure", "Validation (976 lines)", "Test (2,915 lines)"], [
  ("CER", pct(v001['val_cer']), f"<b>{pct(test['cer'])}</b>"),
@@ -265,7 +267,7 @@ tr, svg, .keep {{ break-inside: avoid; }}
 {table(["Problem", "Handling"], [
  ("Evaluation at a different image size from training (CER 52% instead of 16.5%)", "Image size is now stored in checkpoints"),
  ("GPU CTC gradients made repeated runs differ", "CTC loss computed on the CPU; repeat runs identical"),
- ("Training runs stopped early four times (killed process, shutdown, ended session, power off)", "Resumed from saved state"),
+ ("Training runs stopped early five times (killed process, shutdown, two desktop-app updates that closed the terminal, power off)", "Resumed from saved state"),
  ("First augmentation runs started with unchanged settings", "Stopped, set aside as void, relaunched after checking the saved configuration")])}
 
 <h2>8. Limitations</h2>
@@ -280,7 +282,7 @@ tr, svg, .keep {{ break-inside: avoid; }}
 {table(["Stage", "Work", "State"], [
  ("1", "Literature, datasets, licences", "first pass done"), ("2", "IAM acquisition and exploration", "done"),
  ("3", "Pipeline, tests, baseline", "done"), ("4", "Training, test evaluation, error analysis", "run; target not met"),
- ("5", "Comparative experiments", "in progress (augmentation and schedule done; transformer and preprocessing experiments pending)"),
+ ("5", "Comparative experiments", "in progress (augmentation, schedule and preprocessing done; transformer experiments pending)"),
  ("6", "Prescription data and annotation", "not started"), ("7", "Domain adaptation, lexicon, confidence", "not started"),
  ("8", "Full evaluation and ablations", "not started"), ("9", "Paper", "not started")])}
 <p class="cap">Sources: experiment registry, dataset register and result files under research/ in the project repository. Retsinas et al., arXiv:2404.11339. IAM: Marti and Bunke, 2002.</p>

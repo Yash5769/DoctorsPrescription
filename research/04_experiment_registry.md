@@ -257,14 +257,16 @@ Other measures, mean of three seeds: WER 16.48% â†’ 15.62%; exact lines 32.5% â†
 
 Pre-launch check EXP-B1-P1-V1 (validation images): every config differs from the control only in `data.ops`; lines changed: stretch 976, median 976, binarize 976, deskew 274 of 976; image sizes unchanged. Files: `research/results/EXP-B1-P1-V1/`.
 
-### ABL-PRE1 interim (2026-12-06, screen not finished)
+### ABL-PRE1 result (2026-12-06, screen finished)
 | Arm (seed 1) | Best validation CER (epoch) | Gain over control 3.94% | WER | Exact lines | Screen (needs 0.10) |
 |---|---|---|---|---|---|
 | control EXP-B1-A1-S1 | 3.94% (98) | - | 16.50% | 31.8% | - |
 | stretch | 3.90% (95) | 0.03 | 16.67% | 32.9% | not promoted |
 | median | 3.91% (96) | 0.03 | 16.58% | 33.2% | not promoted |
 | binarize | 3.99% (71) | -0.06 (worse) | 17.04% | 31.8% | not promoted |
-| deskew | running | | | | |
+| deskew | 3.93% (90) | 0.01 | 16.40% | 34.2% | not promoted |
+
+Verdict: no operation reached the 0.10 margin, so no extra seeds were run and `ops = []` stays the default. Single seed per arm: "not promoted", not "no effect". Test set not touched. Runs: `EXP-B1-P1-{STRETCH,MEDIAN,BINARIZE,DESKEW}-S1`, results in `research/results/`.
 
 ### ABL-PRE1 interruption (2026-12-05)
 The binarize run stopped after epoch 82 (last write 23:03:56). Windows application events show the Claude desktop app being updated at 23:04:06 (its service stopped and restarted), which closes the app's terminal tabs. Resumed at epoch 83 on 2026-12-06 at 01:19 from `last.pt` (copy kept).

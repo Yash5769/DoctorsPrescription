@@ -15,7 +15,7 @@ IAM results and prescription results are always reported separately.
 | 2 | Acquire IAM; checksums; EDA (writers, lengths, characters, image sizes); save split IDs | Counts match source; zero writer overlap; licence copy saved | **Done** (label review and noise statistics still open) |
 | 3 | Config-driven pipeline, tests, B1 baseline | Can overfit 100 lines to near-zero CER; same seed reproduces | **Done**: see [06_baseline_design.md](06_baseline_design.md) |
 | 4 | Train B1–B2, error analysis | B1 test CER at most about 1 point above 4.62, or the gap explained | **Run; gate not met** (test CER 6.63%, gap only partly examined: [07](07_issues_and_impact.md)) |
-| 5 | B3–B4, ablations, tuning on validation only | 3 seeds each, intervals reported | **In progress**: augmentation (ABL-AUG1, adopted) and schedule (ABL-SCHED1, not adopted) done; B3–B4 and preprocessing ablations pending |
+| 5 | B3–B4, ablations, tuning on validation only | 3 seeds each, intervals reported | **In progress**: augmentation (ABL-AUG1, adopted) and schedule (ABL-SCHED1, not adopted) done; B3–B4 pending; preprocessing screen (ABL-PRE1) done, none promoted |
 | 6 | Prescription data: raw RxHandBD, page sets, label review, ethics record | Provenance and permission recorded for every set | – |
 | 7 | Domain adaptation; lexicon; confidence | Pre-registered comparison with Stage 6 baseline | – |
 | 8 | Full evaluation and ablations | Every table traces to an experiment ID | – |

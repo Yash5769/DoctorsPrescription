@@ -121,6 +121,9 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 ## 2026-12-05: ABL-PRE1 set up
 - Preprocessing screen pre-registered: four operations, seed 1 each, with promotion and adoption rules. Pre-launch check passed (EXP-B1-P1-V1).
 
+## 2026-12-06: ABL-PRE1 finished
+- deskew 3.93% (0.01 better than control 3.94%), not promoted. No operation reached the 0.10 margin; no extra seeds; preprocessing stays off. Test set untouched.
+
 ## 2026-12-06: ABL-PRE1 interim and cause of two stops
 - stretch and median finished; neither reaches the 0.10 screen margin. binarize resumed at epoch 83.
 - The stops of 2026-12-03 15:48 and 2026-12-05 23:04 both coincide with Claude desktop app updates, which close its terminal tabs. Long runs are safer in a terminal outside the app.

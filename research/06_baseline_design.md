@@ -40,4 +40,4 @@ Training-subset CER measures memorisation only. It says nothing about generalisa
 - Training length: at about 62 s per epoch, the reference's 800 epochs would take about 14 hours; Stage 4 will use a shorter schedule and report it as such.
 - Greedy decoding only; no language model or lexicon.
 - Learning-rate instability appeared with constant 1e-3 during the memorisation run (CER briefly rose between epochs 90 and 100). The full schedule uses step decay.
-- Preprocessing options are implemented and unit tested but their effect on accuracy is not yet measured.
+- Preprocessing options are implemented and unit tested and screened with one seed each (ABL-PRE1): none improved validation CER by the 0.10 needed, so none is used.
