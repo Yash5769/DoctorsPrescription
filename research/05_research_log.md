@@ -130,3 +130,8 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-06: external downloads for B3 and B4 (EXT-DL1)
 - With approval: HTR-VT authors' code (Apache-2.0, pinned commit) and TrOCR base stage-1 weights (1.54 GB), outside the repo; transformers added to the GPU environment. Stage-1 chosen so IAM-fine-tuned weights do not leak. Nothing trained yet. Next: read the HTR-VT code against our split, then write pre-registered B3 and B4 configs.
+
+## 2026-12-06: B3 (HTR-VT) preparation
+- Added `research/scripts/prepare_htrvt_data.py`: builds HTR-VT's input folder (`data/processed/htrvt_iam`, not committed) from our Aachen train and validation lists and XML labels, so B3 and B1 see identical lines. No test list written.
+- Installed timm, scikit-image, tensorboard, scipy, opencv-python-headless in the GPU environment. `editdistance` cannot be built on Python 3.14, so a pure-Python stand-in lives outside the repo (`C:\Users\yash\external\shims\editdistance.py`).
+- HTR-VT's own settings: 53.5 M parameters, 512x64 input, batch 128, 100,000 iterations with SAM. A 41-iteration speed test was started twice and cut off by session ends; speed not measured yet. B3 not started; not yet pre-registered.
