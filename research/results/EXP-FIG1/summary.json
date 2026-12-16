@@ -1,0 +1,26 @@
+{
+  "val_cer_epochs": {
+    "control": {
+      "epochs": 100,
+      "min": 4.160415795643655
+    },
+    "aug": {
+      "epochs": 100,
+      "min": 3.95137027290688
+    },
+    "aug240": {
+      "epochs": 240,
+      "min": 3.765278768352967
+    }
+  },
+  "reliability": {
+    "words_pooled": {
+      "raw": 22420,
+      "temp": 22420
+    },
+    "ece_10bins_pooled": {
+      "raw": 0.09720671883737945,
+      "temp": 0.009449838112541492
+    }
+  }
+}

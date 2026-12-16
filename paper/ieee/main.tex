@@ -1,0 +1,491 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+
+\newcommand{\cer}{\mathrm{CER}}
+
+\begin{document}
+
+\title{Calibrated Abstention for CTC Handwriting Recognition:\\A Writer-Independent Study on IAM toward Safer Prescription Reading}
+
+\author{\IEEEauthorblockN{Yash Srivastava}
+\IEEEauthorblockA{Email: yashsri4321@gmail.com}}
+
+\maketitle
+
+\begin{abstract}
+A system that reads handwritten prescriptions has to know when it cannot read them, because a confident misreading
+can turn one drug name into another. We study this requirement on the IAM handwriting database before any
+prescription data are used. A 7.3\,M-parameter CNN--BiLSTM--CTC line recogniser, developed with pre-registered
+experiments, three seeds per configuration and paired writer-level significance tests, reaches 5.86\% character error
+rate (CER) on the writer-independent test set, 0.77 points below our baseline ($p<0.0001$). Four image preprocessing
+steps had no detectable effect. We then compare five confidence scores. At word level, abstaining on the least
+confident 21\% of words lowers the error among accepted words from 14.8\% to 5\%. At line level, the CTC probability of
+the decoded string ranks errors far better than the common average of per-frame maxima. The raw probabilities are
+overconfident; one temperature fitted on half of the validation writers lowers word-level expected calibration error
+on the other half from 9.8\% to 1.4\%, and with calibrated probabilities a threshold chosen without any labels from the
+new writers keeps realised word error at 5.05\% for a 5\% target. A systematic search of 1,682 records shows that
+published prescription readers rarely report abstention or calibration, while recent work has begun to count
+wrong-drug substitutions. Code, configurations and per-run results are public.
+\end{abstract}
+
+\begin{IEEEkeywords}
+handwritten text recognition, connectionist temporal classification, selective prediction, calibration, medical
+prescriptions
+\end{IEEEkeywords}
+
+\section{Introduction}
+Handwritten prescriptions are still common, and reading them by machine has drawn many studies. Recent benchmarks
+show why caution is needed. On 2,000 Egyptian prescriptions, three pharmacists reached 94.3\% medication
+identification F1 while the best of 20 vision-language models reached 35.3\%, and the models' wrong drug names were
+real drugs from other therapeutic classes~\cite{mohamed2026rosheta}. RxScribe Bench separates a fabricated drug from a
+misread dose because the two carry different clinical risk~\cite{rxscribe2026}. A review of 20 prescription-reading
+studies estimates that raw OCR passes on about 59\% of errors that produce a valid but wrong word without any
+signal~\cite{karunathilaka2026review}. A reader for this domain therefore needs a way to say ``I cannot read this'',
+and the probability behind that decision should mean what it says.
+
+Handwritten text recognition (HTR) has improved a great deal since CTC training made it possible to learn from
+unsegmented line transcriptions~\cite{graves2006ctc}. Convolutional and recurrent layers can be trained jointly as one
+network~\cite{shi2017crnn}, convolutional front ends with one-dimensional recurrent layers match multidimensional LSTMs
+at lower cost~\cite{puigcerver2017}, and a compact CNN--BiLSTM--CTC recipe
+reaches 4.62\% test CER on IAM lines without extra data~\cite{retsinas2024best}. Most of this work reports average
+error. Rejection of uncertain outputs was studied extensively for HMM recognisers~\cite{bertolami2006rejection,
+zimmermann2004sentence,koerich2004rejection,pitrelli2003confidence}, and calibration of modern sequence recognisers
+has been examined for scene text~\cite{slossberg2023calibration,huang2021casls} and for HTR~\cite{ayllon2024calibration,
+zhu2019calibration}.
+
+This paper builds the confidence layer that a prescription reader would need and tests it where large, writer-labelled
+data exist: IAM~\cite{marti2002iam}. Our contributions are:
+\begin{enumerate}
+  \item A reproducible, writer-independent CTC baseline in which every experiment was registered with its decision
+        rule before it ran, with three seeds per configuration and paired writer-level bootstrap tests, including a
+        null result for four preprocessing operations.
+  \item A comparison of five confidence scores for a CTC recogniser at line and word level under risk--coverage
+        evaluation.
+  \item A held-out-writer calibration study with temperature and Platt scaling, and a label-free rule that sets an
+        abstention threshold for unseen writers from calibrated probabilities alone.
+  \item A systematic search of the literature on prescription reading and on confidence in text recognition, with
+        its queries, screening decisions and extracted data public.
+\end{enumerate}
+
+\section{Related work}
+\subsection{Line-level HTR}
+The IAM database holds English handwriting from 657 writers~\cite{marti2002iam}. CTC~\cite{graves2006ctc} lets a
+recurrent network learn alignments from line transcriptions, and the CRNN design joins feature extraction, sequence
+modelling and transcription in one trainable network~\cite{shi2017crnn}. Puigcerver showed that convolutional layers
+followed by one-dimensional LSTMs reach the accuracy of multidimensional LSTMs and that random distortions during
+training improve accuracy considerably~\cite{puigcerver2017}. Retsinas et al.\ reduced IAM line CER from 5.93\% to
+4.62\% by keeping the aspect ratio, flattening features by column-wise max-pooling and adding an auxiliary CTC
+head~\cite{retsinas2024best}. HTR-VT reports 4.7\% CER on the Aachen split with a vision transformer trained without
+extra data~\cite{li2024htrvt}. With large synthetic pretraining, TrOCR reaches 2.89--4.22\%~\cite{li2021trocr} and
+DTrOCR 2.38\%~\cite{fujitake2023dtrocr}. Paragraph-level results such as VAN~\cite{coquenet2020van} use a different
+task and are not compared here.
+
+\subsection{Rejection and confidence in handwriting recognition}
+Bertolami et al.\ proposed confidence measures for rejecting words in offline handwritten text lines and showed on IAM
+that they beat normalised likelihoods and local n-best lists~\cite{bertolami2006rejection}; the same group compared
+rejection strategies for whole sentences with an HMM recogniser and a bigram language model~\cite{zimmermann2004sentence}.
+Koerich raised the reliability of a handwritten word recogniser from about 78\% to 94\% while rejecting 30\% of word
+hypotheses, using global, class-dependent and hypothesis-dependent thresholds~\cite{koerich2004rejection}. Pitrelli and
+Perrone rejected 90\% of a word recogniser's errors while falsely rejecting 33\% of correct words~\cite{pitrelli2003confidence}.
+Word posteriors from confusion networks have served as confidence for detecting and correcting errors in on-line
+sentence recognition~\cite{quiniou2007confusion}. For Chinese text, Wang et al.\ transformed classifier outputs into
+confidences with sigmoid, softmax and Dempster--Shafer forms whose parameters were fitted by cross-entropy on validation
+data~\cite{wang2011ct}, and Dempster--Shafer combination of HMM recognisers has been used to reject words on RIMES and
+IFN/ENIT~\cite{burger2011ds}. In deep learning, selective classification lets a user fix a target risk and reject inputs
+to meet it~\cite{geifman2017selective}. Recent abstention methods for vision-language OCR use geometric
+probes~\cite{gong2026grc} or probes on internal representations~\cite{yao2025probes}.
+
+\subsection{Calibration of sequence recognisers}
+Guo et al.\ found modern neural networks poorly calibrated and temperature scaling, a one-parameter form of Platt scaling,
+effective for repairing them~\cite{guo2017calibration}; Platt scaling and isotonic regression had earlier been compared
+as post-hoc corrections~\cite{niculescu2005probabilities}, and binning methods such as BBQ calibrate binary
+classifiers non-parametrically~\cite{naeini2015ece}. For scene text, Slossberg et al.\ found recognisers consistently
+overconfident and reduced word-level calibration error by up to about seven times~\cite{slossberg2023calibration};
+label smoothing that uses contextual confusion statistics has also been proposed~\cite{huang2021casls}. Calibration of
+recurrent text recognisers~\cite{zhu2019calibration} and of state-of-the-art HTR models~\cite{ayllon2024calibration}
+has been studied, and learned confidence modules reduce the calibration error of CTC speech recognisers compared with
+the CTC softmax~\cite{naowarat2023ctcconf}. Our calibration findings should be read against this work: they confirm
+known behaviour on our recogniser and add a test of threshold transfer to unseen writers.
+
+\subsection{Prescription reading}
+Public word-level data come mainly from Bangladesh: RxHandBD has 5,578 word images (1,559 distinct entries, resized to
+128$\times$128)~\cite{islam2026rxhandbd}, and the Doctor's Handwritten Prescription BD set holds word crops screened to
+drug terms~\cite{rahim2026doctorbd}. On-line handwriting of 480 medical terms has been recognised with a BiLSTM at 93.0\%
+accuracy~\cite{tabassum2022medwords}. A YOLO and TrOCR pipeline with a Bangladesh-specific dictionary raised exact-match
+accuracy on medicine crops from 73.6\% to 75.2\%~\cite{roy2026yolotrocr}. Paul et al.\ extracted medicine names from
+9,645 private prescriptions with a doctor-disjoint split~\cite{paul2023weakly}. Clinical HTR at line level now has the
+BCD dataset of 13,916 lines from Brazilian forms~\cite{rocha2026bcd}. Two recent works address safety directly.
+Deng's lexicon post-processing lowered WER from 8.5\% to 3.2\% and notes that forcing out-of-lexicon terms onto
+plausible drug names is dangerous~\cite{deng2026lexicon}. A code release on look-alike drug names reduces a
+``confusable wrong-drug'' rate on RxHandBD and Doctor's BD through margin-ranking and severity-weighted fine-tuning,
+at a cost in correct reads~\cite{ocrlasa2026}. An on-device reader cut unsafe outputs from 45 to 1 with a rule-based
+backstop on 49 photographs of 15 synthetic prescriptions~\cite{jayaraman2026ondevice}.
+
+\section{Data and protocol}
+We use IAM~3.0 with the common Aachen line split (Table~\ref{tab:iam}) and verified from the form metadata that no
+writer appears in two parts. Labels are the XML transcriptions. The training split has 79 characters, every test
+character occurs in it, and 15.5\% of test words never occur in training, so the recogniser must spell them from
+characters.
+
+\begin{table}[t]
+\caption{IAM Aachen split (writer-disjoint)}\label{tab:iam}
+\centering\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Part & Lines & Forms & Writers\\
+\midrule
+Train & 6,482 & 747 & 283\\
+Validation & 976 & 116 & 56\\
+Test & 2,915 & 336 & 161\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each experiment was registered with its question, settings and decision rule before it ran, and each run wrote its
+configuration, environment, split checksums, per-epoch metrics and predictions to a new directory. All choices were
+made on validation data. The test set can be read only through a guarded command and was read twice: once for the
+baseline (one seed) and once for the final configuration (three seeds). Before training, the pipeline passed four
+gates: memorising 100 lines (CER 0.02\%), bit-identical repeated runs (CTC loss computed on the CPU, because the GPU
+CTC backward pass is not deterministic), identical results after stop and resume, and a pilot on the full training set.
+
+Uncertainty is estimated by bootstrapping the 56 validation or 161 test writers. Two configurations are compared on
+identical lines with a paired writer bootstrap (10,000 resamples) of the CER difference, pooling the seeds of each
+configuration.
+
+\section{Method}
+\subsection{Recogniser}
+Figure~\ref{fig:pipeline} shows the pipeline. Lines are scaled to 64\,px height with the aspect ratio kept (width cap
+1,600\,px). A residual CNN (stem of 7$\times$7 convolutions, then stages of 2, 3 and 2 residual blocks with 64, 128
+and 256 channels) gives a width stride of 8, so a typical 43-character line yields about 118 frames and only 3 of
+6,482 training lines are too short for CTC. Following~\cite{retsinas2024best}, features are max-pooled over height,
+passed to a 3-layer BiLSTM (256 units per direction), and an auxiliary linear CTC head on the pooled CNN features is
+trained with weight 0.1. CTC input lengths are computed per line from the unpadded width, and the LSTM runs on packed
+sequences, so padding cannot change valid frames. The model has 7,322,240 parameters and decodes greedily without a
+lexicon.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=7mm,inner sep=2pt,text width=14mm},
+  arr/.style={-{Latex[length=1.6mm]}}]
+\node[box] (img) {Line image\\$64\times W$};
+\node[box,right=3mm of img] (cnn) {Residual CNN\\stride 8};
+\node[box,right=3mm of cnn] (pool) {Max-pool\\over height};
+\node[box,right=3mm of pool] (rnn) {3-layer\\BiLSTM};
+\node[box,below=5mm of rnn] (ctc) {Frame\\posteriors};
+\node[box,left=3mm of ctc] (dec) {Greedy CTC\\decoding};
+\node[box,left=3mm of dec] (conf) {Confidence,\\temperature $\tau$};
+\node[box,left=3mm of conf] (out) {Accept or\\abstain};
+\draw[arr] (img) -- (cnn); \draw[arr] (cnn) -- (pool); \draw[arr] (pool) -- (rnn);
+\draw[arr] (rnn) -- (ctc); \draw[arr] (ctc) -- (dec); \draw[arr] (dec) -- (conf); \draw[arr] (conf) -- (out);
+\end{tikzpicture}
+\caption{Recognition and abstention pipeline. The auxiliary CTC head used in training is omitted.}
+\label{fig:pipeline}
+\end{figure}
+
+For a line $x$ with label $y$ and frame posteriors $P(\cdot\mid x)_t$, $t=1,\dots,T$, CTC minimises
+\begin{equation}
+  \mathcal{L}(x,y) = -\log \sum_{\pi\in\mathcal{B}^{-1}(y)} \prod_{t=1}^{T} P(\pi_t\mid x)_t,
+\end{equation}
+where $\mathcal{B}$ removes repeated symbols and then blanks~\cite{graves2006ctc}. Training uses AdamW~\cite{loshchilov2019adamw}
+(learning rate $10^{-3}$, weight decay $5\cdot10^{-5}$, batch 16, gradient clipping at 5) with tenfold learning-rate
+drops at 50\% and 75\% of training, and keeps the epoch with the lowest validation CER.
+
+\subsection{Confidence scores}
+Let $m_t=\max_k P(k\mid x)_t$. Greedy decoding gives $\hat y$; each emitted character $c$ comes from a run of frames
+$R_c$ and receives $s_c=\max_{t\in R_c} m_t$. Words are the space-separated runs of $\hat y$. We compare
+\begin{align}
+  \text{L-frame:}\ & \Big(\textstyle\prod_{t=1}^{T} m_t\Big)^{1/T}, \qquad \text{L-charmin:}\ \min_{c\in\hat y} s_c,\\
+  \text{L-ctc:}\ & P(\hat y\mid x)^{1/|\hat y|},\quad P(\hat y\mid x)=\textstyle\sum_{\pi\in\mathcal{B}^{-1}(\hat y)}\prod_t P(\pi_t\mid x)_t,\\
+  \text{W-charmin:}\ & \min_{c\in w} s_c, \qquad \text{W-prod:}\ \textstyle\prod_{c\in w} s_c .
+\end{align}
+L-frame includes blank frames and is a common default; L-ctc sums over all alignments of the decoded string.
+
+\subsection{Calibration and abstention}
+Temperature scaling replaces $P(\cdot\mid x)_t$ by $\mathrm{softmax}(\log P(\cdot\mid x)_t/\tau)$, which equals scaling
+the logits and leaves $\hat y$ unchanged~\cite{guo2017calibration}. We fit $\tau$ on a grid of 91 values in $[0.5,5]$
+by minimising the log loss of a score read as the probability that the word (or line) is correct, and compare with
+Platt scaling~\cite{niculescu2005probabilities}. A system with threshold $\theta$ accepts outputs with score at least
+$\theta$; coverage $\phi(\theta)$ is the accepted share and selective risk $R(\theta)$ the error rate among accepted
+outputs. Given calibrated probabilities $p_i$ on new data, the \emph{label-free} rule for target risk $r$ accepts the
+most confident outputs while
+\begin{equation}
+  \frac{1}{|A|}\sum_{i\in A}(1-p_i)\le r,
+\end{equation}
+so it needs no labels from the new writers.
+
+\subsection{Metrics}
+$\cer=\sum_i d(\hat y_i,r_i)/\sum_i |r_i|$ for edit distance $d$; WER is the same over words. Word accuracy is the
+share of reference words matched in a minimum-edit word alignment. For abstention we report the area under the
+risk--coverage curve (AURC), its excess over an oracle ordering (E-AURC), coverage at fixed risk, and expected
+calibration error (ECE) with 15 equal-width bins.
+
+\section{Results}
+\subsection{Baseline development}
+Table~\ref{tab:val} and Fig.~\ref{fig:curves} summarise the validation results. Stronger augmentation (higher
+probability and wider ranges of rotation, slant, vertical scale, photometric change and stroke thickness) lowered CER
+by 0.20 points, and a 240-epoch schedule, the length used in~\cite{retsinas2024best}, by a further 0.19 points
+(Table~\ref{tab:paired}). The 240-epoch gain fell just short of the 0.2-point threshold we had set for adopting it as the
+default for later ablations, yet the paired test shows it is real; last-epoch CER also improves (3.97\% to 3.78\%), so it
+does not come from picking the best epoch. We took the 240-epoch configuration as final because it had the lowest
+validation CER; that choice was made after the paired test, outside the pre-set rule. Contrast stretching, median filtering, binarisation and deskewing, each
+screened with one seed, changed CER by $-0.03$ to $+0.06$ points with every interval including zero.
+
+\begin{table*}[t]
+\caption{Validation results (976 lines, 56 writers), mean $\pm$ SD over three seeds, \%}\label{tab:val}
+\centering\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Configuration & CER & WER & CER, case-folded & Line accuracy & Word accuracy\\
+\midrule
+Baseline, 100 epochs & 4.13 $\pm$ 0.10 & 17.25 $\pm$ 0.32 & 4.00 $\pm$ 0.10 & 32.0 $\pm$ 1.0 & 83.46 $\pm$ 0.32\\
++ stronger augmentation & 3.93 $\pm$ 0.01 & 16.48 $\pm$ 0.13 & 3.78 $\pm$ 0.01 & 32.6 $\pm$ 0.9 & 84.18 $\pm$ 0.06\\
++ 240 epochs (final) & 3.75 $\pm$ 0.03 & 15.62 $\pm$ 0.12 & 3.58 $\pm$ 0.03 & 34.0 $\pm$ 0.3 & 85.03 $\pm$ 0.08\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Paired writer-bootstrap tests on validation (CER points, B minus A)}\label{tab:paired}
+\centering\footnotesize
+\begin{tabular}{llccc}
+\toprule
+A & B & $\Delta$ & 95\% CI & $p$\\
+\midrule
+Baseline & + augmentation & $-0.20$ & $[-0.33,-0.08]$ & 0.0006\\
++ augmentation & + 240 epochs & $-0.19$ & $[-0.31,-0.08]$ & 0.0004\\
+Baseline & Final & $-0.39$ & $[-0.58,-0.22]$ & $<$0.0001\\
+\midrule
+Seed-1 control & Stretch & $-0.03$ & $[-0.20,+0.14]$ & 0.72\\
+ & Median & $-0.03$ & $[-0.17,+0.14]$ & 0.77\\
+ & Binarise & $+0.06$ & $[-0.11,+0.23]$ & 0.50\\
+ & Deskew & $-0.01$ & $[-0.18,+0.19]$ & 0.92\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=5.2cm,xlabel={Epoch},ylabel={Validation CER (\%)},
+  xmin=1,xmax=240,ymin=3.5,ymax=8,unbounded coords=jump,legend style={font=\scriptsize,at={(0.98,0.98)},anchor=north east},
+  tick label style={font=\scriptsize},label style={font=\footnotesize}]
+\addplot[blue,thick] table[x=epoch,y=control]{figures/val_cer_epochs.dat};
+\addplot[red,thick,dashed] table[x=epoch,y=aug]{figures/val_cer_epochs.dat};
+\addplot[black!70!green,thick] table[x=epoch,y=aug240]{figures/val_cer_epochs.dat};
+\legend{Baseline, + augmentation, + 240 epochs}
+\end{axis}
+\end{tikzpicture}
+\caption{Validation CER per epoch, mean of three seeds at each epoch. The drops follow the learning-rate steps at 50\%
+and 75\% of training. Values above 8\% (early epochs) are cut off.}
+\label{fig:curves}
+\end{figure}
+
+\subsection{Test results and errors}
+On the test set (Table~\ref{tab:test}), the final configuration reaches 5.86\% CER and 21.15\% WER, 0.77 points
+(11.5\% relative) below the baseline (paired 95\% CI $[-1.02,-0.54]$, $p<0.0001$; 114 of 161 writers improve). For
+seed 1 the test gain (0.75 points) is about twice the validation gain (0.33 points), and the hardest test writer
+improves from 49.3\% to about 37\% CER. We remain
+1.24 points above the 4.62\% of~\cite{retsinas2024best} with the same schedule; line preparation (their code crops forms
+by word boxes) and the evaluation partition differ and were not tested. The baseline's most frequent confusions on test
+are a$\to$o (196), o$\to$a (138), r$\to$s (107) and s$\to$r (97). In a manual review of the six worst validation lines,
+three were label or segmentation errors that the model read correctly, so measured CER slightly overstates model error.
+Evaluating single unpadded lines instead of padded batches raised validation CER from 4.04\% to 4.18\%.
+
+\begin{table}[t]
+\caption{IAM Aachen test results (2,915 lines, 161 writers), \%}\label{tab:test}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Model & CER & WER & Line acc.\\
+\midrule
+Baseline (seed 1) & 6.63 & 23.83 & 25.0\\
+Final, 3 seeds & 5.86 $\pm$ 0.03 & 21.15 $\pm$ 0.12 & 27.9 $\pm$ 0.1\\
+\midrule
+Retsinas et al.~\cite{retsinas2024best} & 4.62 & 15.89 & --\\
+HTR-VT~\cite{li2024htrvt} & 4.7 & 14.9 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Confidence and abstention}
+All confidence results use the three final seeds on validation; the decoded text matches each run's saved predictions
+exactly. Without abstention, 14.8\% of predicted words and 66.0\% of lines contain an error. Table~\ref{tab:conf} and
+Fig.~\ref{fig:riskcov} show that abstaining on the 21\% least confident words lowers word error among accepted words to
+5\%, and abstaining on 46\% lowers it to 2\%. The two word scores perform almost identically. At line level the choice of
+score has a large effect: L-frame has an E-AURC of 26.3 against 11.9 for L-ctc, and at a selective CER of 2\% it keeps
+13\% of lines against 60\%. For HMM line recognisers, Bertolami et al.\ likewise found that the choice of confidence
+measure changes how many errors can be rejected~\cite{bertolami2006rejection}.
+
+\begin{table}[t]
+\caption{Confidence scores on validation, mean $\pm$ SD over three seeds}\label{tab:conf}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Word score & AURC (\%) & E-AURC (\%) & Cov.\ at 5\% risk\\
+\midrule
+W-charmin & 3.34 $\pm$ 0.06 & 2.18 $\pm$ 0.06 & 78.5 $\pm$ 0.2\\
+W-prod & 3.29 $\pm$ 0.05 & 2.13 $\pm$ 0.05 & 79.0 $\pm$ 0.1\\
+\midrule
+Line score & AURC (\%) & E-AURC (\%) & Cov.\ at sel.\ CER 2\%\\
+\midrule
+L-frame & 55.7 $\pm$ 1.0 & 26.3 $\pm$ 1.1 & 12.7\\
+L-charmin & 43.3 $\pm$ 0.5 & 13.9 $\pm$ 0.2 & 50.9\\
+L-ctc & 41.3 $\pm$ 0.8 & 11.9 $\pm$ 0.7 & 60.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2,vertical sep=14mm},width=\columnwidth,height=4.2cm,
+  xmin=0.05,xmax=1,tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west}]
+\nextgroupplot[xlabel={Word coverage},ylabel={Word risk (\%)},ymin=0,ymax=16]
+\addplot[blue,thick] table[x=coverage,y=wprod]{figures/risk_cov_word.dat};
+\addplot[red,thick,dashed] table[x=coverage,y=wcharmin]{figures/risk_cov_word.dat};
+\legend{W-prod, W-charmin}
+\nextgroupplot[xlabel={Line coverage},ylabel={Selective CER (\%)},ymin=0,ymax=4]
+\addplot[black,thick,dotted] table[x=coverage,y=lframe]{figures/sel_cer_line.dat};
+\addplot[red,thick,dashed] table[x=coverage,y=lcharmin]{figures/sel_cer_line.dat};
+\addplot[blue,thick] table[x=coverage,y=lctc]{figures/sel_cer_line.dat};
+\legend{L-frame, L-charmin, L-ctc}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Error among accepted outputs against coverage (validation, mean of three seeds, coverage steps of 5\%).
+Top: words. Bottom: lines.}
+\label{fig:riskcov}
+\end{figure}
+
+\subsection{Calibration}
+Read as $P(\text{line exact})$, the raw L-ctc probability averages 0.63 while only 0.34 of lines are exact, and among
+lines rated above 0.8 only 62.5\% are exact. We fitted each calibrator on one half of the validation writers and measured
+it on the other half, in both directions and for three seeds (Table~\ref{tab:calib}, Fig.~\ref{fig:reliability}).
+Temperature scaling lowered word ECE from 9.77\% to 1.43\% and line ECE from 29.5\% to 6.6\%, slightly better than Platt
+scaling, and it also improved the word ranking a little (AURC 3.35\% to 3.28\%). The fitted temperature hardly varied
+across seeds and writer halves (2.10--2.15 for words, 1.80--1.89 for lines), which suggests the trained model sets it
+and the choice of fitting writers barely moves it. These results agree with earlier reports of overconfident
+sequence recognisers~\cite{slossberg2023calibration,ayllon2024calibration,guo2017calibration}.
+
+\begin{table}[t]
+\caption{Calibration measured on held-out writer halves (mean of 3 seeds $\times$ 2 directions)}\label{tab:calib}
+\centering\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Level & Calibrator & ECE (\%) & Brier & Mean $p$ / accuracy\\
+\midrule
+\multirow{3}{*}{Word} & Raw & 9.77 & 0.102 & 0.949 / 0.851\\
+ & Temperature & 1.43 & 0.080 & 0.848 / 0.851\\
+ & Platt & 1.84 & 0.082 & 0.852 / 0.851\\
+\midrule
+\multirow{3}{*}{Line} & Raw & 29.48 & 0.251 & 0.634 / 0.339\\
+ & Temperature & 6.62 & 0.146 & 0.337 / 0.339\\
+ & Platt & 7.42 & 0.155 & 0.337 / 0.339\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\columnwidth,height=5.4cm,xmin=0,xmax=1,ymin=0,ymax=1,
+  xlabel={Predicted P(word correct)},ylabel={Observed accuracy},unbounded coords=jump,
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  legend style={font=\scriptsize,at={(0.02,0.98)},anchor=north west}]
+\addplot[gray,dashed,domain=0:1] {x};
+\addplot[red,thick,mark=square*,mark size=1.4pt] table[x=raw_conf,y=raw_acc]{figures/reliability_word.dat};
+\addplot[blue,thick,mark=*,mark size=1.4pt] table[x=temp_conf,y=temp_acc]{figures/reliability_word.dat};
+\legend{Perfect calibration, Raw, Temperature}
+\end{axis}
+\end{tikzpicture}
+\caption{Reliability of W-prod on held-out writer halves, pooled over three seeds and both directions (22,420 words,
+10 bins). Pooled 10-bin ECE is 9.7\% raw and 0.9\% after temperature scaling.}
+\label{fig:reliability}
+\end{figure}
+
+Calibration decides whether thresholds can be set for new writers without their labels (Table~\ref{tab:thresh}). A
+threshold copied from the labelled half meets a 5\% target on average but varies widely (3.8--6.8\% with raw scores). With raw
+probabilities the label-free rule fails (14.5\% error at a 5\% target). With temperature-calibrated probabilities it
+yields 5.05\% (range 4.46--5.78\%) at 80\% coverage; at a 2\% target it overshoots slightly (2.45\%), so strict targets
+need a margin. We did not find this label-free transfer test in the literature searched (Section~\ref{sec:search}).
+
+\begin{table}[t]
+\caption{Word thresholds applied to unseen writer halves: realised error among accepted words, mean (range over 6
+cases), and coverage, \%}\label{tab:thresh}
+\centering\footnotesize
+\begin{tabular}{llcc}
+\toprule
+Scores & Threshold & Target 2\% & Target 5\%\\
+\midrule
+Raw & Label-free & 10.86 (10.0--11.9), 93.5 & 14.51 (13.4--16.0), 99.5\\
+Raw & Copied & 2.09 (1.5--2.8), 54.6 & 5.29 (3.8--6.8), 79.2\\
+Temperature & Copied & 2.14 (1.6--2.8), 56.8 & 5.06 (4.1--6.6), 79.6\\
+Temperature & Label-free & 2.45 (1.9--2.8), 61.5 & 5.05 (4.5--5.8), 79.7\\
+Platt & Label-free & 2.40 (1.9--2.9), 59.1 & 4.93 (4.3--5.6), 78.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Systematic literature search}\label{sec:search}
+We searched OpenAlex, PubMed and arXiv on 16 December 2026 with six concept queries covering prescription
+recognition, rejection and confidence in text recognition, drug-name correction, calibration of sequence recognisers,
+synthetic medical handwriting and clinical handwriting datasets. Semantic Scholar refused most unauthenticated queries
+and contributed one record. Of 2,201 retrieved records, 1,682 were unique; 206 passed title screening and 165 were
+included after abstract screening by one reviewer. Table~\ref{tab:lit} lists what the prescription studies we could read
+measure. Most of the 110 included prescription-reading records are closed-vocabulary word classifiers or application
+pipelines; outside Paul et al.~\cite{paul2023weakly} we found no doctor-independent evaluation, and we found no study that
+reports calibration or risk--coverage for medication-name recognition. The wrong-drug harm itself is now measured in
+several places~\cite{ocrlasa2026,mohamed2026rosheta,karunathilaka2026review}.
+
+\begin{table}[t]
+\caption{What prescription-reading studies measure (from abstracts, a code release and benchmark descriptions)}\label{tab:lit}
+\centering\scriptsize
+\begin{tabular}{p{2.3cm}p{2.4cm}p{2.6cm}}
+\toprule
+Study & Data & Safety measure, abstention\\
+\midrule
+Paul et al.~\cite{paul2023weakly} & 9,645 private, doctor-disjoint & Name Jaccard; none\\
+Tabassum et al.~\cite{tabassum2022medwords} & 480 terms, on-line & Accuracy; none\\
+Roy et al.~\cite{roy2026yolotrocr} & BD crops + dictionary & Exact match; none\\
+Deng~\cite{deng2026lexicon} & Clinical lexicon, U-Net & WER; flags high-risk words\\
+ocr-lasa-safety~\cite{ocrlasa2026} & RxHandBD, Doctor's BD & Wrong-drug rate; none\\
+Rosheta~\cite{mohamed2026rosheta} & 2,000 Egyptian & F1 vs pharmacists; none\\
+RxScribe Bench~\cite{rxscribe2026} & Indian outpatient & Hallucination axis; none\\
+Jayaraman~\cite{jayaraman2026ondevice} & 15 synthetic & Unsafe outputs; rule backstop\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and limitations}
+The confidence layer studied here transfers directly to word-level prescription reading: a calibrated word probability,
+a threshold set without labels from a new doctor, and abstention in place of a dictionary guess. Our next experiment
+compares, on the public Bangladeshi word sets~\cite{islam2026rxhandbd,rahim2026doctorbd}, how often plain, nearest-neighbour
+and calibrated-abstention correction turn an unreadable word into a different valid drug at equal coverage, for
+medication names seen and unseen in training.
+
+The study has limits. Our test CER is 1.24 points above a comparable published model, and the cause is not
+established. Validation data selected each run's best epoch and also served the confidence and calibration studies,
+although fitting and measuring used disjoint writers. Some IAM labels are wrong, and labels were not corrected. Calibration
+was fitted on 28 writers of general English; drug names, other scripts and other scanners may need their own fit. The
+literature search had one screener, missed most of Semantic Scholar, and could not open several paywalled papers,
+including the full text of~\cite{ayllon2024calibration}. Only one recogniser architecture is evaluated here.
+
+\section*{Data and code availability}
+IAM is licensed for non-commercial research and is not redistributed. Configurations, code, split lists, run records,
+screening decisions and figure data are in the project repository (https://github.com/Yash5769/DoctorsPrescription).
+No patient data were used.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
