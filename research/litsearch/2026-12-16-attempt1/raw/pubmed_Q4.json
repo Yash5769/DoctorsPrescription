@@ -1,0 +1,83 @@
+{
+ "time": "2026-12-16 14:59:25",
+ "query": "(\"connectionist temporal classification\"[tiab] OR CTC[tiab] OR \"text recognition\"[tiab] OR \"handwriting recognition\"[tiab]) AND (calibration[tiab] OR \"temperature scaling\"[tiab])",
+ "status": "ok",
+ "total": 53,
+ "calls": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22connectionist+temporal+classification%22%5Btiab%5D+OR+CTC%5Btiab%5D+OR+%22text+recognition%22%5Btiab%5D+OR+%22handwriting+recognition%22%5Btiab%5D%29+AND+%28calibration%5Btiab%5D+OR+%22temperature+scaling%22%5Btiab%5D%29&retmax=400&retmode=json&mindate=2000&maxdate=2026&datetype=pdat",
+   "response": {
+    "header": {
+     "type": "esearch",
+     "version": "0.3"
+    },
+    "esearchresult": {
+     "count": "53",
+     "retmax": "53",
+     "retstart": "0",
+     "idlist": [
+      "43186430",
+      "42986699",
+      "42947149",
+      "42239509",
+      "41873371",
+      "41533214",
+      "41163439",
+      "40738160",
+      "39121633",
+      "38465398",
+      "38078603",
+      "37932991",
+      "37766776",
+      "37337754",
+      "37151096",
+      "36727697",
+      "36660706",
+      "36655552",
+      "36176621",
+      "36165329",
+      "35752028",
+      "35009864",
+      "34927918",
+      "33934994",
+      "33881861",
+      "33718038",
+      "32916857",
+      "32061015",
+      "31510189",
+      "27678453",
+      "27094927",
+      "26114035",
+      "24880495",
+      "23340302",
+      "22207281",
+      "21710134",
+      "21641459",
+      "20004932",
+      "19782805",
+      "19745545",
+      "19389886",
+      "19184377",
+      "18970744",
+      "18968879",
+      "18701342",
+      "17177488",
+      "16906724",
+      "16830468",
+      "16485090",
+      "16351164",
+      "16086475",
+      "15560486",
+      "12541857"
+     ],
+     "translationset": [],
+     "querytranslation": "(\"connectionist temporal classification\"[Title/Abstract] OR \"CTC\"[Title/Abstract] OR \"text recognition\"[Title/Abstract] OR \"handwriting recognition\"[Title/Abstract]) AND (\"calibration\"[Title/Abstract] OR \"temperature scaling\"[Title/Abstract]) AND 2000/01/01:2026/12/31[Date - Publication]"
+    }
+   }
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43186430%2C42986699%2C42947149%2C42239509%2C41873371%2C41533214%2C41163439%2C40738160%2C39121633%2C38465398%2C38078603%2C37932991%2C37766776%2C37337754%2C37151096%2C36727697%2C36660706%2C36655552%2C36176621%2C36165329%2C35752028%2C35009864%2C34927918%2C33934994%2C33881861%2C33718038%2C32916857%2C32061015%2C31510189%2C27678453%2C27094927%2C26114035%2C24880495%2C23340302%2C22207281%2C21710134%2C21641459%2C20004932%2C19782805%2C19745545%2C19389886%2C19184377%2C18970744%2C18968879%2C18701342%2C17177488%2C16906724%2C16830468%2C16485090%2C16351164%2C16086475%2C15560486%2C12541857&retmode=xml",
+   "response_xml_chars": 719221
+  }
+ ]
+}

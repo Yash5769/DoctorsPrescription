@@ -1,0 +1,47 @@
+{
+ "time": "2026-12-16 15:10:09",
+ "query": "(prescription*[tiab] OR \"medicine name\"[tiab] OR \"medication name\"[tiab] OR \"drug name\"[tiab]) AND handwrit*[tiab] AND (recogni*[tiab] OR OCR[tiab] OR \"deep learning\"[tiab] OR neural[tiab])",
+ "status": "ok",
+ "total": 17,
+ "calls": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28prescription%2A%5Btiab%5D+OR+%22medicine+name%22%5Btiab%5D+OR+%22medication+name%22%5Btiab%5D+OR+%22drug+name%22%5Btiab%5D%29+AND+handwrit%2A%5Btiab%5D+AND+%28recogni%2A%5Btiab%5D+OR+OCR%5Btiab%5D+OR+%22deep+learning%22%5Btiab%5D+OR+neural%5Btiab%5D%29&retmax=400&retmode=json&mindate=2000&maxdate=2026&datetype=pdat",
+   "response": {
+    "header": {
+     "type": "esearch",
+     "version": "0.3"
+    },
+    "esearchresult": {
+     "count": "17",
+     "retmax": "17",
+     "retstart": "0",
+     "idlist": [
+      "42958395",
+      "42898190",
+      "42400942",
+      "42253314",
+      "42111251",
+      "40588904",
+      "38998815",
+      "38510932",
+      "36164614",
+      "36033768",
+      "35310553",
+      "35246576",
+      "30181858",
+      "29703122",
+      "27319102",
+      "17207423",
+      "12693021"
+     ],
+     "translationset": [],
+     "querytranslation": "(\"prescription*\"[Title/Abstract] OR \"medicine name\"[Title/Abstract] OR \"medication name\"[Title/Abstract] OR \"drug name\"[Title/Abstract]) AND \"handwrit*\"[Title/Abstract] AND (\"recogni*\"[Title/Abstract] OR \"OCR\"[Title/Abstract] OR \"deep learning\"[Title/Abstract] OR \"neural\"[Title/Abstract]) AND 2000/01/01:2026/12/31[Date - Publication]"
+    }
+   }
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42958395%2C42898190%2C42400942%2C42253314%2C42111251%2C40588904%2C38998815%2C38510932%2C36164614%2C36033768%2C35310553%2C35246576%2C30181858%2C29703122%2C27319102%2C17207423%2C12693021&retmode=xml",
+   "response_xml_chars": 236885
+  }
+ ]
+}

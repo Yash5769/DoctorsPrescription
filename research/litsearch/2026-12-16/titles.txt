@@ -1,0 +1,1682 @@
+R0001|2022|Q1,Q5,Q6|An online cursive handwritten medical words recognition system for busy doctors in developing countries for ensuring efficient healthcare service deli
+R0002|2026|Q1,Q3,Q6|An Offline Smartphone Check for Drug Interactions and Past Reactions in Handwritten Prescriptions: A Technical Feasibility Study in Rural Bangladeshi 
+R0003|2026|Q1,Q5,Q6|Temple prescription slips as living ethnomedicine: practitioner knowledge and exploratory bioinformatics mapping of Malaysian Chinese folk therapeutic
+R0004|2021|Q1,Q5,Q6|Improving Structured Text Recognition with Regular Expression Biasing
+R0005|2026|Q1,Q2,Q4,Q6|A Critical Review of Trustworthy Handwritten Prescription Intelligence: Deep Recognition, Clinical Risk and Privacy-Aware Provenance
+R0006|2026|Q1,Q5|Where Does an On-Device Prescription Reader Lose Medications? A Frozen-Replay Study, from a 270M Language Model to a 2B Vision-Language Model
+R0007|2026|Q5,Q6|LiquidGAN for Handwriting-Based Detection and Severity Classification of Extrapyramidal Symptoms
+R0008|2026|Q5,Q6|Writing neglect, rewriting self: Handwritten diaries with adults who lived youth addiction
+R0009|2026|Q5,Q6|Cutting-edge transformer-based deep learning for Parkinson's disease diagnosing using multimodal hand-drawing and handwriting analysis
+R0010|2026|Q5,Q6|An efficient multiplier-based FPGA CNN accelerator for Parkinson's disease detection using hand-drawn circle images
+R0011|2026|Q5,Q6|Detecting cardiovascular diseases using ECG scans and explainable artificial intelligence
+R0012|2025|Q5,Q6|A Multimodal Convolutional Neural Network Model for Parkinson’s Disease Diagnosis Based on Fused Handwriting Dynamics Signals
+R0013|2024|Q1,Q6|Leveraging Deep Learning With Multi-Head Attention for Accurate Extraction of Medicine From Handwritten Prescriptions
+R0014|2023|Q1,Q5|Weakly Supervised Information Extraction from Inscrutable Handwritten Document Images
+R0015|2023|Q5,Q6|covLLM: Large Language Models for COVID-19 Biomedical Literature
+R0016|2022|Q1,Q6|Recognition of Handwritten Medical Prescription Using Signature Verification Techniques
+R0017|2022|Q1,Q5|An efficient modular framework for automatic LIONC classification of MedIMG using unified medical language
+R0018|2022|Q2,Q5|A 90‐channel triaxial magnetoencephalography system using optically pumped magnetometers
+R0019|2021|Q5,Q6|Characterization and recognition of handwritten digits using Julia
+R0020|2020|Q5,Q6|A novel ensemble of random forest for assisting diagnosis of Parkinson's disease on small handwritten dynamics dataset
+R0021|2026|Q1,Q6|A hybrid deep learning–based OCR model for handwritten medical prescriptions
+R0022|2026|Q1,Q5,Q6|A Comprehensive Review on Handwritten Medical Prescription Recognition Using Deep Learning Techniques
+R0023|2026|Q1,Q3,Q6|A Review of OCR and Post-OCR Correction Techniques for Handwritten Medical Prescription Interpretation
+R0024|2026|Q1,Q3,Q6|Enhancing Healthcare Through Automated Prescription Recognition Using OCR
+R0025|2026|Q1,Q5,Q6|PACCF: Prescription-Aware Adaptive Confidence Fusion for Robust Medical Prescription OCR
+R0026|2026|Q1,Q5,Q6|A novel approach of doctors' handwritten medical prescription recognition using a deep neural network and generating digital records of the patients
+R0027|2026|Q1,Q2,Q6|Handwritten Medical Prescription Recognition: Methods, Challenges, Evaluation, And Future Directions
+R0028|2026|Q1,Q5,Q6|Hierarchical Attention Modeling for Handwritten Prescription Recognition: A Swin Transformer-Based Solution
+R0029|2026|Q1,Q5,Q6|An Explainable AI Framework for Handwritten Prescription Risk Stratification
+R0030|2026|Q1,Q5,Q6|From Noisy Prescription Images to Reliable Text-Line Localization: Preprocessing and Segmentation for Handwritten Medical OCR in South Sudan
+R0031|2026|Q1,Q2,Q5|Deep Learning-Based Optical Character Recognition for Automated Medical Prescription Decoding: A Critical Review of Architectures, Techniques, and Cli
+R0032|2026|Q1,Q5,Q6|Residual U-Net Handwritten Prescription Recognition for Low-Resource Healthcare: Development and Validation Against Word and Character Error Targets
+R0033|2026|Q1,Q5,Q6|Automated Prescription Recognition and Medicine Ordering System via AI-Driven Kiosk Technology
+R0034|2026|Q1,Q3,Q5|Interrogation of Retrieval Augmented Generation-Based Intelligent System for Personalized Medication Identification, Safety Assessment, and Patient Ad
+R0035|2026|Q1,Q6|Rosheta: Can Vision-Language Models Read What Pharmacists Read? A Benchmark for Handwritten, Code-Switched Prescriptions
+R0036|2026|Q1,Q6|RxScribe Bench: A Multi-Axis Benchmark for Evaluating Vision-Language Models on Indian Outpatient Prescriptions
+R0037|2026|Q5,Q6|Efficient Handwriting-Based Alzheimer,s Disease Diagnosis Using a Low-Rank Mixture of Experts Deep Learning Framework
+R0038|2026|Q5,Q6|Towards More Robust Representations for Low-Resource Clinical Diagnosis: Parkinson's Disease Detection as a Test Case
+R0039|2026|Q5,Q6|From Visual Attribution to Clinical Reasoning: Explainable Parkinson’s Disease Screening from Hand-Drawn Patterns
+R0040|2026|Q5,Q6|Experimental evidence of generalization in quantum machine learning in small-data regime
+R0041|2025|Q1,Q5,Q6|Real-Time CNN-Based Generic Medicine Name Classification for Prescription Recognition
+R0042|2025|Q1,Q5,Q6|Doctor Appointment Booking and Handwriting Recognition System
+R0043|2025|Q1,Q5,Q6|AI- Based Predictive Healthcare Finetuning And Handwriting Recongnizer
+R0044|2025|Q1,Q5,Q6|AI- Based Predictive Healthcare Finetuning And Handwriting Recongnizer_141
+R0045|2025|Q5,Q6|Generalizable, real-time neural decoding with hybrid state-space models
+R0046|2025|Q6|A meaningful prediction of functional decline in amyotrophic lateral sclerosis based on multi-event survival analysis
+R0047|2024|Q1,Q5|MIRAGE: Multimodal Identification and Recognition of Annotations in Indian General Prescriptions
+R0048|2024|Q1,Q6|Enhancement of handwritten text recognition using AI-based hybrid approach
+R0049|2024|Q1,Q5,Q6|Word Prediction from Medical Prescription via Transfer Learning with Pre-trained CNN, GAN and BiLSTM Integration
+R0050|2023|Q1,Q3,Q6|Recognition of Handwritten Medical Prescription using CNN Bi-LSTM With Lexicon Search
+R0051|2023|Q2,Q4|On Calibration of Scene-Text Recognition Models
+R0052|2022|Q5|An on-chip photonic deep neural network for image classification
+R0053|2021|Q1,Q5,Q6|Handwritten Documents Text Recognition with Novel Pre-processing and Deep Learning
+R0054|2021|Q1,Q3,Q5|Voice Prescription with End-to-End Security Enhancements
+R0055|2021|Q1,Q5,Q6|Recognition of Doctors’ Cursive Handwritten Medical Words by using Bidirectional LSTM and SRP Data Augmentation
+R0056|2021|Q5|11 TOPS photonic convolutional accelerator for optical neural networks
+R0057|2019|Q6|Analysis and evaluation of handwriting in patients with Parkinson’s disease using kinematic, geometrical, and non-linear features
+R0058|2018|Q5,Q6|Deep Generative Model with Beta Bernoulli Process for Modeling and Learning Confounding Factors
+R0059|2017|Q6|Preserving differential privacy in convolutional deep belief networks
+R0060|2015|Q1,Q5|A Secure Intelligent Decision Support System for Prescribing Medication
+R0061|2015|Q5,Q6|Paperless anesthesia: uses and abuses of these data
+R0062|2026|Q1,Q6|Multimodal Deep Learning for Handwritten Prescription Recognition with Explainable AI
+R0063|2026|Q1,Q6|Performance and Generalization Analysis of CNN and Hybrid DeepLearning Models for Handwritten Medicine-Name Recognition inBangladeshi Prescriptions
+R0064|2026|Q1,Q6|Systematic Review: Prescription Decoding with OCR Technologies Using Deep Learning in Healthcare
+R0065|2026|Q1,Q5|AI-Powered Handwritten Prescription Recognition for Smart Healthcare Systems
+R0066|2026|Q1,Q6|Doctor’s Handwritten Prescription BD dataset
+R0067|2026|Q1,Q6|An End-to-End Pipeline for Handwritten Prescription Understanding: OCR–NLP Integration and Error Propagation Analysis
+R0068|2026|Q1,Q6|RxHandBD: A Handwritten Prescription Word Image Dataset
+R0069|2026|Q1,Q6|BHCP-DOC: A Real-World Bilingual Dataset for Handwritten Clinical Prescription Detection and Recognition
+R0070|2026|Q1,Q6|Benchmarking vision–language models for handwritten drug name recognition
+R0071|2026|Q1,Q6|Treatment Regimen Segmentation from Handwritten Medical Prescriptions Using Advanced Neural Network
+R0072|2026|Q1,Q6|A Curated Bangladesh-Based Dataset of Handwritten and Printed Prescription Images
+R0073|2026|Q1,Q5|AI-Based Clinical Prescription Recognition and Medication Management Using Multimodal OCR and Transformer Models: A Survey
+R0074|2026|Q1,Q3|A YOLO-TrOCR Pipeline with Dictionary Refinement for Handwritten Medicine Name Extraction
+R0075|2026|Q1,Q6|A Multi-Backbone Feature-Concatenation Framework for Handwritten Prescription Word Classification
+R0076|2026|Q1,Q6|Disease Identification from Illegible Medical Prescriptions Using OCR and NLP Techniques
+R0077|2026|Q1,Q5|An Advanced Electronic Health Record for Prescription Analysis Using YOLO and OCR with Spell Correction
+R0078|2026|Q1,Q5|A Multi-Stage Transformer-Based Pipeline for Patient-Friendly Interpretation of Handwritten Medical Prescriptions
+R0079|2026|Q1,Q6|PRESCRIPTION DIGITISATION USING BI-LSTM AND CTC-ENHANCED NEURAL NETWORKS
+R0080|2026|Q1|Comparative evaluation of handwriting recognition by large language models (LLMs) in interpreting handwritten medication lists
+R0081|2026|Q1,Q6|A Hybrid CNN–BiLSTM Architecture Leveraging Transfer Learning for Medical Prescription Recognition
+R0082|2026|Q1,Q6|Categorization and Content Extraction in Medical Prescription Using YOLOv8
+R0083|2026|Q1,Q3|Clinical Lexicon-Guided Error Correction as an AI Safety Layer for Handwritten Prescriptions: Reducing Word Error and Flagging High-Risk Transcription
+R0084|2026|Q1,Q6|MediSys: A Proposed Framework for Automated Prescription Digitization and Medical Data Retrieval
+R0085|2026|Q1,Q5|What Limits On-Device Prescription Reading? A Frozen-Replay Study with a 270M-Parameter Language Model
+R0086|2026|Q1,Q3|bangdang-ai-developer/ocr-lasa-safety: v1.0.0
+R0087|2026|Q1|From scribble to scrutiny: The legal risks of poor clinical handwriting
+R0088|2026|Q1,Q5|Medi-Sum: Smart Medical Document Synthesis System
+R0089|2026|Q1,Q5|CareChain AI: An AI Powered Universal Health Record System
+R0090|2026|Q1,Q5|Multimodal Optical Document Parsing and Semantic Equivalence Mapping for Accessible Healthcare Formulations
+R0091|2026|Q1,Q5|Agentic Medical Intake Information Assistant
+R0092|2026|Q2,Q4|Entropy-Based Confidence for Speech-to-Text Recognition
+R0093|2026|Q2|Uncertainty Estimation for the Open-Set Text Classification systems
+R0094|2026|Q2|Geometric Risk Control for Vision-Language Model OCR
+R0095|2026|Q2|Character level attention siamese networks for Chinese handwriting comparison
+R0096|2026|Q2,Q6|Beyond Accuracy: Reliability-Aware Machine Learning for Handwriting-Based Alzheimer’s Disease Detection
+R0097|2026|Q2,Q6|Self-Supervised Explainable and Uncertainty-Aware Deep Learning Framework for Parkinson’s Disease Handwriting-based Screening
+R0098|2026|Q2|Beyond Logprobs: A Multi-Signal Confidence Engine for LLM-Based Document Field Extraction
+R0099|2026|Q2|Edges Before Embeddings: A Confidence-Aware Blur Gate for Vision-Language Pipelines
+R0100|2026|Q3|A Graph-Assisted Post-OCR Framework with Damerau-Levenshtein Spelling Correction for Drug Name Recognition from Pharmaceutical Packaging
+R0101|2026|Q4|CTC-AttnNet: development and validation of an attention-based neural network for staging gastrointestinal malignancies
+R0102|2026|Q4|Swanada: Split-Encoder Capability-Routed Conformer CTC and Sub-30 MB On-Device Speech Recognition Across Twelve Scripts
+R0103|2026|Q4|Nanomaterial-Enabled Electrochemical Biosensing Platforms for Circulating Tumor Cell Analysis
+R0104|2026|Q4|Integrating pretreatment CT radiomics and circulating tumor cells using machine learning to predict survival in hepatocellular carcinoma
+R0105|2026|Q4|Online Learning of Deep Probabilistic Collision Models for Direct Molecular Simulation of Rarefied Gas Flows
+R0106|2026|Q4|Integrated CT Radiomics and Circulating Tumor Cell Analysis in Predicting Lung Adenocarcinoma Invasion: A Dual-Center Study with Implications for Pers
+R0107|2026|Q4|Grounded in Sound: Reinforcement Learning with a Frozen Acoustic Judge to Curb ASR Insertion Hallucinations
+R0108|2026|Q4|Characterizing the ionization kinetics of Watson-crick-like mismatch conformations in DNA using 19F CEST NMR spectroscopy
+R0109|2026|Q4|Credal Large Language Models for Semantic Commitment under Uncertainty
+R0110|2026|Q4|I-Parakeet: Integer-Only Conformer ASR on Mobile NPU
+R0111|2026|Q4|A prognostic nomogram for overall survival in patients with driver-gene-negative lung adenocarcinoma and its biological basis
+R0112|2026|Q5|Cross-Domain Adversarial Augmentation: Stabilizing GANs for Medical and Handwriting Data Scarcity
+R0113|2026|Q5,Q6|RESEETA: Integrating Generative AI and RAG-Based Verification for Handwritten Prescription Interpretation and Medication Adherence in the Philippines
+R0114|2026|Q5,Q6|A data-centric approach for enhancing handwriting-based Essential Tremor classification with Data Augmentation
+R0115|2026|Q5,Q6|A Survey on Handwriting Disorder Detection in Individuals with Disabilities
+R0116|2026|Q5,Q6|VLM-inspired contrastive learning framework RxVLM for robust handwritten medicine name understanding
+R0117|2026|Q5,Q6|Early Parkinson's Disease Detection Using Handwriting and IMU Signals
+R0118|2026|Q5,Q6|Early Detection Of Parkinson’s Disease Using Deep Learning And Handwriting Analysis
+R0119|2026|Q5|Physicians’ Perceptions and Demand Regarding Clinical and Secondary Use of Patient-Generated Health Data: Cross-Sectional Survey
+R0120|2026|Q5,Q6|Early Parkinson’s disease diagnosis for analyzing handwritten spiral and wave images using deep learning models
+R0121|2026|Q5,Q6|A Hybrid Meta-Classifier Framework for Alzheimer’s Disease Classification Using Handwriting Analysis
+R0122|2026|Q5,Q6|Parkinson’s Disease Detection Through Static Handwriting Analysis Using CNNs and SVM Ensemble
+R0123|2026|Q5,Q6|Motor Awareness and Progressive Micrographia in Parkinsonian Handwriting: A Control-Detection and Digital Kinematic Study
+R0124|2026|Q5,Q6|Automatic Data Augmentation of CDT, HDT, and PDT Images for Cognitive Screening
+R0125|2026|Q5,Q6|Comparative Framework for Parkinson's Disease Prediction Using ResNet-50 Feature Extraction with Siamese Network and SVM Classifiers on Handwritten Sp
+R0126|2026|Q5,Q6|GenAI: Automated Radiology Report Generation from X-ray Images
+R0127|2026|Q5|Ambient Scribing as a Contrast Agent for Clinical Documentation
+R0128|2026|Q5,Q6|A locally deployable agentic framework for clinical data deidentification
+R0129|2026|Q5,Q6|Rapid Response to the Surge of Non-Standard Medical Records in Catastrophic Events Using Multimodal Information Processing and AI-Driven Natural Langu
+R0130|2026|Q5,Q6|Advancing early diagnosis of Parkinson’s disease: the role of deep learning and innovative diagnostic tools
+R0131|2026|Q5|ChartOCR: A Longitudinal OCR System Using a Unified Periodontal Assessment Form.
+R0132|2026|Q5,Q6|Systematically Fused Multimodal Dataset and Explainable ML Results for Alzheimer's Risk Prediction
+R0133|2026|Q5,Q6|Early Detection of Parkinson's Disease Through Hand-Drawn Pattern Analysis Using Deep Learning Techniques
+R0134|2026|Q5,Q6|GRP-03-141 Stress-Testing Parkinson’s Disease Screening: A Cross-Modal Analysis of Drawing and Speech Models
+R0135|2026|Q5,Q6|Evaluating explanation effectiveness in healthcare: A comprehensive framework for interpretable AI systems with application to machine learning-based 
+R0136|2026|Q5,Q6|Drawnet an optimizer aware transfer learning framework for Parkinson’s disease detection from hand drawn spirals and waves
+R0137|2026|Q5,Q6|Transforming Hekima from a Research Tool into a Mental Health Data Platform for Uganda: A Process Paper
+R0138|2026|Q5|Dr Konstantin Kalangos (1914–2004): A biographical study of a physician in Republican Türkiye
+R0139|2026|Q5|Electronic prescribing: Implementation of a new approach to undergraduate teaching and assessment
+R0140|2026|Q5|Eye-hand coordination patterns of progressive and consistent micrographia in Parkinson’s disease: neurophysiological correlates
+R0141|2026|Q5,Q6|An Integrated Multimodal Artificial Intelligence Approach for Early Autism Risk Screening and Decision Support
+R0142|2026|Q5,Q6|Integrating artificial intelligence to enhance frequency of learning cycles: a proof-of-concept study
+R0143|2026|Q5,Q6|Leveraging Digitization, Archiving and Artificial Intelligence to Re-examine Predictors of Sustained Mental Health Care Engagement in Ugandan First-Ep
+R0144|2026|Q5,Q6|SICL-ECGDig: a style-invariant contrastive learning framework for robust ECG image digitization
+R0145|2026|Q5,Q6|Generative and Explainable Deep Learning for Alzheimer’s Disease Analysis
+R0146|2026|Q5|From Document Silos to Process Intelligence: A Multi-Layer Knowledge Graph for CMC Process Development
+R0147|2026|Q6|Clinically Deployable Handwriting Biomarkers of Parkinson's Disease via Multiscale Attention and Bayesian–Genetic Optimization
+R0148|2026|Q6|Handwriting-based Alzheimer’s disease classification on the DARWIN dataset: Repeated nested validation, task-level reduction, and cross-validated expl
+R0149|2026|Q6|ClinOCR-Bench: A Comprehensive Clinical Scanned Document Dataset for Optical Character Recognition Model Evaluation
+R0150|2026|Q6|Cross-brain transfer of high-performance intracortical speech and handwriting BCIs
+R0151|2026|Q6|Toward early dyslexia screening through handwriting: A trustworthy XAI-enhanced deep learning framework
+R0152|2026|Q6|Exploring Handwriting-Based Biomarkers for Alzheimer’s Disease: Identifying Discriminative Features and Tasks to Enhance Diagnostic Accuracy
+R0153|2026|Q6|Prediction of Grade, Gender, and Academic Performance of Children and Teenagers from Handwriting Using the Sigma-Lognormal Model
+R0154|2026|Q6|Diagnostic Performance of Artificial Intelligence for Parkinson’s Disease Detection Using Handwriting and Drawing Tasks: A Systematic Review and Meta-
+R0155|2026|Q6|Comparative Analysis of Liquid Neural Networks and LSTM for Sequential Pattern Recognition: Robustness, Efficiency, and Clinical Utility
+R0156|2026|Q6|Explainable multimodal feature fusion networks for Parkinson's disease prediction
+R0157|2026|Q6|Artificial Intelligence for the Diagnosis and Management of Neurodegenerative Diseases: A Comprehensive Review With an Emphasis on Parkinson’s and Alz
+R0158|2026|Q6|Intelligent Parkinson’s disease identification via Residual-Shuffle Network optimized by Improved Dandelion Optimizer
+R0159|2026|Q6|Dual-Branch Fusion Transformer Networks for Remote Parkinson’s Disease Screening via Hand-Drawn Graphics
+R0160|2025|Q1,Q6|Handwriting Recognition & Prescription Scanner
+R0161|2025|Q1,Q6|Doctor’s Handwritten Prescription Recognition System Using Machine Learning
+R0162|2025|Q1,Q6|A Deep Learning-Driven OCR Framework for Medical Prescription Analysis Using Hybrid Preprocessing and Multi-Model Architecture
+R0163|2025|Q1,Q6|A deep learning approach for multi-class classification of handwritten prescription images using CNN and Grad-CAM visualization
+R0164|2025|Q1,Q6|A Method for Doctor's Handwritten Text Recognition by utilizing Deep learning and Ambiguity Handling
+R0165|2025|Q1,Q5|Integrating Prescription Summarization and Handwritten Prescription Digitization for Efficient Clinical Data Management in EHR and PHR Systems
+R0166|2025|Q1,Q6|Smart Prescription Reader: Enhancing Accuracy in Medical Prescriptions
+R0167|2025|Q1,Q6|Doctors’ Handwriting Interpretation using Deep Learning
+R0168|2025|Q1,Q6|SkSpO-L2TDBM: optimized drug name recognition using a large language-based time-distributed deep learning model
+R0169|2025|Q1,Q6|Intelligent Prescription Interpretation and Symptom-Based Diagnosis Using OCR and NLP in Personalized Healthcare Systems
+R0170|2025|Q1,Q5|Blockchain-Driven Healthcare Management: A Secure and Efficient Prescription System with OCR and QR Code
+R0171|2025|Q1,Q5|An AI-IoT Framework for Handwritten and Multilingual Prescription Interpretation with Timely Medication Reminder Support
+R0172|2025|Q1,Q6|Prescription-to-Text Conversion Using Ensemble Faster R-CNN with Optical Character Recognition
+R0173|2025|Q1,Q6|Intelligent Prescription Digitization: Leveraging Multi-Engine OCR and Deep Contextual NLP for Reliable Medical Data Structuring
+R0174|2025|Q1,Q6|Leveraging Bi-LSTM Networks for Reliable Recognition of Doctors’ Handwriting
+R0175|2025|Q1,Q6|Handwriting Recognition: Unravelling Performance Diversity and Practical Implications
+R0176|2025|Q1,Q6|Image-to-Text Bilingual Dataset from Medical Prescriptions
+R0177|2025|Q1,Q5|MEDXPERT: Digitizing Medical Prescriptions Using AI and UHID Integration
+R0178|2025|Q1,Q6|AI-Driven Innovations in Healthcare: Enhancing Handwritten Digits Recognition
+R0179|2025|Q1,Q6|AI-Based Handwritten Digits Recognition System for Healthcare Assistance
+R0180|2025|Q1,Q6|OCR AND NER Based Generic Medicine Recommendation System
+R0181|2025|Q1,Q6|Exploring Bengali handwriting as a tool for classifying children’s age groups
+R0182|2025|Q1|Fog-Enabled Modular Deep Learning Platform for Textual Data Mining in Healthcare for Pathology Detection in Burkina Faso
+R0183|2025|Q1,Q5|RxLens: Multi-Agent LLM-powered Scan and Order for Pharmacy
+R0184|2025|Q1,Q5|Premium Unlocked AI for Medical Document Decoding
+R0185|2025|Q1,Q6|A scalable, low-cost framework for multilingual intelligent document processing for continuity of care
+R0186|2025|Q2|Reading Between the Lines: Abstaining from VLM-Generated OCR Errors via Latent Representation Probes
+R0187|2025|Q2|MTRACE: Multilingual Retrieval-Augmented Generation for Temporally Diverse Text Corpora
+R0188|2025|Q4|Impact of temperature and water hardness on the stability of mixed tetracyclines (chlortetracycline, oxytetracycline, and tetracycline) used in veteri
+R0189|2025|Q4|Online optimisation of machine learning collision models to accelerate direct molecular simulation of rarefied gas flows
+R0190|2025|Q4|Diagnostic and Predictive Value of CD133‐Positive Circulating Tumor Cells as an Indicator of Pathological High‐Risk Factors for Stage I Non‐Small Cell
+R0191|2025|Q5|Effect of stroke-induced memory impairment on handwriting–A forensic case study
+R0192|2025|Q5,Q6|Early Dyslexia Detection Through Handwriting Analysis Using Convolutional Neural Networks
+R0193|2025|Q5,Q6|Deep Learning for Discriminating Essential Tremor from Parkinson’s Disease via Handwriting Analysis
+R0194|2025|Q5,Q6|A Novel Non-invasive Handwriting-Based Machine Learning Approach for Early Detection of Alzheimer’s Disease
+R0195|2025|Q5,Q6|Artificial intelligence-based handwriting analysis for non-invasive multiple sclerosis detection: A preliminary study
+R0196|2025|Q5,Q6|Utilizing Explainable Artificial Intelligence for Parkinson's Disease Diagnosis through the Analysis of Spiral and Wave Drawings with Integrated Data 
+R0197|2025|Q5,Q6|A Deep Learning Framework for Non-Invasive Detection of Parkinson’s Disease from Hand-Drawn Spiral and Wave Patterns
+R0198|2025|Q5,Q6|ClarityVision: An AI-Powered System for Multilingual OCR and Cancer Prediction
+R0199|2025|Q5,Q6|AI-Driven Multimodal Approaches for the Diagnosis and Progression Analysis of Neurodegenerative Diseases: A Systematic Survey
+R0200|2025|Q5,Q6|Akshar Mitra: a multimodal integrated framework for early dyslexia detection
+R0201|2025|Q5|Enhanced Sensitivity and Versatile Detection: Dual-Sized Microsphere-Type Pressure Sensors for Soft Robotics and Wearable Electronics
+R0202|2025|Q5|Large Language Models (such as ChatGPT) as Tools for Machine Learning-Based Data Insights in Analytical Chemistry
+R0203|2025|Q6|Impact of Electronic Transition and Prefilled Templates on Drug Prescription Compliance: Retrospective Study
+R0204|2025|Q6|Decoding Handwriting Trajectories from Intracortical Brain Signals for Brain‐to‐Text Communication
+R0205|2025|Q6|Essential Tremor Severity Assessment Using Handwriting Analysis and Machine Learning
+R0206|2025|Q6|Handwriting in Mild Cognitive Impairment: Reliability Assessment and Machine Learning–Based Screening
+R0207|2025|Q6|A Deep Learning Framework for Early Parkinson’s Disease Detection: Leveraging Spiral and Wave Handwriting Tasks with EfficientNetV2-S
+R0208|2025|Q6|A hybrid quantum–classical convolutional neural network with a quantum attention mechanism for skin cancer
+R0209|2025|Q6|Image harmonization and de-harmonization based on singular value decomposition (SVD) in medical domain
+R0210|2024|Q1,Q6|Recognizing Medicine Names from Bangladeshi Handwritten Prescription Images using TrOCR
+R0211|2024|Q1,Q6|Analysis of an automated pipeline for text recognition in images of handwritten medical prescriptions
+R0212|2024|Q1,Q5|MediCrypt: Survey on Automated Recognition of Handwritten Medical Prescriptions for Enhanced Healthcare Efficiency
+R0213|2024|Q1,Q6|Extraction of Handwritten Text from Doctors’ Prescriptions
+R0214|2024|Q1,Q6|A Novel Handwritten Prescription Recognition with Stochastic Gradient Descent Using Adaptive Momentum Learning
+R0215|2024|Q1,Q6|A Deep Neural Network Approach with Pioneering Local Dataset to Recognize Doctor's Handwritten Prescription in Bangladesh
+R0216|2024|Q1,Q6|Interpreting Doctors' Notes Using Handwriting Recognition and Deep Learning Techniques
+R0217|2024|Q1,Q6|The Application of Deep Learning in Optical Character Recognition
+R0218|2024|Q1,Q6|DocAssist: Signature Perception System using Deep Learning
+R0219|2024|Q1,Q6|Interpretation of Doctors notes using Deep Learning
+R0220|2024|Q1,Q6|Ensemble learning of daboosting based on deep weighting for classification of hand-written numbers in Persian
+R0221|2024|Q2|Generative‐adversarial network for falsification of handwritten signatures
+R0222|2024|Q2|Rejection of Fecal Immunochemical Tests Within the Lower Gastrointestinal Diagnostic Pathway: A Cohort Study
+R0223|2024|Q4|Improving Automatic Text Recognition with Language Models in the PyLaia Open-Source Library
+R0224|2024|Q4|CTC and CT5TEA: An advanced multi-channel digitizer and trigger ASIC for imaging atmospheric Cherenkov telescopes
+R0225|2024|Q4|A nomogram for predicting colorectal cancer liver metastasis using circulating tumor cells from the first drainage vein
+R0226|2024|Q4|Deciphering circulating tumor cells binding in a microfluidic system thanks to a parameterized mathematical model
+R0227|2024|Q4|Technical note: Cryostat transmission characterization for MR linac – temporal stability, clinical impact and change implementation
+R0228|2024|Q5|Explainability of CNN-based Alzheimer’s disease detection from online handwriting
+R0229|2024|Q5|NeuroDiag: Software for Automated Diagnosis of Parkinson’s Disease Using Handwriting
+R0230|2024|Q5,Q6|An efficient multi-modal sensors feature fusion approach for handwritten characters recognition using Shapley values and deep autoencoder
+R0231|2024|Q5|In Silico Decoding of Parkinson’s: Speech & Writing Analysis
+R0232|2024|Q5,Q6|NeuroSignal Precision: A Hierarchical Approach for Enhanced Insights in Parkinson's Disease Classification
+R0233|2024|Q5|GPT-4 Vision: Multi-Modal Evolution of ChatGPT and Potential Role in Radiology
+R0234|2024|Q5|The unpublished manuscript He Yao Zong Bu in the Wu Medicine School
+R0235|2024|Q5,Q6|Detection of Parkinson's Disease Through Spiral Drawings Using Convolutional Autoencoders
+R0236|2024|Q5|Machine Learning for Quantum Computing Specialists
+R0237|2024|Q5,Q6|Optimal evolutionary framework-based activation function for image classification
+R0238|2024|Q5|Secure Aggregation Protocol Based on DC-Nets and Secret Sharing for Decentralized Federated Learning
+R0239|2024|Q6|Early Alzheimer's disease diagnosis via handwriting with self-attention mechanisms
+R0240|2024|Q6|Towards Accessible Learning: Deep Learning-Based Potential Dysgraphia Detection and OCR for Potentially Dysgraphic Handwriting
+R0241|2024|Q6|Explainable AI-Driven Handwriting Analysis for Early Alzheimer’s Disease Detection Using Machine Learning and Ensemble Models
+R0242|2024|Q6|Enhancing Interpretability in Medical Image Classification by Integrating Formal Concept Analysis with Convolutional Neural Networks
+R0243|2023|Q1,Q6|Interpreting Doctor’s Handwritten Prescription Using Deep Learning Techniques
+R0244|2023|Q1,Q6|Web Application for Interpretation of Doctor's Handwritten Prescription and Suggesting the best Price Offer over Various e-Commerce Websites using AI
+R0245|2023|Q1,Q6|Pixel-Level Segmentation of Handwritten and Printed Texts in Document Images with Deep Learning
+R0246|2023|Q1,Q5|Voice Based Prescription Generation Using Natural Language Processing
+R0247|2023|Q1,Q6|Arabic Character Recognition Systems And Artificial İntelligence Based Applications
+R0248|2023|Q1,Q6|DocPresRec
+R0249|2023|Q4|SERS-based error calibration of a TMB–H 2 O 2 colorimetric system
+R0250|2023|Q4|A Novel Nomogram to Predict Resectable Gastric Cancer Based on Preoperative Circulating Tumor Cell
+R0251|2023|Q4|Nomograms for postsurgical extrahepatic recurrence prediction of hepatocellular carcinoma based on presurgical circulating tumor cell status and clini
+R0252|2023|Q4|Development and validation of radiomics nomograms for preoperative prediction of characteristics in non-small cell lung cancer and circulating tumor c
+R0253|2023|Q4|Acquiring Hyperpolarized 129Xe Magnetic Resonance Images of Lung Ventilation
+R0254|2023|Q4|Selectivity Quantification with the Fluorescent Quantitative Model-Assisted Semi-Selective Probe (Carbon Dots): Accurate Determination of Chlortetracy
+R0255|2023|Q4|Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study
+R0256|2023|Q5,Q6|Multi-Model Fusion of CNNs for Identification of Parkinson’s Disease Using Handwritten Samples
+R0257|2023|Q5|A Bibliophile in Shandong Province in the Republic of China Zhuang Enze and His Handwritten Copy of Shang Han Lun Xuan Zhu(Annotation of Treatise on F
+R0258|2023|Q5|Plastic Surgery and Artificial Intelligence: How ChatGPT Improved Operation Note Accuracy, Time, and Education
+R0259|2023|Q5|Herbaria as manuscripts: Philology, ethnobotany, and the textual–visual mesh of early modern botany
+R0260|2022|Q1,Q6|MEDSCANLATION: A Deep Learning-Based AI Scanner and Translation Device for Doctor's Prescription Medicine
+R0261|2022|Q1,Q6|Application of Fuzzy Matching Algorithms for Doctors Handwriting Recognition
+R0262|2022|Q1|Artificial intelligence-assisted blockchain-based framework for smart and secure EMR management
+R0263|2022|Q2|Towards open-set text recognition via label-to-prototype learning
+R0264|2022|Q4|A Remote Calibration Device Using Edge Intelligence
+R0265|2022|Q4|Design and validation of a tunable inertial microfluidic system for the efficient enrichment of circulating tumor cells in blood
+R0266|2022|Q4|Circulating tumour cell counts and ultrasomics signature-based nomogram for preoperative prediction of early recurrence of hepatocellular carcinoma af
+R0267|2022|Q4|A retrospective diagnostic test study on circulating tumor cells and artificial intelligence imaging in patients with lung adenocarcinoma
+R0268|2022|Q4|A predictive model based on liquid biopsy for non-small cell lung cancer to assess patient’s prognosis: Development and application
+R0269|2022|Q5|Speech Recognition System Generates Highly Accurate Endoscopic Reports in Clinical Practice
+R0270|2022|Q5|Mood State Detection in Handwritten Tasks Using PCA–mFCBF and Automated Machine Learning
+R0271|2022|Q5|Electronic unified therapy record as a clinical risk management tool in the Italian healthcare system
+R0272|2022|Q1,Q5|Doctors Handwritten Prescription Recognition System In Multi Language Using Deep Learning
+R0273|2021|Q1,Q6|Handwriting Recognition for Medical Prescriptions using a CNN-Bi-LSTM Model
+R0274|2021|Q1,Q6|Medical Prescription Recognition using Machine Learning
+R0275|2021|Q1,Q6|Speech Recognition Based Prescription Generator
+R0276|2021|Q1,Q6|Algorithms for rapid digitalization of prescriptions
+R0277|2021|Q1,Q6|Digitization of handwritten Devanagari text using CNN transfer learning – A better customer service support
+R0278|2021|Q1,Q5|Algorithm for auto annotation of scanned documents based on subregion tiling and shallow networks
+R0279|2021|Q4|Circulating tumor cells can predict the prognosis of patients with non-small cell lung cancer after resection: a retrospective study
+R0280|2021|Q4|Predictive Value of Folate Receptor‐Positive Circulating Tumor Cells for the Preoperative Diagnosis of Lymph Node Metastasis in Patients with Lung Ade
+R0281|2021|Q4|Fast Prediction of Binding Affinities of the SARS-CoV-2 Spike Protein Mutant N501Y (UK Variant) with ACE2 and Miniprotein Drug Candidates
+R0282|2021|Q4|Quantification of BIM mRNA in circulating tumor cells of osimertinib-treated patients with EGFR mutation-positive lung cancer
+R0283|2021|Q4|Context-Aware Selective Label Smoothing for Calibrating Sequence Recognition Model
+R0284|2021|Q5|ChemoPalRx—A Mobile App That Enhances Chemotherapy Prescription Accuracy: A Cross-Sectional Study
+R0285|2021|Q5|Évaluation de la pratique de prescription d’une chimiothérapie orale type « capécitabine ». Résultats de la première enquête auprès des oncologues méd
+R0286|2021|Q6|Antibiotic Prescription in Veterinary Consultations in Bhutan: A Retrospective Cross-Sectional Study
+R0287|2021|Q6|Machine Learning for Real-Time, Automatic, and Early Diagnosis of Parkinson's Disease by Extracting Signs of Micrographia from Handwriting Images
+R0288|2021|Q6|Writing in prodromal and mild dementia with Lewy bodies: an exploratory and preliminary study
+R0289|2020|Q1,Q5|HP_DocPres: a method for classifying printed and handwritten texts in doctor’s prescription
+R0290|2020|Q3,Q5|Text Formatting Based on Keyword Detection
+R0291|2020|Q4|UAV-Assisted Low-Consumption Time Synchronization Utilizing Cross-Technology Communication
+R0292|2020|Q4|Specific monitoring of aflatoxin M1 in real samples using aptamer binding to DNFS based on turn‐on method: A novel biosensor
+R0293|2020|Q5|Impact of Computerized Prescription on Medication Errors and Workflow Efficiency in Neonatal Intensive Care Units: A Quasi-Experimental Three-Phase St
+R0294|2020|Q5,Q6|Detection of Parkinson’s disease from handwriting using deep learning: a comparative study
+R0295|2020|Q5|Reliability and validity of Handwriting Test for Preschool Children (HT-PRE): A new tool to assess the handwriting ability of preschool children aged 
+R0296|2020|Q5,Q6|A Cascade Ensemble Learning Model for Parkinson’s Disease Diagnosis Using Handwritten Sensor Signals
+R0297|2020|Q5|Multiobjective de novo drug design with recurrent neural networks and nondominated sorting
+R0298|2020|Q5|Measuring heterogeneity in normative models as the effective number of deviation patterns
+R0299|2020|Q5|Applications and Impact of Computer technologies in management of multimorbidity
+R0300|2020|Q6|“Spreading the word of the master”: the contribution of Italian physicians in the early dissemination of Jean-Martin Charcot’s theories
+R0301|2020|Q6|Improved efficiency of patient admission with electronic health records in neurosurgery
+R0302|2019|Q1,Q6|Doctor’s Cursive Handwriting Recognition System Using Deep Learning
+R0303|2019|Q1,Q6|Enhancing the accuracy of digit recognition using machine learning algorithms
+R0304|2019|Q2|Reducing Rejected Fecal Immunochemical Tests Received in the Laboratory for Colorectal Cancer Screening
+R0305|2019|Q4|The Cherenkov transparency coefficient for the atmospheric monitoring and array calibration at the Cherenkov Telescope Array South
+R0306|2019|Q4|High spatial resolution computed tomography of chemiluminescence with densely sampled parallel projections
+R0307|2019|Q5,Q6|Derivation and Analysis of Dynamic Handwriting Features as Clinical Markers of Parkinson’s Disease
+R0308|2019|Q5|Explanation based Handwriting Verification
+R0309|2019|Q5|Are patients with a nasally placed feeding tube at risk of potential drug-drug interactions? A multicentre cross-sectional study
+R0310|2019|Q6|Real-time thinning algorithms for 2D and 3D images using GPU processors
+R0311|2018|Q1,Q3|Handwritten Character Strings on Medical Prescription Reading by Using Lexicon-Driven
+R0312|2018|Q1,Q6|Method for Establishing Handwritten Character Data Set of Traditional Chinese Medicine Prescription
+R0313|2018|Q1|Effect of a voice recognition system on pediatric outpatient medication errors at a tertiary healthcare facility in Kenya
+R0314|2018|Q4|Recurrent Calibration Network for Irregular Text Recognition
+R0315|2018|Q5,Q6|Automated Detection of Children at Risk of Chinese Handwriting Difficulties Using Handwriting Process Information: An Exploratory Study
+R0316|2018|Q5,Q6|Handwriting transcription using word spotting with humans in the loop
+R0317|2018|Q6|The impact of a prescription review and prescriber feedback system on prescribing practices in primary care clinics: a cluster randomised trial
+R0318|2017|Q2|Assessment of signature handwriting evidence via score-based likelihood ratio based on comparative measurement of relevant dynamic features
+R0319|2017|Q4|Atmospheric monitoring and array calibration in CTA using the Cherenkov Transparency Coefficient
+R0320|2017|Q4|The Added Value of Circulating Tumor Cell Enumeration to Standard Markers in Assessing Prognosis in a Metastatic Castration-Resistant Prostate Cancer 
+R0321|2017|Q5|An analysis of errors, discrepancies, and variation in opioid prescriptions for adult outpatients at a teaching hospital
+R0322|2017|Q6|Prescription extraction using CRFs and word embeddings
+R0323|2016|Q1|Current Situation Survey of the Measures to Prevent Medication Errors in the Operating Room: Report of the Japan Society of Anesthesiologists Safety C
+R0324|2016|Q4|A phase Ia/Ib clinical trial of metronomic chemotherapy based on a mathematical model of oral vinorelbine in metastatic non-small cell lung cancer and
+R0325|2016|Q5|A retrospective audit of referral letter quality from general practice to an inner‐city emergency department
+R0326|2016|Q5|An electronic documentation system improves the quality of admission notes: a randomized trial
+R0327|2016|Q5|Digitized Spiral Drawing: A Possible Biomarker for Early Parkinson’s Disease
+R0328|2015|Q2|Islet Oxygen Consumption Rate (OCR) Dose Predicts Insulin Independence in Clinical Islet Autotransplantation
+R0329|2015|Q3,Q5|What's in a name? Use of brand vs. generic drug names
+R0330|2015|Q4|In vivo quantitation of injected circulating tumor cells from great saphenous vein based on video-rate confocal microscopy
+R0331|2015|Q5|Do motor ability and handwriting kinematic measures predict organizational ability among children with Developmental Coordination Disorders?
+R0332|2015|Q5|Impact of Early Electronic Prescribing on Pharmacists’ Clarification Calls in Four Community Pharmacies Located in St John’s, Newfoundland
+R0333|2015|Q5|Selection of entropy based features for the analysis of the Archimedes' spiral applied to essential tremor
+R0334|2014|Q2|Online Handwritten Signature Verification Using Neural Network Classifier Based on Principal Component Analysis
+R0335|2014|Q2|Biometric Recognition Based on Free-Text Keystroke Dynamics
+R0336|2014|Q4|Comparison of Femoral Neck BMD Evaluation Obtained Using Lunar DXA and QCT With Asynchronous Calibration From CT Colonography
+R0337|2014|Q5|Quality of coding diagnoses in emergency departments: effects on mapping the public's health.
+R0338|2013|Q4|Establishment and Validation of Circulating Tumor Cell–Based Prognostic Nomograms in First-Line Metastatic Breast Cancer Patients
+R0339|2012|Q2|Real‐time assessment of encapsulated neonatal porcine islets prior to clinical xenotransplantation
+R0340|2012|Q5|Zuweisungen in der nuklearmedizinischen Diagnostik: Retrospektive Analyse
+R0341|2011|Q3|Error-Provoking Conditions in the Medication Use Process: The Case of a Government Hospital in Ghana
+R0342|2011|Q4|Artificial neural network analysis of circulating tumor cells in metastatic breast cancer patients
+R0343|2011|Q4|Development of a UHPLC-MS/MS method for the measurement of chlortetracycline degradation in swine manure
+R0344|2011|Q4|Sequential injection spectrophotometric determination of tetracycline antibiotics in pharmaceutical preparations and their residues in honey and milk 
+R0345|2011|Q5|Faxed Arabic prescriptions: A medication error waiting to happen?
+R0346|2011|Q5|A comparison of computer‐ and hand‐generated clinical dental notes with statutory regulations in record keeping
+R0347|2011|Q5|Developing a Stone Database for Clinical Practice
+R0348|2011|Q5|Dual Function Seal: Visualized Digital Signature for Electronic Medical Record Systems
+R0349|2011|Q5|Errors associated with outpatient computerized prescribing systems
+R0350|2011|Q5|The digital pen as a novel device to facilitate the feedback process
+R0351|2011|Q6|Development of an optical character recognition pipeline for handwritten form fields from an electronic health record
+R0352|2010|Q5|Computerised prescribing: assessing the impact on prescription repeats and on generic substitution of some commonly used antibiotics
+R0353|2010|Q5|Enhancing Participant Safety through Electronically Generated Medication Order Sets in a Clinical Research Environment: A Medical Informatics Initiati
+R0354|2010|Q5|A Comparison of Electronic and Handwritten Anaesthetic Records for Completeness of Information
+R0355|2010|Q5|Handwriting movement kinematics for quantifying extrapyramidal side effects in patients treated with atypical antipsychotics
+R0356|2010|Q5|Writing kinematics and pen forces in Writer’s Cramp: Effects of task and clinical subtype
+R0357|2010|Q5|Perceptions of e-prescribing efficiencies and inefficiencies in ambulatory care
+R0358|2010|Q5|Central and peripheral components of writing critically depend on a defined area of the dominant superior parietal gyrus
+R0359|2010|Q5|Dispensing‐label errors in hospital: types and potential causes
+R0360|2009|Q2|Handwritten Numeral Databases of Indian Scripts and Multistage Recognition of Mixed Numerals
+R0361|2009|Q4|Practical Method for the Detection of Tetracyclines in Honey by HPLC and Derivative UV-Vis Spectra
+R0362|2009|Q4|Optical Properties of Metacycline, Oxytetracycline and Chlortetracycline Europium Complexes in the Presence of Hydrogen Peroxide
+R0363|2009|Q4|High-throughput analysis of tetracycline antibiotics and their epimers in liquid hog manure using Ultra Performance Liquid Chromatography with UV dete
+R0364|2009|Q4|Study of robustness based on n-way models in the spectrofluorimetric determination of tetracyclines in milk when quenching exists
+R0365|2009|Q4|A simple automated solid-phase extraction procedure for measurement of 25-hydroxyvitamin D 3 and D 2 by liquid chromatography-tandem mass spectrometry
+R0366|2009|Q5|Comparison of Handwritten and Electronically Generated Prescription Drug Instructions
+R0367|2009|Q5|Medication errors: prescribing faults and prescription errors
+R0368|2009|Q5|Recognition of Handwriting from Electromyography
+R0369|2009|Q5|Accuracy of medication documentation in hospital discharge summaries: A retrospective analysis of medication transcription errors in manual and electr
+R0370|2009|Q5|The Effect of Diagnosis-Specific Computerized Discharge Instructions on 72-Hour Return Visits to the Pediatric Emergency Department
+R0371|2008|Q4|Study of fluorescence characteristics of the charge-transfer reaction of quinolone agents with bromanil
+R0372|2008|Q5|Computer generated operation notes.
+R0373|2008|Q5,Q6|Evaluation of Models for the Recognition of Hadwritten Digits in Medical Forms
+R0374|2008|Q5|Computergestützte Erstellung grafischer Netzhautbefunde: Grafisch-intuitive Software zur Qualitätsverbesserung der Befunddokumentation bei Veränderung
+R0375|2008|Q5|AN AUDIT OF OPERATIVE NOTES: FACTS AND WAYS TO IMPROVE*
+R0376|2007|Q5|An Observational Study of Anesthesia Record Completeness Using an Anesthesia Information Management System
+R0377|2007|Q6|Historical note on Darwin's consideration of early‐onset dementia in older persons, thirty‐six years before Alzheimer's initial case report
+R0378|2006|Q4|Kinetic Calibration for Automated Hollow Fiber-Protected Liquid-Phase Microextraction
+R0379|2006|Q4|Determination of tetracycline antibiotics residues in chicken muscle by liquid chromatography-tandem mass spectrometry
+R0380|2006|Q4|Screening of Tetracycline Residues in Fish Muscles by CCD Camera-Based Solid-Surface Fluorescence
+R0381|2006|Q4|Simultaneous residue monitoring of four tetracycline antibiotics in fish muscle by in-tube solid-phase microextraction coupled with high-performance l
+R0382|2006|Q4|Multi-component analysis of tetracyclines, sulfonamides and tylosin in swine manure by liquid chromatography–tandem mass spectrometry
+R0383|2006|Q5|A Jini-Based Solution for Electronic Prescriptions
+R0384|2006|Q5|Decreasing errors in pediatric continuous intravenous infusions*
+R0385|2006|Q5|Advances in graphonomics: Studies on fine motor control, its development and disorders
+R0386|2005|Q2|Recognition and verification of unconstrained handwritten words
+R0387|2005|Q4|Kinetic Calibration for Automated Headspace Liquid-Phase Microextraction
+R0388|2005|Q4|In a quasi-simultaneous assessment, imprecise cholesterol monitoring and screening tests were improved
+R0389|2005|Q5|The Development and Evaluation of an Integrated Electronic Prescribing and Drug Management System for Primary Care
+R0390|2005|Q5|The impact of obesity on drug prescribing in primary care
+R0391|2005|Q5|History of Manuscriptology: study of medical manuscripts.
+R0392|2005|Q5|Improving physician communication through an automated, integrated sign-out system.
+R0393|2005|Q6|Survey of Academic Pediatric Emergency Departments Regarding Use of Evaluation and Management Codes
+R0394|2004|Q4|Determination of tetracyclines in ovine milk by high-performance liquid chromatography with a coulometric electrode array system
+R0395|2004|Q5|A Diagnostic Expert System for Structured Reports, Quality Assessment, and Training of Residents in Sonography
+R0396|2003|Q1|Electronic Links between Hospitals or Clinics and Pharmacies: Structureand Operation of WAKASHIO Pharmacotherapeusis Network
+R0397|2003|Q1,Q5|The Importance of Documentation
+R0398|2003|Q1,Q5|Learning and teaching
+R0399|2003|Q3|Reducing Medication Errors and Increasing Patient Safety: Case Studies in Clinical Pharmacology
+R0400|2003|Q3,Q5|Installing and Implementing a Computer-based Patient Record System in Sub-Saharan Africa: The Mosoriot Medical Record System
+R0401|2003|Q5|Impact of medical prescription computerisation on the incidence of adverse drug effects
+R0402|2003|Q5|Effect of computerised prescribing on use of antibiotics
+R0403|2002|Q1,Q5|PDAs for the Infectious Diseases Physician
+R0404|2002|Q4|Flow injection spectrophotometric determination of europium using chlortetracycline
+R0405|2001|Q4|Detection of residual antibiotics in honey with capillary electrophoresis
+R0406|2001|Q5|A New, Safety-Oriented, Integrated Drug Administration and Automated Anesthesia Record System
+R0407|2001|Q5|The emergency medicine department system: a study of the effects of computerization on the quality of medical records
+R0408|2000|Q5|Impact of an electronic information system on physician workflow and data collection in the intensive care unit
+R0409|2026|Q1|Deep Learning Based Doctors Handwritten Prescription Recognition and Nearby Pharmacy Recommendation System
+R0410|2026|Q1|A Multi-Model Deep Learning Framework for Medicine Image Recognition and Handwritten Prescription Analysis
+R0411|2026|Q1|AutoRxAnnotator: A Multimodal Deep Learning Framework for Automated Annotation and Labeling of Handwritten and Digital Medical Prescriptions
+R0412|2026|Q1|MULTI-TASK DEEP LEARNING SEQUENCE PREDICTION FOR BILINGUAL HANDWRITTEN CLINICAL PRESCRIPTIONS
+R0413|2026|Q1|Intelligent pharmaceutical terminal with AI-based handwritten prescription recognition
+R0414|2026|Q1|Medical Prescription Readability Checker using Deep Learning
+R0415|2026|Q1|OCR + Generative AI Powered Prescription to Explanation System
+R0416|2026|Q1|Medical Prescription Analysis Using Deep Learning for Dosage and Timing Recommendations
+R0417|2026|Q1|Mediscan: Doctor Handwriting Recognition with Prescription Summarization, Disease Detection, Drug Insights, and Smart Reminders
+R0418|2026|Q1|Doctor's Handwritten Prescription Recognition Using Cascading Lightweight Hybrid Adaptive Attention (CLHAA)
+R0419|2026|Q1|GENERIC RX: AI-Powered Prescription OCR for Generic Medicine Discovery
+R0420|2026|Q1|An AI-Driven Automated Prescription-to-Pill Dispensing System Using YOLOv8 and OCR
+R0421|2026|Q1|AI-Based Prescription Scanning and Automated Prescription Reader for Smart Digital Pharmacies: An Intelligent Approach for Accurate Prescription Inter
+R0422|2026|Q1|AI-Powered Prescription Decoder and Generic Medicine Recommender
+R0423|2026|Q1|AI-Based Prescription Interpretation and Generic Medicine Recommendation System
+R0424|2026|Q1|Med Intel: An AI-Based Healthcare Pharmacy Management System with Intelligent Prescription Recognition and Drug Safety Verification
+R0425|2026|Q1|Assessment of Community Pharmacists' Attitudes and Practices toward Illegible Handwritten Prescriptions in Tripoli, Libya: Contributing Factors and Er
+R0426|2026|Q1|AI-Based Prescription Interpretation with Healthcare Support
+R0427|2026|Q1|Blockchain-Assisted Agentic AI Framework for Intelligent Digitization of Indian Medical Prescriptions
+R0428|2026|Q1|MedScan: Intelligent Prescription Image Analysis for Medical Tablet Identification
+R0429|2026|Q1|Intelligent Doctor and Health Services: Automated Prescription Digitization and DDI Detection
+R0430|2026|Q1|MedAssist: An AI-Powered Mobile Solution for Enhanced Emergency Response and Prescription Management
+R0431|2026|Q1|AI-Driven Automated Prescription and Medicine Verification Framework using Computer Vision
+R0432|2026|Q1|Offline Handwritten Text Recognition: A Systematic Literature Review with Comparative Study of Techniques
+R0433|2026|Q1|AI-Powered Prescription Error Detection and Clinical Decision Support System with Smart Alert Prioritization and Patient-Doctor Connectivity
+R0434|2026|Q1|Hybrid Multimodal Generative AI System for Integrated Prescription and Laboratory Report Analysis with Personalized Drug Guidance and Clinical Decisio
+R0435|2026|Q1|AI-Powered Intelligent OCR with Document Understanding and Smart Error Correction
+R0436|2026|Q1|OCR-Based Automated AYUSH Medicine Dispensing System Using Raspberry Pi
+R0437|2026|Q1|Medicine Overdose Prediction
+R0438|2026|Q1|MediScan AI: An Intelligent Patient Record Analysis and Monitoring System
+R0439|2026|Q1|MediScan: An AI-Based Android Application for Smart Healthcare Management
+R0440|2026|Q1|DrugVision: An AI-Based Clinical Solution for Medication Safety and Drug Interaction Detection.
+R0441|2026|Q1|VendEZ: An IoT–AI Enabled Smart Medicine Vending Machine for Automated Healthcare Access
+R0442|2026|Q1|AI-Driven Healthcare Assistant: MediMate
+R0443|2026|Q1|Medicine: Medoplus Delivery App
+R0444|2026|Q1|MedPlain: Local, Bilingual Plain-Language Simplification of Clinical Text with a Faithfulness Check
+R0445|2026|Q1|MediEco: A Comprehensive AI-Driven Framework for Digital Healthcare Transformation in Bangladesh
+R0446|2026|Q1|Multimodal Electronic Health Record Extraction and IoT-Based Patient Monitoring using Artificial Intelligence
+R0447|2026|Q1|A Low-Cost Cloud Lakehouse Pipeline for Epidemiological Outbreak Detection, Forecasting, and Constrained Resource Allocation
+R0448|2026|Q2|Collaborative Uncertainty Estimation for Low-Resource Historical Handwritten Text Recognition using Democratic Revision Consensus
+R0449|2026|Q2|Iterative Ensemble-Based Pseudo-Labeling for Semi-Supervised Handwritten Text Recognition
+R0450|2026|Q2|Reliable Kazakh Handwritten Text Recognition with Error-Correcting Output Codes and Redundant Ensembles
+R0451|2026|Q2|Calibration and Selective Prediction under Distribution Shift: Evidence from Plant Images and Handwritten Digits
+R0452|2026|Q2|CHULA-OCR: Uncertainty-Aware Robust OCR for Digitizing Land Title Deeds
+R0453|2026|Q2|Korean scene text recognition with vision‐language models under image degradation
+R0454|2026|Q2|DeepNeutroBiLSTM: A Learnable Neutrosophic Framework for Robust Arabic Handwritten Character Recognition
+R0455|2026|Q2|Fuzzy Semantic Recovery for Multilingual OCR in Self-Healing Testing Pipelines
+R0456|2026|Q2|Governed OMR–Vision Capture and Validation Pipeline for Hand-Marked Survey Instruments: A Calibration–Validation Firewall with Selective-Prediction De
+R0457|2026|Q2|Development of a software module for secure adaptive updating of keyboard handwriting templates
+R0458|2026|Q2|Food Quality and Authenticity Detection Using Deep Learning and OCR-Based Techniques
+R0459|2026|Q2|USER VERIFICATION THROUGH CALLIGRAPHIC NOISE ANALYSIS IN HANDWRITTEN SIGNATURES
+R0460|2026|Q2|Reliability-Aware Screening with Subject-Independent Parkinson's Disease Classifiers: Uncertainty, Calibration, Selective Prediction, and Conformal Ev
+R0461|2026|Q2|Numerical-Reasoning Guardrails for Financial Chart Vision-Language Models with Evidence Extraction, Calibrated Abstention, and Institutional Risk Dash
+R0462|2026|Q2|Design Approaches for Explainable, Concept-Aware Automated Evaluation of Handwritten Descriptive Answers
+R0463|2026|Q2|ML-Based Multi-Customer Handwritten Signature Verification and Forgery Detection System
+R0464|2026|Q2|A comprehensive survey on offline handwritten signature verification: Techniques, challenges, and future directions
+R0465|2026|Q2|A Line-Aware, Super-Resolution-Assisted OCR Framework for Parcel-Identifier Extraction from Scanned Cadastral Maps
+R0466|2026|Q2|Development of an AI-Assisted Web-Based Class Treasury Management System with OCR-Based Receipt Scanning
+R0467|2026|Q2|Hallucination-aware evaluation and confidence-guided selective routing for hybrid VLM-OCR: an empirical study on scene text and receipt documents
+R0468|2026|Q2|Automated Writer and Acquisition-Condition Classification of Digitally Captured Handwriting Using Statistical Dynamic Features and Support Vector Mach
+R0469|2026|Q2|Authenticated Security Driven by a CNN Approach Based on the Fusion of Iris and Handwritten Signature Biometric Traits for Banking System
+R0470|2026|Q2|Offline Handwritten Signature Forgery Detection: A Single-Image Classification Pilot, a Reproduction Audit, and a Preliminary Writer-Independent Verif
+R0471|2026|Q2|Explicit State Gating and Implicit Refusal for Unreadable Scene Text
+R0472|2026|Q2|Self-Supervised and Diffusion-based Architectures for Document Image Restoration and Recognition
+R0473|2026|Q2|Reliable Multimodal AI for Structured Knowledge Extraction and Study Material Generation in Real Classrooms: A Transparent Scoping Survey, Taxonomy, B
+R0474|2026|Q2|KVerifyID: A Hybrid Multimodal Approach for Khmer Online Writer Verification
+R0475|2026|Q2|LexGuard: AIPowered Rental Agreement Risk Analyser
+R0476|2026|Q2|Image-embedded prompt injection vulnerability of vision-language models in dental radiology: a cross-vendor attack–defense evaluation
+R0477|2026|Q2|Rewrites Are Not Lessons: Teachable Edits as an Output Specification for Multimodal Language Learning
+R0478|2026|Q2|MetaDex: extracting metadata with confidence using generative AI.
+R0479|2026|Q2|A Fuzzy Approach for the Automatic Off‑line Arabic Signature Verification Problem
+R0480|2026|Q2|AI VISION ASSISTANT: A SAFETY-AWARE DESIGN FRAMEWORK AND EVALUATION PROTOCOL FOR OBJECT IDENTIFICATION, TEXT READING, SCENE DESCRIPTION, AND OBSTACLE 
+R0481|2026|Q2|Conflict-aware uncertainty alignment for tool-augmented document-centric multimodal intelligence
+R0482|2026|Q2|AI-Based Intelligent HSRP Compliance Screening and Decision Support System Using Computer Vision
+R0483|2026|Q2|Human-Perception-Aware but Not Yet Physically Grounded: Strengths and Failure Modes of Frontier Multimodal LLMs and the GroundVQA Benchmark
+R0484|2026|Q2|Pramaan-AI: Design and optimization of an air-gapped, zero-hallucination multi-format Retrieval-Augmented Generation (RAG) system with single-page vis
+R0485|2026|Q2|Silent Structured-Content Corruption in Document Parsing: A Span-Typed Diagnostic and a Released Cross-Parser Resource
+R0486|2026|Q2|FAR-MKQA: code, analysis plans, predictions and evaluator outputs
+R0487|2026|Q2|Automated KYC Verification BOT.
+R0488|2026|Q2|Why Ramanujan Wrote to Cambridge - A Heustoc Framework Analysis of Risk, Delay, and Silence in 1913
+R0489|2026|Q2|Reading trajectory analysis via multi-task gaze estimation for schizophrenia detection based on facial videos
+R0490|2026|Q3|Healthcare professionals’ perspectives on organizational, human, and health-system factors relevant to medication errors in Kwara State, Nigeria: a cr
+R0491|2026|Q3|Factors contributing to electronic prescribing errors in healthcare settings: a qualitative study
+R0492|2026|Q3|Szenci Molnár Albert közhelygyűjteménye és Pápai Páriz Ferenc
+R0493|2026|Q3|MediDocker: An AI-Enabled Healthcare Intelligence Ecosystem Integrating Clinical Decision Support, Predictive Analytics, and Emergency Response
+R0494|2026|Q4|AUTHENTIWRITE: A HANDWRITING RECOGNITION DEVICE FOR STUDENT VERIFICATION IN MODULAR DISTANCE LEARNING
+R0495|2026|Q4|A web-based Turkish handwriting platform for hierarchical annotation, handwritten text recognition and forensic writer analysis
+R0496|2026|Q4|Supervised Cross-Subject Adaptation and Low-Latency Confidence-Aware Trie Decoding for EEG-Based Imagined Handwriting Recognition
+R0497|2026|Q4|Fast Label-Free Cross-Session Calibration for intra-cortical Speech Decoding
+R0498|2026|Q4|Rapid parameter-efficient calibration for cross-session intracortical speech decoding across multiple datasets
+R0499|2026|Q4|On speech recognition model adaptation and accuracy calibration for oral history archives
+R0500|2026|Q4|Projected-Feature Scale Calibration for 2-Bit Vision Encoders in Multimodal Large Language Models
+R0501|2026|Q4|An AMR-Based Text-Tracking Lighting System Using Pixel-Deviation-Based Tilt Calibration
+R0502|2026|Q4|Probabilistic Co-Control in Brain-Computer Interfaces: Uncertainty as a Control Signal in Brain-to-Text Decoding
+R0503|2026|Q4|Hierarchically guided adaptive spatio-temporal receptive-field coordination for continuous sign language recognition
+R0504|2026|Q4|Brain Translation: Multitask Sequence-to-Sequence Modeling for Intracortical Attempted Speech Decoding
+R0505|2026|Q4|INT8-Quantization Robustness for Edge-FPGA License-Plate Recognition: A Two-Stage Thai ANPR System on the AMD Kria KV260
+R0506|2026|Q4|NovaPad - AI-Enhanced Interactive Surface for Holographic Experiences
+R0507|2026|Q4|Predictive model based on folate receptor-positive circulating tumor cells in neoadjuvant immunochemotherapy for esophageal cancer
+R0508|2026|Q4|Instrument Development for the Next-Generation Astroparticle Detectors: Einstein Telescope and CTAO
+R0509|2026|Q4|Spinning-Disk-Based Phantoms for Standardization in Dynamic Photoacoustics
+R0510|2026|Q4|Drone-calibrated acoustic footprints infer group size in franciscana dolphins Pontoporia blainvillei
+R0511|2026|Q4|Contour geometry-guided multi-view 3D parameter measurement of variable-diameter straight pipes
+R0512|2026|Q4|Construction of a postoperative recurrence prediction model for non-metastatic renal cell carcinoma based on dynamic changes of circulating tumor cell
+R0513|2026|Q4|Camera-calibrated optical detection and recognition of Chinese IME for web automation testing
+R0514|2026|Q4|Nanomaterial-Enabled Electrochemical Biosensors for Liquid Biopsy: Analytical Strategies, Clinical Evidence, and Translation Requirements
+R0515|2026|Q4|Operating-point selection under sparse annotation: correction, identifiability, and rankingstability
+R0516|2026|Q4|The long-term effects of in-work benefits in a life-cycle model for policy evaluation
+R0517|2026|Q4|18F-FDG PET/CT and receptor-positive circulating tumor cells-based machine learning model for predicting poorly differentiated lung adenocarcinoma
+R0518|2026|Q4|High-Precision Monocular Pose Measurement of Drilling Robot End-Effectors via Deep Learning
+R0519|2026|Q4|JoystickWord: Word-Level Overlapped Handwriting for Text Entry with Joystick-Based Controllers
+R0520|2026|Q4|Liquid Biopsy in Early Screening of Cancers: Emerging Technologies and New Prospects
+R0521|2026|Q4|A dual-mode photoelectrochemical/electrochemical detection approach for circulating tumour cells in hepatocellular carcinoma based on a bifunctional a
+R0522|2026|Q4|Observer-Induced Causal Topology: Time Navigation as a Fixed-Point Transition of the Observer-Geometry System
+R0523|2026|Q4|Text Image Super-Resolution via Fusion of OCR Priors and Cross-Scale Attention
+R0524|2026|Q4|Two Pre-Registered Ablation Studies on Hippocampal-Inspired Memory for Dynamical Time Series
+R0525|2026|Q4|Baasera: Haptic Feedback Navigation and Assistive Accessibility Intelligence System for People with Visual Impairments
+R0526|2026|Q4|Paper-based electrochemical aptasensor using Ti3C2 MXene for sensitive detection of Mammaglobin-A biomarker
+R0527|2026|Q4|Evaluation of an automated SPE method for samples derived from capillary microsampling
+R0528|2026|Q4|The Determination of Mitragynine in Human Urine by Liquid Chromatography Tandem Mass Spectrometry
+R0529|2026|Q4|Inheriting Porosity for Precision: Metal–Organic Framework-Derived Metal Oxides for Liquid Biopsy and Non-Invasive Diagnostics
+R0530|2026|Q4|Contributions of Implementing External Automatic Chest Compression Devices in Advanced Life Support in Intra-Hospital Emergency Services: A Rapid Revi
+R0531|2026|Q4|Archive-Derived Synthetic Training for Arabic Gazette OCR: A Multi-Era Evaluation on the Moroccan Bulletin Officiel
+R0532|2026|Q4|A Closed-Form Deterministic Mapping from the Scretching Quantum Chain to Maxwell–Scretching Observables for 3,3′,5,5′-Tetramethylbenzidine at 450 nm a
+R0533|2026|Q4|SAE Relativity Series, Paper P6: The Kerr Black Hole under SAE: Helical Closure of the Axisymmetric Vacuum Geometry / SAE 之下的克尔黑洞: 轴对称真空几何的螺旋闭合
+R0534|2026|Q4|Correction: Preoperative inflammation-based immune prognostic nomogram in bladder cancer: a multicenter study
+R0535|2026|Q5|RxIntellia: A Structured Digital Prescription and Clinical Safety Platform for Small and Mid-Sized Clinics - A Review
+R0536|2026|Q5|Mediscribe AI - Intelligent Digital Prescription Tool
+R0537|2026|Q5|Artificial Intelligence for Strengthening E-Prescription Security in Healthcare Networks
+R0538|2026|Q5|Preprocessing Pipeline for IMU-Based Handwriting Analysis in Clinical Settings
+R0539|2026|Q5|An IoT-Based Qr-Code-Enabled Smart Medicine Box for Reducing Prescription Errors and Improving Medication Adherence
+R0540|2026|Q5|Accuracy and Safety of an AI Ambient Scribe Compared with Handwritten Clinical Notes
+R0541|2026|Q5|AI-assisted synthetic medical report generation using radiomic feature correlation-based PCA scores of multimodal data for dementia progression
+R0542|2026|Q5|TrOCR-Med: Revolutionizing Medical Data Handling with TransformerBased Handwritten Optical Character Recognition and Extraction
+R0543|2026|Q5|Revolutionizing Healthcare Delivery: An Integrated AI-Driven and QR-Based Framework for Enhanced Prescription Management, Patient Tracking, and Hospit
+R0544|2026|Q5|Parkinson’s Disease Detection through Offline Handwriting Analysis: A CNN-Based Approach
+R0545|2026|Q5|An Integrated AI-Assisted Mobile Framework for Handwriting, Reading, and Arithmetic Support
+R0546|2026|Q5|A Unified ViT-BiLSTM-CTC Framework for Multilingual Handwritten Text Recognition
+R0547|2026|Q5|Multimodal System for Simultaneous Kinematic and EMG Data acquisition in Handwriting
+R0548|2026|Q5|Multimodal Analysis of Voice, Gait and Handwriting Signals for Parkinson Disease Detection
+R0549|2026|Q5|Electronic Skin with High Dispersion and Transient Response for Handwriting Recognition and Intelligent Neuromorphic Decoding
+R0550|2026|Q5|An Ensemble Deep Learning Model for Effective Detection of Parkinson’s Disease Through Handwriting Analysis
+R0551|2026|Q5|Bridging the Domain Gap Visually and Linguistically: Multistage Transfer Learning for Handwritten Text Recognition on Dutch Sticky Notes under Data Sc
+R0552|2026|Q5|Sim-to-Real Domain Adaptation for Early Alzheimer’s Detection from Handwriting Kinematics Using Hybrid Deep Learning
+R0553|2026|Q5|MedRAG Nexus: An AI-Powered Health Intelligence System Using Retrieval-Augmented Generation and Agentic AI
+R0554|2026|Q5|V-SPaCSNet: Stroke-Aware Enhancement and Spatially Structured Sparse Learning for Robust Handwriting-Based Parkinson’s Disease Classification
+R0555|2026|Q5|A STUDY PROTOCOL FOR INFERRING DISPOSITIONAL ORIENTATIONS IN HISTORICAL FIGURES FROM ARCHIVAL TEXTS, WITH AN EXPLORATORY COMPARATIVE HANDWRITING ANALY
+R0556|2026|Q5|AI-Based Clinical Handover Assistant: Enhancing Patient Safety through Intelligent Clinical Communication
+R0557|2026|Q5|Intelligent Digitization of TCM Medical Records: A Multimodal Database and Knowledge Graph Approach
+R0558|2026|Q5|ASSESSING UROLOGISTS’ ATTITUDES AND PERCEPTIONS TOWARD AMBIENT ARTIFICIAL INTELLIGENCE MEDICAL SCRIBES
+R0559|2026|Q5|Digital Innovation in Organizational Elections: A Medical Student’s Journey from Idea to Implementation
+R0560|2026|Q5|The Changing Landscape of Medical Research: Learning to Think in the Age of Artificial Intelligence
+R0561|2026|Q5|Neural Prostheses for Communication Restoration: Algorithmic, Systemic, and Clinical Perspectives
+R0562|2026|Q5|Traceable and Explainable Multimodal Clinical Decision Support System Using Low-Rank Adapted Diffusion Models and Domain-Specific DDPM Architectures
+R0563|2026|Q5|PanchaFlow: A Smart Digital Ecosystem for Ayurvedic Therapy Planning and Clinical Workflow Automation
+R0564|2026|Q5|Structured SOAP Notes in Dermatology: The Case for AI-Assisted Clinical Documentation in Indian Practice
+R0565|2026|Q5|Short-film–based world café for faculty development in medical humanities: a mixed-method evaluation across three teaching hospitals
+R0566|2026|Q5|Clinical Features at Admission for Heart Failure and Their Prognostic Significance: AI-Enabled Phenotyping from DELIVER and PARAGON-HF
+R0567|2026|Q5|How to Extract Clinical Trial Lab Tables, Case Report Forms (CRFs), and Adverse Event Listings from PDFs and Scans into Audited Excel Workbooks (2026 
+R0568|2026|Q5|A REVIEW OF THE OPERATIONAL ADVANCEMENTS DRIVEN BY DIGITAL TECHNOLOGIES AND ARTIFICIAL INTELLIGENCE IN PHARMACY SERVICES
+R0569|2026|Q5|Encephax and Tabla – A Risk Stratification System for Monitoring Brain Tumour, Stroke Patients, and Hospital Triage Management in Uganda
+R0570|2026|Q5|For Robots, Seeing Is Not Reading: Can Vision-Language Models Replace Text Recognition Pipelines?
+R0571|2026|Q5|Uncertainty-Driven Imbalanced Image Classification: Enhancing Robustness with GANs and Evidence Theory
+R0572|2026|Q5|AI-Powered Cognitive Screening & Dementia Risk Analysis Platform
+R0573|2026|Q5|Provider Perspectives on Generative AI Being Used to Write Emergency Department Discharge Instructions (Preprint)
+R0574|2026|Q5|Deep Learning Basics
+R0575|2026|Q5|Optimal Metrics and Calibrated Thresholds for OCR Output Evaluation Against Ground Truth
+R0576|2026|Q5|INTEGRATION OF AMBIENT LISTENING-TO-TEXT TECHNOLOGY TO OPTIMIZE MULTIDISCIPLINARY WORKFLOWS IN PICU
+R0577|2026|Q5|REGULATION OF INTRAVESICAL CHEMOTHERAPY WASTE: CURRENT GAPS IN U. S. POLICY
+R0578|2026|Q5|Stress-Testing Parkinson’s Disease Screening: A Cross-Modal Robustness Analysis of Drawing and Speech Models
+R0579|2026|Q5|A Hybrid Multimodal Behavioural Feature Fusion Framework Using Transfer Learning-Based ResNet-18 for Early Autism Spectrum Disorder Detection
+R0580|2026|Q5|Migration and Religion: A Case of Healing Arabic Amulets among Syriac Orthodox
+R0581|2026|Q5|37 - Long-term efficacy of sacral neuromodulation in patients with overactive bladder: A single center 15-year experience
+R0582|2026|Q5|36 - Long-Term Renal and Urodynamic Outcomes of Detrusorotomy and Detrusorectomy in Children with Neurogenic Bladder Dysfunction
+R0583|2026|Q5|A Wireless and Passive Flexible Pressure Sensor with High Sensitivity and Wide Range for Rehabilitation Monitoring
+R0584|2026|Q5|Lightweight hybrid multimodal framework for Parkinson’s disease diagnosis and severity-aware chatbot-based personalized recommendations
+R0585|2026|Q6|BCD-Dataset: A Challenge Dataset of Clinical Documents for Handwritten Text Recognition
+R0586|2026|Q6|Handwritten Test as the Image Data for MS Diagnosis, a New Persian Dataset
+R0587|2026|Q6|Improving the Quality of Dental Laboratory Prescription Forms Through Training and Digital Workflow
+R0588|2026|Q6|Optimizing Deep Neural Models for Early Dyslexia Detection Using Novel Bilingual Handwritten Dataset
+R0589|2026|Q6|HandPD37: advanced handwriting dataset for Parkinson’s disease diagnosis using stack ensemble ML
+R0590|2026|Q6|Leveraging Large Language Models for Digitization and Clinical Interpretation of Handwritten Psoriasis Reports
+R0591|2026|Q6|Novel Dual-Stream Deep Ensemble for Parkinson’s Disease Detection Using Multi-modal Features from Small Handwritten Dynamics Dataset
+R0592|2026|Q6|Handwritten Text Recognition Using Ensemble Approaches: A Review
+R0593|2026|Q6|BCD-Dataset
+R0594|2026|Q6|An Offline Handwriting Approach to Parkinson’s Disease Detection
+R0595|2026|Q6|A Novel Framework for Alzheimer’s Detection Using Handwriting Features
+R0596|2026|Q6|Handwriting-Based Alzheimer’s Disease Detection Using VGG-19
+R0597|2026|Q6|An Uncertainty-Aware Transformer–Fuzzy Framework for Parkinson’s Disease Detection Using Handwritten Motor Patterns
+R0598|2026|Q6|A Pattern Recognition Perspective to Analyze Dynamic Handwriting for the Assessment of Parkinson’s Diseases
+R0599|2026|Q6|Dynamic false-negative-driven loss optimisation for the diagnosis of Parkinson’s disease using handwritten data
+R0600|2026|Q6|Automated Detection of Parkinson’s Disease through Kinematic and Geometric Analysis of Handwritten Strokes using Deep Learning
+R0601|2026|Q6|Temporal Features Dominate Explainable Alzheimer’s Screening from Online Handwriting
+R0602|2026|Q6|C2PSA Attention-Enhanced YOLOv11 for Handwritten Digit Recognition in Complex Scenarios
+R0603|2026|Q6|Modeling Implicit Motor Dynamics in Static Handwriting Using Variational Autoencoders for Parkinson’s Disease Detection
+R0604|2026|Q6|A Dual-Stream CNN and Trajectory-Transformer Model for Early Dysgraphia Screening Using Handwritten Data
+R0605|2026|Q6|Handwriting Analysis Using Deep Learning and Image Processing for Early Dyslexia, Dysgraphia and Dyspraxia Screening
+R0606|2026|Q6|AI-Based Handwriting Analysis for Early Detection of Developmental and Cognitive Disorders
+R0607|2026|Q6|End-to-End Deep Learning Framework for Dysgraphia Screening From Trajectory- Rendered Handwriting
+R0608|2026|Q6|DyslexiTrace: Counterfactual Replay and CNN–SVM Feature Fusion for Handwriting-Event Analysis
+R0609|2026|Q6|HIERARCHICAL DEEP LEARNING FOR ENHANCED PARKINSON'S DISEASE DETECTION VIA HANDWRITING ANALYSIS
+R0610|2026|Q6|Pre_trained model of Brain-Writing-BERT: A Generalizable Handwriting Brain-Computer Interface
+R0611|2026|Q6|Feature-Optimized Machine Learning Framework for Alzheimer's Detection from Handwriting Data
+R0612|2026|Q6|Task Complexity Matters in Patient-Level Offline Handwriting Classification for Alzheimer Screening
+R0613|2026|Q6|Early Diagnosis of Parkinson’s Disease using Handwriting Pattern Analysis and Deep Learning
+R0614|2026|Q6|Fusion of bidirectional dynamic interaction key features for micro-change recognition in Parkinsonian handwriting
+R0615|2026|Q6|Handwriting Analysis in Early Dementia Screening: Experimental Design and Diagnostic Potential—A Comprehensive Review
+R0616|2026|Q6|Artificial Intelligence for Alzheimer’s disease screening via handwriting images acquired by smartphones
+R0617|2026|Q6|Multi-Modal Handwriting Feature-Based Composite Emotion Recognition and Therapeutic Visualization Analysis
+R0618|2026|Q6|Explainable Multimodal Deep Learning for Early Parkinson’s Disease Detection Using Speech and Handwriting Biomarkers
+R0619|2026|Q6|Towards Interpretable Alzheimer’s Disease Detection: Comparing Genetic Programming Paradigms on Handwriting Data
+R0620|2026|Q6|A Customized CNN-Based Framework for Learning Disability Detection Using Handwriting Image Classification
+R0621|2026|Q6|A Systematic Review of Explainable NLP-based Handwriting Techniques for Early Prediction of Alzheimer’s Disease
+R0622|2026|Q6|SNAKE optimised deep neural networks for Parkinson’s disease detection using multimodal handwriting as a digital biomarker
+R0623|2026|Q6|A Systematic Review of Artificial Intelligence Techniques for Handwriting-Based Cognitive and Behavioral State Assessment
+R0624|2026|Q6|Handwriting-Based Parkinson's Disease Detection: A Comparative Study of Classical CNN Architectures with Advanced Image Preprocessing
+R0625|2026|Q6|A Novel Feedforward Neural Network Model for Accurate Detection of Alzheimer’s Disease Using Handwriting Analysis
+R0626|2026|Q6|Cure-Net: A Deep Learning Framework for the Proactive Detection of Parkinson’s Disease via Automated Handwriting Analysis
+R0627|2026|Q6|Dual-Stream Attention-Enhanced BiLSTM Networks for Early Parkinson's Disease Detection via Digital Handwriting Analysis
+R0628|2026|Q6|OptiPark-Enabled Hybrid Deep Learning Model for Multimodal Parkinson’s Disease Detection from Voice and Handwriting Signals
+R0629|2026|Q6|Handwriting BCI single-character data, session t5.2019.05.08 (subset of Willett et al. 2021, for Neural Decoding Workshop)
+R0630|2026|Q6|A Federated Edge-AI Smart City Framework for Early Parkinson's Disease Detection Using Handwriting and Multimodal Digital Biomarkers
+R0631|2026|Q6|Subtle Micro-Tremor Fusion: A Cross-Modal AI Framework for Early Detection of Parkinson’s Disease from Voice and Handwriting Dynamics
+R0632|2026|Q6|Evaluating the Diagnostic Value of Unimodal Datasets for Dyslexia Using Machine Learning
+R0633|2026|Q6|TriMAF-Net: A Tri-Modal Adaptive Fusion Network with Cross-Modal Attention and Reliability-Aware Gating for Parkinson's Disease Detection Using Gait, 
+R0634|2026|Q6|Can AI MIMIC the Human Touch? Evaluating the Quality of AI-Written Discharge Instructions Using a De-Identified Dataset
+R0635|2026|Q6|"Dataset for Automated Parkinson\u2019s Disease Detection Using High-Precision Spiral Drawing Features and ML Algorithms"
+R0636|2026|Q6|Artificial intelligence in Parkinson's disease: A critical review of multimodal biomarkers, validation, and clinical translation
+R0637|2026|Q6|Artificial intelligence in Parkinson's disease diagnosis: Multimodal biomarkers and clinical translation
+R0638|2026|Q6|Markerless Human Movement Analysis with Artificial Intelligence: From Pose Estimation to Clinical Biomarkers
+R0639|2026|Q6|A multiscale feature-aligned multimodal aggregation network for Parkinson’s disease severity assessment via hand tremor analysis
+R0640|2026|Q6|К вопросу применения технологий машинного обучения для распознавания русского рукописного текста: реализация и оценка применения CRNN-архитектуры
+R0641|2026|Q6|Early Identification of Autism Spectrum Disorder using a Hybrid ViT–Mamba Multimodal Architecture
+R0642|2026|Q6|Commentary: Nationwide epinephrine auto-injector dispensing in Greece: a drug-utilization study providing insights into anaphylaxis epidemiology and e
+R0643|2026|Q6|Artificial Intelligence in Movement Disorders: Transforming Early Detection, Monitoring, and Precision Treatment
+R0644|2026|Q6|Image-Based Dysgraphia Detection with Explainability Using CAMs and EDI
+R0645|2026|Q6|The Role of ML Algorithms in the Diagnosis of Neuro Developmental Disorders: A Survey
+R0646|2026|Q6|Beyond Accuracy: Explainable and Interpretable Machine Learning for Alzheimer’s Disease Prediction
+R0647|2026|Q6|Parkinson’s Disease Early Detection System
+R0648|2026|Q6|Optimized Feature Selection for Detecting Parkinson's Disease via Deep Transfer Learning
+R0649|2026|Q6|ViM-PD: A Bidirectional Vision Mamba Framework for Multimodal Parkinson's Disease Detection
+R0650|2026|Q6|Progressive Transition of AI-Driven Models for Parkinson’s Disease Prediction: A Systematic Literature Review
+R0651|2026|Q6|Early detection of autism spectrum disorder through hybrid deep learning and classical machine learning approaches
+R0652|2026|Q6|Parkinson’s Disease Detection Using Machine Learning Algorithms: A Comprehensive Review
+R0653|2026|Q6|DYSGRAPHIA DETECTION USING MACHINE LEARNING MODELS: A SYSTEMATIC LITERATURE SURVEY AND COMPARATIVE TECHNICAL STUDY
+R0654|2026|Q6|Low-rank binary convolutional model with activation-sparsity regularization and complementary multiple correspondence analysis for dysgraphia classifi
+R0655|2026|Q6|Residual protected health information (PHI) persists in whole-slide images following conventional deidentification
+R0656|2026|Q6|A Comprehensive Framework for Parkinson's Disease Detection Using XG Boost Classifier and Data Driven Machine Learning Methods
+R0657|2026|Q6|The Role of Artificial Intelligence in Diagnosis and Monitoring of Specific Learning Disorders: A Systematic Review
+R0658|2026|Q6|Application of artificial intelligence in the recognition and monitoring of dengue
+R0659|2026|Q6|A Comprehensive Survey of Machine Learning Techniques for Parkinson’s Disease Detection
+R0660|2026|Q6|Before memories fade: Large language models for language-based dementia detection, a systematic review
+R0661|2026|Q6|A Survey on Machine Learning and Deep Learning Techniques for Early Detection of Parkinson's Disease
+R0662|2026|Q6|Machine and Deep Learning for Parkinson’s Disease Detection: A Multimodal Comparative Review
+R0663|2026|Q6|Review on Quantum AI-Based Parkinson’s Disease Diagnosis Optimiser
+R0664|2026|Q6|NeuroDetect: A Machine Learning Approach to Detect Parkinson's
+R0665|2026|Q6|Analyzing hand-drawing images using deep learning for parkinson's detection
+R0666|2026|Q6|Deep Learning for Parkinson’s Disease Detection: A Review of Recent Advances and Challenges
+R0667|2026|Q6|A Multimodal IoT and Deep Learning Framework for Early Detection and Monitoring of Parkinson’s Disease
+R0668|2026|Q6|Parkinson’s disease Diagnosis and prognosis: A Systematic Review of Machine Learning and Deep Learning with Emphasis on Model Optimization
+R0669|2026|Q6|ABSTRACT NUMBER: ESOC2026A216 ALEXIA WITHOUT AGRAPHIA: A RARE AND OFTEN MISSED ENTITY
+R0670|2026|Q6|Parkinson’s Detection: A New Era with AI
+R0671|2026|Q6|YI2 Multimodal AI for dementia staging and 12-phenotype classification using only routine memory clinic assessments
+R0672|2026|Q6|Towards Robust Parkinson’s Disease Identification: A Multi‑Modal Deep Learning Approach
+R0673|2026|Q6|A Multi-Modal Diagnostic Framework for Parkinson's Disease Detection Using Deep Representation Learning and Probabilistic Decision Fusion
+R0674|2026|Q6|Monotonic System Framework for Globally Optimal Structuring of Complex Data
+R0675|2026|Q6|EEG and EMG Signal Analysis for the Early Detection of Parkinson's Disease
+R0676|2026|Q6|A Comprehensive Review of Machine Learning and Deep Learning Approaches for Parkinsons Disease Detection
+R0677|2026|Q6|Predicting Dyslexia with Eye-Tracking based Deep Learning Insights Early Detection through Temporal Reading Pattern Analysis
+R0678|2026|Q6|AI-Adaptive learning system for Dyslexia Students
+R0679|2026|Q6|Hybrid AI-Enabled Framework for Parkinson's Disease Early Diagnosis via Multisensory Biomarkers
+R0680|2026|Q6|Enhancing Early Detection of Parkinson's Disease Through Multimodal Analysis of Hand-Drawn Images and Voice Features
+R0681|2026|Q6|Vision Language Model-Based Health Data Retrieval and Trend Analysis System for Chronic Diseases in Balochistan
+R0682|2026|Q6|IMGP-02 PEDIATRIC OPTIC PATHWAY GLIOMAS SEGMENTATION AND AUTOMATED DIAGNOSTIC PIPELINE USING DEEP LEARNING ON MULTI-PROJECTION MRI
+R0683|2026|Q1|Deferred prescribing in practice: an observational study in community pharmacies in France during 2024-5 and feedback from pharmacists.
+R0684|2026|Q5|Preliminary evaluation of a large language model for pediatric uroflowmetry interpretation: a single-center comparative analysis with local expert con
+R0685|2026|Q5|Neural Spelling: A Spell-Based BCI System for Language Neural Decoding.
+R0686|2026|Q5|Developing a surveillance system for HIV pre-exposure prophylaxis (PrEP) use in pregnancy in Malawi.
+R0687|2026|Q5|Using clinical simulation to evaluate a video telehealth consultation summary application.
+R0688|2026|Q6|Hybrid deep learning framework MedFusionNet assists multilabel biomedical risk stratification from imaging and tabular data.
+R0689|2026|Q2|Evaluating Cloud and Self-Hosted OCR Systems for Arabic, English, and French Documents: Bounding Box Detection, Text Recognition, and Mathematical Exp
+R0690|2026|Q2|DharmaOCR: Specialized Small Language Models for Structured OCR that outperform Open-Source and Commercial Baselines
+R0691|2026|Q2|Confidence-Aware Ensemble and Long-Word Refinement for Artistic Text Recognition
+R0692|2026|Q2|Native Association: Confidence-Aware Human Perception in the Wild with a Foundation VLM
+R0693|2026|Q2|DataEvolver: Self-Evolving Multi-Agent Data Construction for Text-Rich Image Generation
+R0694|2026|Q2|Manifold Drift in Flow Preference Optimization: A Root Cause of Reward Hacking
+R0695|2026|Q2|WeVisOne-VL: Unified Visual Perception from Objects to Pixels
+R0696|2026|Q2|GDP.pdf: Benchmarking Grounded Multimodal Reasoning over Professional PDF Documents
+R0697|2026|Q2|Can You Trust the Confidence? ConfBench for Vision-Language Models on Document Extraction
+R0698|2026|Q2|Character Detection using YOLO for Writer Identification in multiple Medieval books
+R0699|2026|Q2|Beyond Single-Negative Preference: Multi-Negative DPO for LLM-Centric Historical Entity Linking
+R0700|2026|Q2|R^3: Advertisement Compliance Rectification via Group-Relative Experience Extractor and Curriculum Reinforcement
+R0701|2026|Q2|WinDOM: Self-Family Distillation for Small-Model GUI Grounding
+R0702|2026|Q2|Reducing Hallucination in Multimodal Large Language Models through Hard Grounding Preference Supervision
+R0703|2026|Q2|Safe Personal RSI: Evaluating and Repairing Personal-Agent Updates
+R0704|2026|Q2|Neural Sentinel: Unified Vision Language Model (VLM) for License Plate Recognition with Human-in-the-Loop Continual Learning
+R0705|2026|Q4|CORD-KWS: Calibrated, Order-Aware Detection for Open-Vocabulary Keyword Spotting
+R0706|2026|Q4|TextBoost: Boosting Scene Text Fidelity in Ultra-low Bitrate Image Compression
+R0707|2026|Q4|A machine-readable catalogue of the Tsiolkovsky papers (fond 555, Archive of the Russian Academy of Sciences), and a way to measure how well its handw
+R0708|2026|Q5|DISCO: Document Intelligence Suite for COmparative Evaluation
+R0709|2025|Q1|A Deep Learning-Based Framework for Handwritten Medical Prescription Recognition Using OCR and NLP
+R0710|2025|Q1|Enhancing Handwritten Prescription Recognition with AI-Driven OCR
+R0711|2025|Q1|AI-Based OCR System for Handwritten Medical Prescription Recognition and Interpretation
+R0712|2025|Q1|Enhancing Optical Character Recognition (OCR) Accuracy in Healthcare Prescription Processing using Artificial Neural Networks
+R0713|2025|Q1|Extraction of Medicine Names from Prescriptions Using Scanning Techniques
+R0714|2025|Q1|The Recognition of Doctor's Handwritten Prescriptions: A Linguistic and Societal Perspective on Healthcare Communication
+R0715|2025|Q1|HandIntellect AI: An AI Powered Handwriting Recognition and Medical Assistance System for Safer Prescription Management
+R0716|2025|Q1|Automated Prescription Analysis and Alternative Drug Recommendation System Using OCR and NLP
+R0717|2025|Q1|Automated drug information retrieval from medical prescription using deep learning
+R0718|2025|Q1|Smart Prescription Recognition And Symptom Analysis For Healthcare Solutions
+R0719|2025|Q1|Enhancing Patient Safety: A Hybrid CNN- BiLSTM Approach for Analysis of Doctor’s Handwritten Prescriptions
+R0720|2025|Q1|Deciphering Doctor Prescription
+R0721|2025|Q1|Smart Prescription Decoder: An Intelligent Framework for Medicine Receipt Analysis and Alternate Medicine Suggestion using OCR and NLP
+R0722|2025|Q1|Towards Smart Healthcare: Custom Transfer Learning Approach to Detect Offline Handwritten Medicine Names in Real-Time
+R0723|2025|Q1|Medical Prescription Analysis Using Machine Learning
+R0724|2025|Q1|Automated Information Extraction From Medical Prescriptions
+R0725|2025|Q1|Voice-Based QR Code Prescription Module: A Smart Healthcare Interface using NLP
+R0726|2025|Q1|MedMatch: An Intelligent OCR-Driven Machine Learning Framework for Composition-Based Alternative Medicine Recommendation
+R0727|2025|Q1|Healthcare Record Optimization using Natural Language Processing and Computer Vision
+R0728|2025|Q1|MedDose: Redefining Medication Compliance Through an Intelligent AI and IoT-Driven System
+R0729|2025|Q1|MED-TRACK
+R0730|2025|Q1|Medicinal Leaf Image Classification and Script Reader
+R0731|2025|Q1|Pedi-Medi-Instructor: Pediatric Medicine Information and Instruction System
+R0732|2025|Q1|Unlocking Clinical Data: Structuring and Summarizing Unstructured Medical Records
+R0733|2025|Q1|Incidents and near-misses in patient care
+R0734|2025|Q1|On artificial intelligence in healthcare
+R0735|2025|Q2|Ontology-Constrained OCR with Verified Abstention and Semantic Metrics
+R0736|2025|Q2|Deep Transfer Learning for Authenticating Handwritten Signatures
+R0737|2025|Q2|AUTOMATED DETECTION OF FORGED HANDWRITTEN SIGNATURES
+R0738|2025|Q2|Improving the Accuracy of Cognitive Diagnosis with Integration of Online Handwriting Data
+R0739|2025|Q2|Probabilistic Estimation and Error Bounds in AI-Based OCR Systems for Enterprise Finance
+R0740|2025|Q2|Data-Augmented L2-Regularized CNN Framework for Robust Handwritten Signature Verification
+R0741|2025|Q2|Hybrid Feature and Deep Learning Models for Cross-Demographic Handwritten Signature Verification
+R0742|2025|Q2|Effect of Brain Gym Exercise on Handwriting of Children Between 7 to 12 Years of Age
+R0743|2025|Q2|Enhancing PAN Card Security with OCR Based Information Extraction and Face Recognition for Reliable Identity Verification
+R0744|2025|Q2|Hybrid Single-Camera Deep-Learning AOI and PLC-Controlled Electropneumatic Rejection for Mixed-SKU Lines
+R0745|2025|Q2|Textual Transmission, Intertextual Inference and Provenance Stewardship in Computational Philology
+R0746|2025|Q2|Moderno ali tradicionalno? Do katere mere je pisanje s pisalom na papir drugačno od tipkanja na računalnik in kako vpliva na priklic?
+R0747|2025|Q2|Probabilistic Human Arm Motion Prediction via Structured Multitask Variational Gaussian Processes
+R0748|2025|Q2|Intelligent_Document_Processing_for_Graduate_Admissions__An_End_to_End_Pipeline_with_Calibrated_Abstention
+R0749|2025|Q3|Impact of Illegible Handwritten Prescriptions on Dispensing Errors: A Focus on Look-Alike Sound-Alike Medications in Libyan Community Pharmacies
+R0750|2025|Q3|To Evaluate the Frequency and the Factors Contributing to Medication Errors in Critical Care Areas of A Tertiary Care Hospital: A Prospective Observat
+R0751|2025|Q3|A Curriculum Learning-Based Machine Translation Model with Terminology-Constrained Decoding for Classical Chinese Medical Texts
+R0752|2025|Q4|Enhanced sequence-to-sequence contrastive learning for text recognition using hybrid instance mapping and transformer-based encoding
+R0753|2025|Q4|Context-Aware Selective Regularization for General Sequential Confidence Calibration
+R0754|2025|Q4|Automatic calibration of systematic biases in directional drilling control for planar and non-planar curves
+R0755|2025|Q4|Light-Addressable Regenerative Photoelectrochemical Biosensor Array with Self-Calibration for High-Throughput and Accurate Detection of Circulating Tu
+R0756|2025|Q4|A Study on OCR-Based Answer Sheet Evaluation Systems
+R0757|2025|Q4|Fabrication of folic acid immobilized graphene oxide-silica (FA@GO-SiO2) for the electrochemical detection of circulating tumor cells
+R0758|2025|Q4|Sex-specific cardiovascular risk prediction using AI-derived epicardial adipose tissue measurements on CT calcium scoring exams
+R0759|2025|Q4|Ratiometric SERS platform of dual bioprobes for stable detection of circulating tumor cells
+R0760|2025|Q4|Abstract 1934: Gene expression profiling of circulating tumor cells provides prognostic insights in oral squamous cell carcinoma
+R0761|2025|Q4|Highly Stable Reconfigurable TERO PUF Architecture for Hardware Security Applications
+R0762|2025|Q4|Prognostic correlation analysis of colorectal cancer patients based on monocyte to lymphocyte ratio and folate receptor-positive circulating tumor cel
+R0763|2025|Q4|ASR Confidence Estimation using True Class Lexical Similarity Score
+R0764|2025|Q4|Agnostic phase estimation for quantum sensing and quantum computation
+R0765|2025|Q4|Text Classification for Cultural Heritage Corpora: A Review of Methods, Datasets, and Benchmarks
+R0766|2025|Q4|Quantitative Detection of CD44-Expressing Cancer Cells Using Label-Free Optical Fiber Biosensors with Quasi-Random Interferometry
+R0767|2025|Q5|AI Powered Prescription Writer System
+R0768|2025|Q5|Enhancing Alzheimer’s detection: VAE-augmented handwriting analysis
+R0769|2025|Q5|Detecting Parkinson’s Disease Through Handwriting Patterns
+R0770|2025|Q5|An Integrated and Flexible Humidity Sensor for Noncontact Handwriting Recognition
+R0771|2025|Q5|Zero-Shot Knowledge Graphs from Handwritten Notes with LLMs and OCR
+R0772|2025|Q5|Exploring the Power of Generative Adversarial Networks (GANs) for Image Generation: A Case Study on the MNIST Dataset
+R0773|2025|Q5|A Survey on AI-Driven Techniques for Automated Medical Diagnosis and Consultation System
+R0774|2025|Q5|2SPD-012 Automation of narcotic drug process: an opportunity for improvement
+R0775|2025|Q5|Framework for Analyzing and Predicting the Unstructured Clinical Text Data Using Natural Language Processing
+R0776|2025|Q5|Abstract 4366555: Artificial Intelligence to Extract Structured Details from Unstructured Medical Records in a Global Heart Failure Trial
+R0777|2025|Q5|Miscellaneous (Abstracts Submitted in NAPTICON 2024)
+R0778|2025|Q5|Standardized Labels and Splits of OCR Datasets
+R0779|2025|Q5|AI-Powered Scribble Analysis for Early Detection of Developmental Challenges in Special Children
+R0780|2025|Q5|Ultrasensitive, signal-complementary piezo-capacitive pressure sensor for complex physiological monitoring and HMI
+R0781|2025|Q5|Arts-in-Medicine, with Dance as a Key Modality
+R0782|2025|Q5|Deep learning approach for Parkinson’s screening with geometric features from spiral and wave drawings
+R0783|2025|Q5|Anomaly Detection in Ultrasound Tomography Images Using Convolutional Neural Networks
+R0784|2025|Q5|A Study of Pre-Analytical Errors in a Chemical Pathology Laboratory
+R0785|2025|Q5|Application of ChatGPT 4o to implement local registries in low-resourced countries. A proof of concept for the Jamaican Registry Initiative
+R0786|2025|Q5|An unprecedented strategy with electric double layer and adaptive ionic liquid in fully ionogel fiber-based TENG for enhanced output and dynamic stabi
+R0787|2025|Q5|85 - Bladder diary analysis using artificial intelligence
+R0788|2025|Q6|Parkinson’s Disease Prediction Using Handwritten And Voice Dataset
+R0789|2025|Q6|Cognitive Handwriting Insights for Alzheimer’s Diagnosis: A Hybrid Framework
+R0790|2025|Q6|Survey on Handwriting Analysis for Early Detection of Alzheimer
+R0791|2025|Q6|From Pen to Prediction: Handwriting-Based Alzheimer's Detection
+R0792|2025|Q6|A Computational Framework for Early Dysgraphia Screening via Handwriting Analysis
+R0793|2025|Q6|Revolutionizing Alzheimer’s Diagnosis Cutting-Edge Handwriting Analysis Technology
+R0794|2025|Q6|Enhancing early Parkinson’s disease diagnosis through handwriting analysis
+R0795|2025|Q6|Integrating robotic kinematics and dynamics with online handwriting features for dysgraphia classification
+R0796|2025|Q6|Leveraging Handwriting Dynamics, Explainable AI and Machine Learning for Alzheimer Prediction
+R0797|2025|Q6|The Multimodal Fusion of Voice, Gait, and Handwriting Detection of Parkinson’s Disease Using Machine Learning
+R0798|2025|Q6|HWR-PDNet: A Transfer Learning CNN for Parkinson’s Detection from Handwriting Images
+R0799|2025|Q6|Parkinson’s Disease Detection from Multimodal Handwriting using a CNN-RF Hybrid Model
+R0800|2025|Q6|Integrated Deep Learning Approach for Parkinson's Disease Detection using MRI and Handwriting Analysis
+R0801|2025|Q6|Unravelling handwriting images: deep neural models for dyslexia, dysgraphia, and other learning disabilities detections and classifications: a literat
+R0802|2025|Q6|Investigation of Handwritten Cancer Notes Classification Using Transformer-Based Deep Neural Network Pipeline
+R0803|2025|Q6|Enhanced Multimodal approach for Parkinson’s Disease Detection: fusing deep handwriting and Voice Features with Optimized Classification
+R0804|2025|Q6|Grading of Developmental Dysgraphia Severity in Children: Multimodal Dataset and Classifier Fusion
+R0805|2025|Q6|A Comparative Analysis of Various Deep Learning-Based Algorithms for the Diagnosis and Detection of Parkinson’s Disease on Different Datasets
+R0806|2025|Q6|Automated Data Classification Using OCR and ML Techniques
+R0807|2025|Q6|An Efficient Approach Based on Medical Images for Parkinsons Disease Identification and Management
+R0808|2025|Q6|Improving Population Health Analytics with Form Analyzer Using NLP and Computer Vision
+R0809|2025|Q6|Feasibility of Automated Image-Based Data Capture for AI-Based Analytics of Trauma ED Workflow
+R0810|2025|Q6|CareTrack : Personal Patient Healthcare Android Application
+R0811|2025|Q6|Machine Learning-Driven Remote Monitoring of Parkinson’s Disease Severity Using At-Home Vocal Recordings
+R0812|2025|Q6|Comprehensive Dyslexia Screening Through Trimodal
+R0813|2025|Q6|Motor symptoms of Parkinson’s disease: critical markers for early AI-assisted diagnosis
+R0814|2025|Q6|Machine learning in neuroimaging and computational pathophysiology of Parkinson’s disease: A comprehensive review and meta-analysis
+R0815|2025|Q6|Artificial Intelligence–Enhanced Multi-Algorithm R Shiny Application for Predictive Modeling and Analytics: Case Study of Alzheimer Disease Diagnostic
+R0816|2025|Q6|ChiGa-Net: A genetically optimized neural network with refined deeply extracted features using χ 2 statistical score for trustworthy Parkinson’s disea
+R0817|2025|Q6|Enhancing Early Detection of Parkinson’s Disease with Deep Learning: Insights from Xception, CNN, and RNN Architectures
+R0818|2025|Q6|Insights and Emerging Trends in Artificial Intelligence for Early Detection and Monitoring of Parkinson’s Disease
+R0819|2025|Q6|Detection of Parkinson’s Disease Using Machine Learning—A Systematic Review
+R0820|2025|Q6|Detection of Parkinson's Disease Using Deep Learning: A Review
+R0821|2025|Q6|Identification of Parkinson’s Disease with Tremors Using Decision Tree Algorithm
+R0822|2025|Q6|Digital Symbol Digit Test: Multimodal Behavior Detection and Visualization
+R0823|2025|Q6|Novel Task-Specific Features Extraction and Comparative Evaluation for Parkinson’s Detection from Digital Pen Signal Data
+R0824|2025|Q6|AI-Driven Semi-Passive Documentation for Enhanced Nursing Efficiency
+R0825|2025|Q6|Parkinson’s Disease and Atypical Parkinsonism in the context of rehabilitation: a machine learning approach
+R0826|2025|Q5|Reducing Physician Burnout Through Workflow Redesign: A Quality-Improvement Initiative.
+R0827|2025|Q5|Improving completeness & reducing errors in medical certification of cause of death: The impact of electronic mortality software in a tertiary care ce
+R0828|2025|Q5|Photonic Bayesian Neural Networks: Leveraging Programmable Noise for Robust and Uncertainty-Aware Computing.
+R0829|2025|Q6|Real-world validation of a multimodal LLM-powered pipeline for high-accuracy clinical trial patient matching.
+R0830|2025|Q6|Long-term performance of intracortical microelectrode arrays in 14 BrainGate clinical trial participants.
+R0831|2025|Q5|Cross-Task Generalization in Handwriting-Based Alzheimer's Screening via Vision Language Adaptation
+R0832|2025|Q5|Diffusion Generative Models Meet Compressed Sensing, with Applications to Imaging and Finance
+R0833|2025|Q5|A Fine Evaluation Method for Cube Copying Test for Early Detection of Alzheimer's Disease
+R0834|2025|Q5|AIN: The Arabic INclusive Large Multimodal Model
+R0835|2024|Q1|MediScan Handwritten Prescription Translator Using Deep Learning
+R0836|2024|Q1|Accurate Medicine Recognition and Audio Conversion for Handwritten Prescriptions
+R0837|2024|Q1|Multimodal Deep Learning with XAI for Transparent and Accurate Doctor Prescription Recognition
+R0838|2024|Q1|Handwritten Prescription Recognition Using VGG Based Architecture with Bi-LSTM
+R0839|2024|Q1|Image-Based Extraction of Prescription Information using OCR-Tesseract
+R0840|2024|Q1|A Comprehensive Review on the Techniques Used for Recognising Handwritten Medical Prescriptions
+R0841|2024|Q1|Transcribing Handwritten Medical Prescription using Convolutional Neural Network AlexNet Architecture and Canny Edge Detection
+R0842|2024|Q1|Enhancing Patient Safety with Machine Learning: Automating the Interpretation of Handwritten Medical Prescriptions
+R0843|2024|Q1|Decoding the Script: A Bi-LSTM Based Journey into Doctor's Handwriting for Precise Prescription Understanding
+R0844|2024|Q1|Interpreting Doctor Notes using Handwriting Recognition
+R0845|2024|Q1|Digital Prescription for Hospital Database Management using ASR
+R0846|2024|Q1|A Review: Med Track-Prescription Reader , Dosage Reminder and Locate Nearest Medical Shop
+R0847|2024|Q1|Prognosis of Parkinson’s Disease Different Phases by Exploiting Deep Learning Models: Comparative Study
+R0848|2024|Q1|Mediclick: The ultimate Healthcare App Using Android Studio
+R0849|2024|Q1|Leveraging Natural Language Processing in Electronic Health Records for Enhanced Healthcare Decision-Making: A Systematic Review
+R0850|2024|Q1|Medication Errors by Healthcare Providers
+R0851|2024|Q2|Context-Aware Confidence Estimation for Rejection in Handwritten Chinese Text Recognition
+R0852|2024|Q2|Optimizing Uncertainty Estimation on Scientific Visualizations Using Learning Models
+R0853|2024|Q2|Open-Set Text Recognition Implementations(III): Open-set Predictor
+R0854|2024|Q2|Content-Based Similarity for Automatic Scoring of Handwritten Descriptive Answers
+R0855|2024|Q2|Handwritten online signature verification and Forgery Detection for Online Handwritten Signature using Hybrid Wavelet Transform-1 with HMM classifier
+R0856|2024|Q2|Errors and Calibration in Mail Ballot Signature Rejections
+R0857|2024|Q2|Convolutional neural network enhancement for mobile application of offline handwritten signature verification
+R0858|2024|Q2|Optimizing Ship Draft Observation with Wave Energy Attenuation and PaddlePaddle-OCR in an Anti-Fluctuation Device
+R0859|2024|Q2|Handwritten Online Signature Verification and Forgery Detection Using Hybrid Wavelet Transform-2 with HMM Classifier
+R0860|2024|Q2|Metabolic switch in CD8+ T cells may influence immune response in chronic antibody-mediated rejection (CAMR)
+R0861|2024|Q2|Fusion of Type-2 Neutrosophic Similarity Measure in Signatures Verification Systems: A New Forensic Document Analysis Paradigm
+R0862|2024|Q2|Handling high level of uncertainty in forensic signature examination
+R0863|2024|Q3|Symptom-Based Medicine Recommendations Used in Natural Language Processing
+R0864|2024|Q3|Enhancing depression detection: A multimodal approach with text extension and content fusion
+R0865|2024|Q3|Prescription writing pattern among the dental practitioners of a tertiary care hospital in Karachi
+R0866|2024|Q4|Analysis of the Calibration of Handwriting Text Recognition Models
+R0867|2024|Q4|Bionic octopus-like flexible three-dimensional force sensor for meticulous handwriting recognition in human-computer interactions
+R0868|2024|Q4|Advanced scene text recognition and application for dynamic driving scenes
+R0869|2024|Q4|Supplementary material to "Shallow boundary layer heights controlled by the surface-based temperature inversion strength are responsible for trapping 
+R0870|2024|Q4|Rapid detection of chlortetracycline and metacycline in food based on the fluorescence quenching effect of ZnS@CdS quantum dots
+R0871|2024|Q4|Analysis of tetracyclines in shrimp samples based on a two-step extraction approach prior to high-performance liquid chromatography
+R0872|2024|Q4|Development of a Simple Extraction Method for Tetracycline Analogues from Bovine Milk
+R0873|2024|Q4|Micro‐Thermomechanical Modeling of Rocks With Temperature‐Dependent Friction and Damage Laws
+R0874|2024|Q4|Practice & Thinking of NVH Development for CIIC
+R0875|2024|Q4|Design and Research of Industrial High Availability Character Recognition Technology
+R0876|2024|Q5|From paper to pixels: EMR as the solution to prescription errors in Pakistan
+R0877|2024|Q5|Advancing Multilingual Handwritten Numeral Recognition With Attention-Driven Transfer Learning
+R0878|2024|Q5|Handwritten digit recognition based on deep learning techniques
+R0879|2024|Q5|Methods for Constructing Compact Fuzzy Classifiers for Provisional Diagnosis of Parkinson's Disease from Handwritten Data
+R0880|2024|Q5|Advanced Recognizing and Categorizing System for Alzheimer's and Parkinson's Syndromes using CNN Algorithm and Clinical Data
+R0881|2024|Q5|Development of an edge-based digital clinical workflow and data processing wizard for low-resource primary healthcare systems
+R0882|2024|Q5|API Summarization, Digitization of PHR, and Validation Through Blockchain
+R0883|2024|Q5|Infrared and Raman spectroscopy in conjunction with chemometric methods in questioned document analysis: Forensic applications
+R0884|2024|Q5|A Novel Method for Audiogram Digitization in Audiological Reports
+R0885|2024|Q6|A review of machine learning and deep learning algorithms for Parkinson's disease detection using handwriting and voice datasets
+R0886|2024|Q6|CNN Model for Handwritten Digit Recognition with Improved Accuracy and Performance Using MNIST Dataset
+R0887|2024|Q6|Handwritten Based Alzheimer Disease Prediction from One Dimensional Datasets Using Deep Learning
+R0888|2024|Q6|Handwriting Detection Using Object Detection Models
+R0889|2024|Q6|ML-Powered Handwriting Analysis for Early Detection of Alzheimer’s Disease
+R0890|2024|Q6|Multiscript Handwriting Recognition Using RNN Transformer Architecture
+R0891|2024|Q6|Handwriting Analysis for the Development of a system to support the Diagnosis of Neurodegenerative Diseases
+R0892|2024|Q6|Using AI explainable models and handwriting/drawing tasks for psychological well-being
+R0893|2024|Q6|A Hybrid Feature Selection Approach for Early Detection of Alzheimer's Disease from Handwriting
+R0894|2024|Q6|An Efficient Neural Network for the Diagnosis of Parkinson’s Disease Using Dynamic Handwriting Analysis
+R0895|2024|Q6|Handwriting Dynamic Assessment using Deep Neural Network Multi Layer Perceptron for Parkinsons Disease Classification*
+R0896|2024|Q6|Handwritten digit classification using novel support vector machine algorithm comparing with KNN for improving accuracy
+R0897|2024|Q6|Handwritten Digit Classification Using Support Vector Machine Algorithm Comparing with Logistic Regression for Improving Accuracy
+R0898|2024|Q6|Exploring AI-driven approaches for unstructured document analysis and future horizons
+R0899|2024|Q6|A Multi-Modal Approach for Early and Accurate Diagnosis of Parkinson's Disease Using Advanced Diagnostic Techniques
+R0900|2024|Q6|Parkinson’s Disease Detection
+R0901|2024|Q6|On the Need for Accurate Brushstroke Segmentation of Tablet-Acquired Kinematic and Pressure Data: The Case of Unconstrained Tracing
+R0902|2024|Q6|Introducing the RSNA-VR and the RSNA-DE Algorithms for Diagnosing Alzheimer's Disease
+R0903|2024|Q6|Enhancing Parkinson’s Disease Detection and Diagnosis: A Survey of Integrative Approaches Across Diverse Modalities
+R0904|2024|Q6|Modeling and diagnosis Parkinson disease by using hand drawing: deep learning model
+R0905|2024|Q6|Enhancing Parkinson's Disease Recognition through Multimodal Analysis of Archimedean Spiral Drawings
+R0906|2024|Q1|A Preliminary Scoping Review of the Impact of e-Prescribing on Pharmacists in Community Pharmacies.
+R0907|2024|Q5|Opening Pandora's box by generating ICU diaries through artificial intelligence: A hypothetical study protocol.
+R0908|2024|Q5|Automated Schizophrenia Detection from Handwriting Samples via Transfer Learning Convolutional Neural Networks
+R0909|2024|Q5|Integrated feature analysis for deep learning interpretation and class activation maps
+R0910|2023|Q1|Simplifying Handwritten Medical Prescription: OCR Approach
+R0911|2023|Q1|Convolutional Neural Networks for Handwritten Text Recognition of Medical Prescription
+R0912|2023|Q1|A Transfer Learning approach for handwritten drug names recognition
+R0913|2023|Q1|Doctor unpredicted prescription handwriting prediction using triboelectric smart recognition
+R0914|2023|Q1|Increasing the accuracy of handwriting text recognition in medical prescriptions with generative artificial intelligence
+R0915|2023|Q1|Doctor Handwritten Recognition and Alternate Medicine Recommendation using Deep Learning
+R0916|2023|Q1|Review on Doctor’s Handwriting Recognition using Deep Learning
+R0917|2023|Q1|Extraction and Classification of Medicines from Handwritten Medical Prescriptions
+R0918|2023|Q1|Medical Prescription Label Reading Using Computer Vision and Deep Learning
+R0919|2023|Q1|Efficient classification of handwritten medical prescription recognition using convolutional neural network architecture and comparing with novel cust
+R0920|2023|Q1|Improved RNN-based System for Deciphering Doctors’ Handwritten Prescriptions
+R0921|2023|Q1|Efficient Classification of Handwritten Medical Prescription Recognition using Alexnet and Analysing the Accuracy with Novel CRNN Algorithm
+R0922|2023|Q1|Enhancing Patient Welfare using Natural Language Processing (NLP): A Paradigm Shift in Prescription Technology
+R0923|2023|Q1|Smart Hela Wedakama Application to Guide Patients and Apprentice Native Physicians
+R0924|2023|Q1|Preview the Products on Display at Display Week 2023
+R0925|2023|Q2|Improved Learning for Online Handwritten Chinese Text Recognition with Convolutional Prototype Network
+R0926|2023|Q2|MMHTSR: In-Air Handwriting Trajectory Sensing and Reconstruction Based on mmWave Radar
+R0927|2023|Q2|Offline handwritten signature authentication based on perceptual hash and DFT
+R0928|2023|Q2|MLP-Based Attribute Selection Method for Handwritten Signatures Authentication
+R0929|2023|Q2|Fast in Action to Reduce Rejection (FARR): Pre-Analytical Errors in Blood Sampling Procedures by the Nurses
+R0930|2023|Q2|High-Performance Embedded System for Offline Signature Verification Problem Using Machine Learning
+R0931|2023|Q2|Writer Alternation Detection by Sequential Hotelling’s Theory for e-Testing
+R0932|2023|Q3|A critical analysis of Madanpal Nighantu – An ancient lexicon of Ayurvedic literature
+R0933|2023|Q3|Prevention of medication errors by using failure mode effect analysis in a multi-speciality hospital
+R0934|2023|Q4|Word-level Confidence Estimation for CTC Models
+R0935|2023|Q4|An integrated microfluidic cytosensor coupled with self-calibration electrochemical/colorimetric dual-signal output for sensitive and accurate detecti
+R0936|2023|Q4|Design of recognition algorithm for multiclass digital display instrument based on convolution neural network
+R0937|2023|Q4|Electromagnetic Modeling and Simulation With Improved Accuracy Using Measured Scattering Coefficients of Reinforced Concrete for Buildings
+R0938|2023|Q4|Vertical profiles of pollutants in Fairbanks, Alaska during the ALPACA 2022 field campaign
+R0939|2023|Q4|JoVE Video Dataset
+R0940|2023|Q4|An artificial intelligence algorithm-based house drawing recognition system for earthquake risk survey
+R0941|2023|Q4|Research on Computer Optical Character Intelligent Recognition System for Power Grid Equipment Operation Inspection Under the Background of Smart Grid
+R0942|2023|Q5|Investigating the Difficulties Faced by Iraqi Pharmacists in Interpreting Medical Prescriptions : Interpretation Perspective
+R0943|2023|Q5|Cost-effective Digital Prescription using Pharmaceutical Knowledge Graph
+R0944|2023|Q5|A Comparison of the Best Generative Adversarial Network Architectures for Synthetic Data Generation
+R0945|2023|Q5|DYSIGN: Towards Computational Screening of Dyslexia and Dysgraphia Based on Handwriting Quality
+R0946|2023|Q5|A Machine Learning Approach to Digitize Medical History and Archive in a Standard Format
+R0947|2023|Q5|Get out what you put in: optimising electronic medical record data
+R0948|2023|Q5|A Review of the History of Ancient China
+R0949|2023|Q5|Semantic web-based diagnosis and treatment of vector-borne diseases using SWRL rules
+R0950|2023|Q5|Neurological Wilson’s disease
+R0951|2023|Q5|A Comprehensive Review of the Smart Health Records to Prevent Pandemic
+R0952|2023|Q6|Optical Character Recognition for Medical Records Digitization with Deep Learning
+R0953|2023|Q6|DyslexiScan: A Dyslexia Detection Method from Handwriting Using CNN LSTM Model
+R0954|2023|Q6|MACHINE LEARNING METHODS FOR EARLY-STAGE DIAGNOSIS OF PARKINSON'S DISEASE THROUGH HANDWRITING DATA
+R0955|2023|Q6|A Coordinate Enhanced Local and Global Attention Network for Handwriting Detection of Parkinson’s Disease
+R0956|2023|Q6|Development of a Handwriting Drawings Assessment System for Early Parkinson’s Disease Identification with Deep Learning Methods
+R0957|2023|Q6|Design and Develop an Interface to Predict Parkinson's Disease usingMachine Learning with Voice Parameters and Handwriting Images
+R0958|2023|Q6|Using Semi-Automated Annotation and Optical Character Recognition for Transcription of Patient Monitors Using Smartphone Camera
+R0959|2023|Q6|MetaParkinson: A Cyber-Physical Deep Meta-Learning Framework for n-Shot Diagnosis and Monitoring of Parkinson's Patients
+R0960|2023|Q6|Easy Park: Mobile Application for Parkinson's Disease Detection and Severity Level
+R0961|2023|Q2|A Genetic Algorithm Based One Class Support Vector Machine Model for Arabic Skilled Forgery Signature Verification.
+R0962|2023|Q5|Situation Awareness-Oriented Dashboard in ICUs in Support of Resource Management in Time of Pandemics.
+R0963|2023|Q2|Large Scale Genealogical Information Extraction From Handwritten Quebec Parish Records
+R0964|2023|Q4|Offline Detection of Misspelled Handwritten Words by Convolving Recognition Model Features with Text Labels
+R0965|2023|Q5|Semantic rule Web-based Diagnosis and Treatment of Vector-Borne Diseases using SWRL rules
+R0966|2023|Q5|Multinomial belief networks for healthcare data
+R0967|2023|Q5|Effect of Haptic Assistance Strategy on Mental Engagement in Fine Motor Tasks
+R0968|2022|Q1|Doctor's Handwritten Prescription Recognition System In Multi-Language Using Deep Learning
+R0969|2022|Q1|OCR based medical prescription and report analyzer
+R0970|2022|Q1|Detecting and Extracting Information of Medicines from a Medical Prescription Using Deep Learning and Computer Vision
+R0971|2022|Q1|CNN Based Handwritten Odia Character Recognition
+R0972|2022|Q1|Handwritten Cursive English Character Recognition Using DAG-CNN
+R0973|2022|Q1|A Pipeline Approach to Context-Aware Handwritten Text Recognition
+R0974|2022|Q1|Comparison Of Various Machine Learning Algorithms For Recognizing Text On The Medical Prescriptions
+R0975|2022|Q1|Design and Development of Medicine Retrieval Robot for Pharmaceutical Application
+R0976|2022|Q1|Remembering Prof. SK Varma Sir: My Humble Tribute
+R0977|2022|Q2|Online handwritten signature verification via network analysis
+R0978|2022|Q2|Offline Handwritten Signature Verification Using Decision Tree
+R0979|2022|Q2|Analysis of the Integrated Effect of Temporary Overvoltages, PV Transformer Connection and Overcurrent Protection in Hybrid PV-Wind Energy System
+R0980|2022|Q2|Optimizing Parameters of Tone-Mapping Operation for Maximizing an Objective Function
+R0981|2022|Q3|Common errors in writing of prescriptions in Benghazi
+R0982|2022|Q4|Calibration and Definition of a System for Automated Ship Length Measurement
+R0983|2022|Q4|English Pronunciation Calibration Model Based on Multimodal Acoustic Sensor
+R0984|2022|Q4|Three-dimensional reconstruction for flame chemiluminescence field using a calibration enhanced non-negative algebraic reconstruction technique
+R0985|2022|Q4|Substation work ticket identification and extraction algorithm based on multi-task model
+R0986|2022|Q4|Designing a Peptide‐modified Screen‐printed Gold Electrode as a Sensor for the Human Monocytic Leukemia Cell Line
+R0987|2022|Q4|A PVT-Tolerant Oscillation-Collapse-Based True Random Number Generator With an Odd Number of Inverter Stages
+R0988|2022|Q4|Investigation of tetracycline residues in poultry meat samples from Dhaka city by high-performance liquid chromatography
+R0989|2022|Q4|From lakes to ratios: 14C measurement process of the Finnish tree-ring research consortium
+R0990|2022|Q4|A nomogram for predicting the HER2 status of circulating tumor cells and survival analysis in HER2-negative breast cancer
+R0991|2022|Q4|Spectral Method for Liming Recommendation in Oxisol Based on the Prediction of Chemical Characteristics Using Interval Partial Least Squares Regressio
+R0992|2022|Q5|Detection of Alzheimer Disease on Online Handwriting Using 1D Convolutional Neural Network
+R0993|2022|Q5|Transfer Learning and Pressure Effect for Handwriting to Early Detection of Parkinson’s Disease
+R0994|2022|Q5|Commentary: EyeSmart EMR based analytics of big data: LEAD-Uveitis Report 1: Demographics and clinical features of uveitis in a multi-tier hospital ba
+R0995|2022|Q5|Assessing Layer Normalization with BraTS MRI Data in a Convolution Neural Net
+R0996|2022|Q5|Merkel receptor-inspired integratable and biocompatible pressure sensor with linear and ultrahigh sensitive response for versatile applications
+R0997|2022|Q5|SMART HEALTH RECORDS
+R0998|2022|Q5|11 Tera-OPs/s photonic convolutional accelerator and deep optical neural network based on an integrated Kerr soliton crystal microcomb
+R0999|2022|Q6|Leveraging deep feature learning for wearable sensors based handwritten character recognition
+R1000|2022|Q6|An Integrated System for Unbiased Parkinson’s Disease Detection from Handwritten Drawings
+R1001|2022|Q6|Semantic Network: A Brief Review of its Datasets
+R1002|2022|Q6|A Deep Learning Based Approach to Automate Clinical Coding of Electronic Health Records
+R1003|2022|Q6|AI-backed OCR in Healthcare
+R1004|2022|Q6|Parkinsons Disease Detection Using Machine Learning Algorithm: A Review of Literature
+R1005|2022|Q6|Review Of Models & Techniques For Identification Of Human Health Diseases
+R1006|2022|Q6|Design and Development of Efficient Model to Predict Neurodegenerative Disorders Using Advanced LSTM: A Review of Literature
+R1007|2022|Q6|Prediction of Psychological Disorders among Palestinian Children Using Data Mining Techniques
+R1008|2022|Q2|Development of appropriate fatty acid formulations to raise the contractility of constructed myocardial tissues.
+R1009|2022|Q2|"I Want My Mum to Know That I Am a Good Guy …": A Thematic Analysis of the Accounts of Adolescents Who Exhibit Child-to-Parent Violence in the United 
+R1010|2022|Q5|Using the Lessons of Learning Science to Improve Medical Education in Otolaryngology.
+R1011|2022|Q5|Deploying deep learning models on unseen medical imaging using adversarial domain adaptation.
+R1012|2022|Q5|Comparative Analysis of Dynamic Characteristics between Electronic Signature and Conventional Signature Based on Computer Vision Technology.
+R1013|2022|Q5|What is the best method to ensure informed consent is valid for orthodontic treatment? A trial to assess long-term recall and comprehension.
+R1014|2022|Q5|Evaluation and comparison of errors on nursing notes created by online and offline speech recognition technology and handwritten: an interventional st
+R1015|2022|Q5|Appositeness of Optimized and Reliable Machine Learning for Healthcare: A Survey.
+R1016|2022|Q2|On (Random-order) Online Contention Resolution Schemes for the Matching Polytope of (Bipartite) Graphs
+R1017|2022|Q4|Seq-UPS: Sequential Uncertainty-aware Pseudo-label Selection for Semi-Supervised Text Recognition
+R1018|2022|Q5|A multimodal approach for Parkinson disease analysis
+R1019|2021|Q1|Medical Handwritten Prescription Recognition and Information Retrieval using Neural Network
+R1020|2021|Q1|Deep Learning to Aid Prescription Processing & Inventory Management for Local Pharmacies through Smartphone Application
+R1021|2021|Q1|Medical Prescription and Report Analyzer
+R1022|2021|Q1|ROLE OF CLINICAL PHARMACIST IN CLINICAL AUDIT AT DEPARTMENT OF GENERAL MEDICINE
+R1023|2021|Q1|Clinical Pharmacist role in a Medical Assistance Team during novel coronavirus (COVID‐19) quarantine
+R1024|2021|Q2|Handwritten Text Recognition with Convolutional Prototype Network and Most Aligned Frame Based CTC Training
+R1025|2021|Q2|Confidence Estimation via Wrist Movement
+R1026|2021|Q2|A Method of Image Quality Assessment for Text Recognition on Camera-Captured and Projectively Distorted Documents
+R1027|2021|Q2|Neutrosophic Rule-Based Identity Verification System Based on Handwritten Dynamic Signature Analysis
+R1028|2021|Q3|Minimising the Risk of Prescribing Error
+R1029|2021|Q3|Reducing Medication Harms: Thoughts and Strategies
+R1030|2021|Q3|Dispensing Errors in Hospital Pharmacies in Yemen: An Exploratory Study
+R1031|2021|Q4|Warped Ensembles: A Novel Technique for Improving CTC Based End-to-End Speech Recognition
+R1032|2021|Q4|Dynamic blood flow phantom for in vivo liquid biopsy standardization
+R1033|2021|Q4|Design of Machine Vision Teaching Experiment System Based on HALCON
+R1034|2021|Q4|Quantification of gold nanoparticles using total reflection X-ray fluorescence by Monte Carlo simulation (MCNP code) applied to cancer cell research
+R1035|2021|Q5|VOICE BASED PRESCRIPTION USING MACHINE LEARNING
+R1036|2021|Q5|Voice Prescription Application Integrated with AIML Chatbot
+R1037|2021|Q5|Prescription: A Situation Analysis in Indian Health Care System
+R1038|2021|Q5|Prescription Audit of Out-Patient Attendees in Gynecology Department in India
+R1039|2021|Q5|A systematic approach to diagnose Parkinson’s disease through kinematic features extracted from handwritten drawings
+R1040|2021|Q5|Virtual Manager for Medical Practitioners
+R1041|2021|Q5|User Authentication Based on Handwriting Analysis of Pen-Tablet Sensor Data Using Optimal Feature Selection Model
+R1042|2021|Q5|An OCR Post-Correction Approach Using Deep Learning for Processing Medical Reports
+R1043|2021|Q5|The Role of Preschool in Using Gadgets for Digital Natives Generation
+R1044|2021|Q5|Pharmacist’s perception of the impact of electronic prescribing on medication errors and productivity in community pharmacies
+R1045|2021|Q5|Method for fast classification of MNIST digits on Arduino UNO board using LogNNet and linear congruential generator
+R1046|2021|Q5|11 Tera-FLOP/s photonic convolutional accelerator and deep learning optical neural networks
+R1047|2021|Q5|Cloud-based IoMT framework for cardiovascular disease prediction and diagnosis in personalized E-health care
+R1048|2021|Q5|11 Tera-FLOP/s photonic convolutional accelerator for optical neural networks
+R1049|2021|Q5|Tera-OPs Photonic Convolutional Neural NetworksBased on Kerr Microcombs
+R1050|2021|Q5|Optical neural networks at Tera-OP/s speeds with soliton crystal microcombs
+R1051|2021|Q5|Neuromorphic processing at Tera-OP/s with soliton crystal microcombs
+R1052|2021|Q5|Neuromorphic processing at Tera-OP/s speeds with soliton crystal microcombs
+R1053|2021|Q5|Optical neural networks and convolutional accelerators operating at Tera-OP/s speeds with Kerr microcombs
+R1054|2021|Q6|Diagnosis of Parkinson’s Disease by Deep Learning Techniques Using Handwriting Dataset
+R1055|2021|Q6|A hybrid two-stage SqueezeNet and support vector machine system for Parkinson’s disease detection based on handwritten spiral patterns
+R1056|2021|Q6|Early Detection of Parkinson’s Disease from Micrographic Static Hand Drawings
+R1057|2021|Q6|An optimized RNN-LSTM approach for parkinson’s disease early detection using speech features
+R1058|2021|Q6|Prediction of Parkinson's Disease using Machine Learning and Deep Transfer Learning from different Feature Sets
+R1059|2021|Q6|Diagnosis of Parkinson’s Disease Using Deep Learning Approaches
+R1060|2021|Q6|Cloud-Based Parkinson Disease Prediction System Using Expanded Cat Swarm Optimization
+R1061|2021|Q6|Validation of dementia diagnostics toolbox using interactive iPad technology
+R1062|2021|Q6|Recognition of Image One Feature Point Using Convolutional Neural Networks
+R1063|2021|Q6|Application of AI for Analysis of Parkinson’s Disease
+R1064|2021|Q5|Electronic Paper Displays in Hospital Operations: Proposal for Deployment and Implementation.
+R1065|2021|Q5|[Interdisciplinary communication: ophthalmologists' letters to practices specializing in diabetic patients].
+R1066|2021|Q6|Explaining decisions of graph convolutional neural networks: patient-specific molecular subnetworks responsible for metastasis prediction in breast ca
+R1067|2021|Q2|Attack on practical speaker verification system using universal adversarial perturbations
+R1068|2021|Q5|Optical neuromorphic processing at Tera-OP/s speeds based on Kerr soliton crystal microcombs
+R1069|2020|Q1|Natural Language Parser for Physician’s Handwritten Prescription
+R1070|2020|Q1|Optical Character Recognition Using Deep Learning Techniques for Printed and Handwritten Documents
+R1071|2020|Q1|An Enhanced Approach for Binarizing and Segmenting Degraded Ayurvedic Medical Prescription
+R1072|2020|Q1|PatientCare: Patient Assistive Tool with Automatic Hand-written Prescription Reader
+R1073|2020|Q1|The Use of Human-Centered AI to Augment the Health of Older Adults
+R1074|2020|Q1|An Optimized SVM Using Multiple Grid Search and Particle Swarm Optimization for Medication Errors Detection
+R1075|2020|Q1|Design Thinking and Knowledge Engineering: A Machine Learning Case
+R1076|2020|Q1|Early Use of Telehealth in Home Dialysis during the COVID-19 Pandemic in New York City
+R1077|2020|Q2|OCR finds student's rejection from program not discrimination
+R1078|2020|Q2|Influence of Work Posture due to Palm Rejection on Mental Workload caused by Handwriting
+R1079|2020|Q2|Handwriting behavior as a self-confidence discriminator
+R1080|2020|Q2|Off-Line Handwritten Word Recognition Using Hidden Markov Models
+R1081|2020|Q2|Combining Classifiers for Foreign Pattern Rejection
+R1082|2020|Q2|Taking pictures instead of answering questions: An experimental investigation of the usefulness of pictures in a case study on household heating devic
+R1083|2020|Q2|Writing Behavior as an Estimator of Self-Confidence on English Spelling Questions
+R1084|2020|Q2|Fiducial Reference Measurements for Satellite Ocean Colour (FRM4SOC)
+R1085|2020|Q2|An Offline Signature Verification and Forgery Detection Method Based on a Single Known Sample and an Explainable Deep Learning Approach
+R1086|2020|Q4|Effect of Varying Expression of EpCAM on the Efficiency of CTCs Detection by SERS-Based Immunomagnetic Optofluidic Device
+R1087|2020|Q4|The algorithm development for operation of a computer vision system via the OpenCV library
+R1088|2020|Q4|Monolithic integration of MEMS thermal flow sensor and its driving circuit onto flexible Cu on polyimide film
+R1089|2020|Q4|Abstract P4-01-12: The association of circulating tumor cells with tumor response in breast cancer patients undergoing neoadjuvant chemotherapy
+R1090|2020|Q4|Development of High Throughput Single-Cell Analysis System for Circulating Tumor Cells Based on Digital Micromirror Device
+R1091|2020|Q4|Determination of Lisinopril in Bulk and Pharmaceutical Formulations by Cloud Point Extraction—A Green Method
+R1092|2020|Q4|A rapid flow injection spectrophotometric analysis for tetracycline chlortetracycline or oxytetracycline
+R1093|2020|Q4|Abstract PR10: Analytical validation and preliminary clinical utility of PD-L1 and HLA I expression profiling of circulating tumor cells using automat
+R1094|2020|Q4|Micro-dispositifs pour la biopsie liquide : vers la capture et détection intégrées de biomarqueurs cellulaires tumoraux
+R1095|2020|Q5|Generating Handwriting from Multichannel Electromyographic Activity
+R1096|2020|Q5|Clinical Notes Generation Application
+R1097|2020|Q5|Towards an On-line Handwriting Recognition Interface for Health Service Providers using Electronic Medical Records
+R1098|2020|Q5|A comparative study of data augmentation techniques for image classification: generative models vs. classical transformations
+R1099|2020|Q5|MEDICAL DATA ANONYMIZER
+R1100|2020|Q5|Challenges and Trends in Clinical Data Analytics
+R1101|2020|Q5|Enhancing the effectiveness of chemotherapy prescribing: A validation study of ChemoPalRx.
+R1102|2020|Q5|Interdisziplinäre Kommunikation: Augenarztbriefe an diabetologische Schwerpunktpraxen (DSP)
+R1103|2020|Q5|Medication Adherence Monitoring with Tracking Automation and Emergency Assistance
+R1104|2020|Q5|Wang Shixiong's Medicine Career
+R1105|2020|Q5|5. Postwar Blood Grouping 1: The Blood Group Research Unit
+R1106|2020|Q5|second photonic convolutional accelerator for deep learning optical neural networks
+R1107|2020|Q5|11.0 Tera-FLOP/second photonic convolutional accelerator for deep learning optical neural networks
+R1108|2020|Q5|Efficient Hardware Architectures for 1D- and MD-LSTM Networks
+R1109|2020|Q6|Intelligent Sensory Pen for Aiding in the Diagnosis of Parkinson’s Disease from Dynamic Handwriting Analysis
+R1110|2020|Q6|Combining contextualized word representation and sub-document level analysis through Bi-LSTM+CRF architecture for clinical de-identification
+R1111|2020|Q2|Monitoring and capturing patient identification errors in laboratory medicine.
+R1112|2020|Q2|Mendel and Darwin: untangling a persistent enigma.
+R1113|2020|Q6|Novel methodology to measure pre-procedure antimicrobial prophylaxis: integrating text searches with structured data from the Veterans Health Administ
+R1114|2020|Q4|Small-Footprint Open-Vocabulary Keyword Spotting with Quantized LSTM Networks
+R1115|2020|Q5|Metrics and Uniqueness Criteria on the Signatures of Closed Curves
+R1116|2019|Q1|Medical Handwritten Prescription Recognition Using CRNN
+R1117|2019|Q1|Character Recognition in Historical Handwritten Documents – A Survey
+R1118|2019|Q1|A Proposed Framework for Recognition of Handwritten Cursive English Characters using DAG-CNN
+R1119|2019|Q2|Self-Confidence Estimation on Vocabulary Tests with Stroke-Level Handwriting Logs
+R1120|2019|Q2|Handwriting expertise reliability: A review
+R1121|2019|Q2|On optimal stopping strategies for text recognition in a video stream as an application of a monotone sequential decision model
+R1122|2019|Q2|Performance evaluation of classifiers for the recognition of offline handwritten Gurmukhi characters and numerals: a study
+R1123|2019|Q2|Benchmark Datasets for Offline Handwritten Gurmukhi Script Recognition
+R1124|2019|Q2|Offline Handwritten Signature Verification using Distance based Classifier
+R1125|2019|Q2|Degraded offline handwritten Gurmukhi character recognition: study of various features and classifiers
+R1126|2019|Q2|Applications of time-series analysis: A case study on the development of a predictive model for handwritten signature
+R1127|2019|Q2|Minimizing Training Data for Reliable Writer Identification in Medieval Manuscripts
+R1128|2019|Q2|ISSUES OF NEURAL NETWORK CLUSTERIZER CONSTRUCTION FOR ZIP CODE AUTOMATIC RECOGNITION
+R1129|2019|Q2|Parallel Gpu Based Offline Signature Verification Model
+R1130|2019|Q3|Medication errors: They continue
+R1131|2019|Q4|On Probability Calibration of Recurrent Text Recognition Network
+R1132|2019|Q4|Joint Decoding of CTC Based Systems for Speech Recognition
+R1133|2019|Q4|Calibration of Circulating Tumor Cell’s Model in Narrow Flow
+R1134|2019|Q4|Fully Digital, Low Energy Capacitive Sensor Interface with an Auto-calibration Unit
+R1135|2019|Q4|PGC-Net: A Light Weight Convolutional Sequence Network for Digital Pressure Gauge Calibration
+R1136|2019|Q4|Atmospheric monitoring and inter-calibration of the telescope optical throughput efficiencies using the trigger rates of the Cherenkov Telescope Array
+R1137|2019|Q4|Evolutionary Camera Pose Estimation of a Multi-Camera Setup for Computed Tomography
+R1138|2019|Q4|Computational Model of Optical Stretcher
+R1139|2019|Q4|PIPERACILLIN ESTIMATION BY ION-ASSOCIATIVE COMPLEX FORMATION
+R1140|2019|Q4|Attributes of soil and nutrients in Conilon coffee leaves on the Espírito Santo Coastal Tableland
+R1141|2019|Q5|Medicine prescription : e-management for Pusat Kesihatan Pelajar UMP pharmacy
+R1142|2019|Q5|Occupational Therapy Handwriting Practice in South Korea
+R1143|2019|Q5|Machine Learning for Clinical Chemists
+R1144|2019|Q5|Automatic Personality Analysis through Signatures
+R1145|2019|Q5|A Review on Big Data Practices in Healthcare
+R1146|2019|Q5|Migration and Religion: A Case of Healing Arabic Amulets among Syriac Orthodox Immigrants in Canada
+R1147|2019|Q5|Traditional Herbal Therapy for Some Cardiovascular Diseases in Bulgaria
+R1148|2019|Q5|«Un caso de mutismo» (1925):: Cura, palabra, poder
+R1149|2019|Q6|Handwritten pattern recognition for early Parkinson’s disease diagnosis
+R1150|2019|Q6|Automatic Diagnosis of Neurodegenerative Diseases: An Evolutionary Approach for Facing the Interpretability Problem
+R1151|2019|Q6|Pubudu: Deep Learning Based Screening And Intervention of Dyslexia, Dysgraphia And Dyscalculia
+R1152|2019|Q6|Therapeutic Video Games and the Simulation of Executive Function Deficits in ADHD
+R1153|2019|Q5|Cursive Eye-Writing With Smooth-Pursuit Eye-Movement Is Possible in Subjects With Amyotrophic Lateral Sclerosis.
+R1154|2019|Q5|The Use of Wireless, Smartphone App-Assisted Home Blood Pressure Monitoring Among Hypertensive Patients in Singapore: Pilot Randomized Controlled Tria
+R1155|2019|Q2|Characterizing and evaluating adversarial examples for Offline Handwritten Signature Verification
+R1156|2019|Q2|Towards Document Image Quality Assessment: A Text Line Based Framework and A Synthetic Text Line Image Dataset
+R1157|2019|Q5|Trainable Spectrally Initializable Matrix Transformations in Convolutional Neural Networks
+R1158|2018|Q1|An Integrated Multi-Classifier Method for Handwritten Chinese Medicine Prescription Recognition
+R1159|2018|Q1|Medicine Box: Doctor’s Prescription Recognition Using Deep Machine Learning
+R1160|2018|Q1|Model for Handwritten Recognition Based on Artificial Intelligence
+R1161|2018|Q2|OCR finds applicant's rejection wasn't motivated by discrimination
+R1162|2018|Q2|Handwritten Signature Verification using TensorFlow
+R1163|2018|Q2|Kinematic Validation of FDE Determinations about Writership in Handwriting Examination: A Preliminary Study
+R1164|2018|Q2|Digital Pen to Convert Handwritten Trajectory to Image for Digit Recognition
+R1165|2018|Q2|CLASSIFICATION WITH REJECTION PROBLEM FORMULATION AND AN OVERVIEW
+R1166|2018|Q2|Reliable writer identification in medieval manuscripts through page layout features: The “Avila” Bible case
+R1167|2018|Q2|HandwritingThe Purposes and Principles of Scientific Examination
+R1168|2018|Q2|Resolution Enhancement for Low-resolution Text Images Using Generative Adversarial Network
+R1169|2018|Q2|Research on Signature Verification Method Based on Discrete Fréchet Distance
+R1170|2018|Q3|Millenials in Medicine: Tradition and Disruption
+R1171|2018|Q3|DISPENSING ERRORS OBSERVED BY COMMUNITY PHARMACY DISPENSERS IN IBB - YEMEN
+R1172|2018|Q3|The Personal Archive of the Bashkir Educator and Writer of the Second Half of the 19th Century Muhametsalym Umetbaev
+R1173|2018|Q3|The UK Medical Heritage Library and the Relationship Between Print and the Digital
+R1174|2018|Q4|Dynamic variations in gene expressions of circulating tumor cells in metastatic castration-resistant prostate cancer patients in response to androgen 
+R1175|2018|Q4|A New Design Methodology for Time-Based Capacitance-to-Digital Converters (T-CDCs)
+R1176|2018|Q4|Dynamic blood flow phantom with negative and positive photoacoustic contrasts
+R1177|2018|Q4|Essays on international capital flows and macroprudential oversight
+R1178|2018|Q5|A Reliable Method to Predict Parkinson’s Disease Stage and Progression based on Handwriting and Re-sampling Approaches
+R1179|2018|Q5|Prediction of Heart Disease Using Random Forest and Rough Set Based Feature Selection
+R1180|2018|Q5|Model Selection and Estimation of a Finite Shifted-Scaled Dirichlet Mixture Model
+R1181|2018|Q5|Från läkarens egna minnesanteckningar till vårdapparatens kommunikationsmedium Den svenska hälso- och sjukvårdens byråkratisering mellan åren 1900 och
+R1182|2018|Q5|Is It Time to Assess the Role of Blood Cultures in the Current Practice of Medicine?
+R1183|2018|Q6|Dynamic Handwriting Analysis for Supporting Earlier Parkinson’s Disease Diagnosis
+R1184|2018|Q6|An Unusual Presentation of Anti-NMDA Receptor Antibody Positive Encephalitis: Non-Epileptic Spells and A Splenial Lesion on Brain MRI (P5.394)
+R1185|2018|Q6|COUNTERPOINT: Is ICD-10 Diagnosis Coding Important in the Era of Big Data? No
+R1186|2018|Q1|Prevalence of prescription errors in general practice in Jeddah, Saudi Arabia.
+R1187|2018|Q5|Millennial Resident Study Habits and Factors that Influence American Board of Anesthesiology In-Training Examination Performance: A Multi-Institutiona
+R1188|2018|Q5|Cerebellar motor syndrome from children to the elderly.
+R1189|2018|Q2|Tensor Monte Carlo: particle methods for the GPU era
+R1190|2018|Q5|Novel and Improved Stage Estimation in Parkinson's Disease using Clinical Scales and Machine Learning
+R1191|2018|Q5|An Algorithm for Learning Shape and Appearance Models without Annotations
+R1192|2017|Q1|Character Recognition for Cursive English Handwriting to Recognize Medicine Name from Doctor's Prescription
+R1193|2017|Q1|Interfered Seals and Handwritten Characters Removal for Prescription Images
+R1194|2017|Q1|A survey: Cursive handwriting recognition techniques
+R1195|2017|Q1|On Gleaning Knowledge from Multiple Domains for Active Learning
+R1196|2017|Q2|Early Recognition of Handwritten Gestures Based on Multi-Classifier Reject Option
+R1197|2017|Q2|Survey on Offline Handwritten Signature Verification
+R1198|2017|Q2|Segmentation and recognition system for unknown-length handwritten digit strings
+R1199|2017|Q2|Biometric based subregion analysis for handwritten signature
+R1200|2017|Q2|Preprocessing of online handwritten Telugu character recognition
+R1201|2017|Q2|Handwritten Arabic (Indian) Numerals Recognition using Expert System
+R1202|2017|Q2|Handwriting validation: results and validity of comparison materials. Case discussion
+R1203|2017|Q2|Speeding-Up Graph-Based Keyword Spotting in Historical Handwritten Documents
+R1204|2017|Q2|Foreign Patterns Rejection Using Clustering and Classification
+R1205|2017|Q2|Biometrics Authentication of Aerial Handwritten Signature Using a Convolutional Neural Network
+R1206|2017|Q2|Decision Making Beyond Pattern Recognition: Classification or Rejection
+R1207|2017|Q2|A robust offline handwritten signature verification system using writer independent approach
+R1208|2017|Q2|Fuzzy-based multi-kernel spherical support vector machine for effective handwritten character recognition
+R1209|2017|Q2|Pattern Classification with Rejection Using Cellular Automata-Based Filtering
+R1210|2017|Q2|Toward the reduction of incorrect drawn ink retrieval
+R1211|2017|Q3|Speculations on Spectacles: Jane Austen’s Eyeglasses, Mrs. Bates’s Spectacles, and John Saunders in Emma
+R1212|2017|Q4|Text Recognition for Objects Identification in the Industry
+R1213|2017|Q4|Atmospheric calibration of the Cherenkov Telescope Array
+R1214|2017|Q4|Calibration and Analysis of an Acoustophoresis Based Cell Separator
+R1215|2017|Q4|P2.14-020 Clinical Validation of NTCP-Models for Esophagus Toxicity in Non-Small Cell Lung Cancer Patients Treated with Concurrent Chemoradiation
+R1216|2017|Q5|Prescription writing: Generic or brand?
+R1217|2017|Q5|P143 Navigated transcranial magnetic stimulation of premotor cortex and long latency responses elicited in hand muscles during handwriting
+R1218|2017|Q5|Reply: Intraoperative Comparison of Anatomical versus Round Implants in Breast Augmentation: A Randomized Controlled Trial
+R1219|2017|Q5|Passive and active assistive writing devices in suppressing hand tremor
+R1220|2017|Q5|Robust Human Action Recognition Using Dynamic Movement Features
+R1221|2017|Q6|Near-miss medication errors provide a wake-up call
+R1222|2017|Q6|Have you heard of cognitive stacking?
+R1223|2017|Q5|A Family of Early English Oculists (1600-1751), With a Reappraisal of John Thomas Woolhouse (1664-1733/1734).
+R1224|2017|Q5|On the Auditory-Proprioception Substitution Hypothesis: Movement Sonification in Two Deafferented Subjects Learning to Write New Characters.
+R1225|2017|Q5|Unpacking early infant male circumcision decision-making using qualitative findings from Zimbabwe.
+R1226|2017|Q5|Completion of hand-written surgical consent forms is frequently suboptimal and could be improved by using electronically generated, procedure-specific
+R1227|2016|Q1|Offline Handwriting Character Recognition (for use of medical purpose) Using Neural Network
+R1228|2016|Q1|KLASIFIKASI NAMA OBAT TULISAN TANGAN DOKTER DENGAN METODE GLCM DAN BACKPROPAGATION NEURAL NETWORK
+R1229|2016|Q2|Rejecting Character Recognition Errors Using CNN Based Confidence Estimation
+R1230|2016|Q2|Online Urdu Handwriting Recognition System Using Geometric Invariant Features
+R1231|2016|Q2|Named Entity Recognition from Unstructured Handwritten Document Images
+R1232|2016|Q2|Bayesian background models for keyword spotting in handwritten documents
+R1233|2016|Q2|Key Generation Method Based on On-line Handwritten Signature
+R1234|2016|Q2|Pattern Recognition with Rejection: Combining Standard Classification Methods with Geometrical Rejecting
+R1235|2016|Q2|Writer Verification Using Spatial Domain Features under Different Ink Width Conditions
+R1236|2016|Q2|Dealing with contaminated datasets: An approach to classifier training
+R1237|2016|Q3|Automatic Error Checking and Correction of Electronic Medical Records
+R1238|2016|Q3|The Social History of the Archive: Record-Keeping in Early Modern Europe
+R1239|2016|Q4|A Novel Discriminative Score Calibration Method for Keyword Search
+R1240|2016|Q4|Abstract P2-08-08: Circulating tumor cells count-based nomograms to predict survival of metastatic breast cancer patients: Results from the European p
+R1241|2016|Q4|EFFICIENCY OF DAMAGE-PLASTICITY MODELS IN CAPTURING COMPACTION-EXPANSION TRANSITION OF CONCRETE UNDER DIFFERENT COMPRESSION LOADING CONDITIONS
+R1242|2016|Q4|Abstract 416: Tumor cell isolation using antibody/aptamer-based multivalent binding
+R1243|2016|Q4|Capacitance immunosensors for the early detection of circulating cancer biomarkers
+R1244|2016|Q4|β‐Hydroxyethoxyacetic acid (HEAA) in urine [Biomonitoring Methods, 2015]
+R1245|2016|Q5|Utilisation de l’ocytocine de synthèse lors d’un travail spontané : état des lieux à la maternité de Chambéry
+R1246|2016|Q5|Does the computerised physician order entry system reduce prescribing errors for inpatients? A before and after study
+R1247|2016|Q5|Errors Related to Outpatient E-Prescribing
+R1248|2016|Q5|E-prescribing: A work in progress
+R1249|2016|Q5|Hand Motion Training System by Inducing Pressure Presentation
+R1250|2016|Q5|Snapchat Toxicology: Social Media and Suicide
+R1251|2016|Q5|Electronic prescribing: errors due to multiple causes.
+R1252|2015|Q1|Sports technology and engineering : proceedings of the 2014 Asia-Pacific Congress on Sports Technology and Engineering (STE 2014), Singapore, 8-9 Dece
+R1253|2015|Q2|Word-based Arabic handwritten recognition using SVM classifier with a reject option
+R1254|2015|Q2|Batch-adaptive rejection threshold estimation with application to OCR post-processing
+R1255|2015|Q2|Impact Analysis of OCR Quality on Research Tasks in Digital Archives
+R1256|2015|Q2|Fuzzy-Membership Based Writer Identification from Handwritten Devnagari Script
+R1257|2015|Q2|HC2D Barcode for Handwritings Verification Using Embedded Camera on Tablet
+R1258|2015|Q2|Handwritten digit recognition of Indian scripts: A cascade of distances approach
+R1259|2015|Q2|Handwritten signature verification: Online verification using a fuzzy inference system
+R1260|2015|Q2|SVM-Based Segmentation-Verification of Handwritten Connected Digits Using the Oriented Sliding Window
+R1261|2015|Q2|Rejecting Foreign Elements in Pattern Recognition Problem - Reinforced Training of Rejection Level
+R1262|2015|Q2|Global, local and embedded architectures for multiclass classification with foreign elements rejection: An overview
+R1263|2015|Q2|Implicit Palm Rejection Using Real-Time Hand Model Filters on Tablet Devices
+R1264|2015|Q2|The combination of traditional joinery and the adjustable characteristic of Oriental products through writing instruments
+R1265|2015|Q2|Off-line Signature Recognition Using Weightless Neural Network and Feature Extraction
+R1266|2015|Q3|Potential Hazards of Illegible Prescription: Look Alike Sound Alike Trade and Generic Names
+R1267|2015|Q3|Vitae medicorum Gedanensium – rękopis z połowy XVIII w. ze zbiorów Biblioteki Gdańskiej Polskiej Akademii Nauk
+R1268|2015|Q3|A Middle English Medical Remedy Book. Edited from Glasgow University Library MS Hunter 185
+R1269|2015|Q3|Nichesourcing The Uralic Languages For The Benefit Of Linguistic Research And Lingual Societies
+R1270|2015|Q3|Nichesourcing for the benefit of linguistic research and native speakers
+R1271|2015|Q4|Electronically enhanced pen using Inertial Measurement Unit for handwriting recognition
+R1272|2015|Q4|Development of Laser-Mediated Nanodroplet Real-Time PCR on Circulating Tumor Cells (CTC) by Microfilter Platform
+R1273|2015|Q4|Abstract 565: Circulating tumor cell (CTC) detection and 5T4 characterization in breast, ovarian, and lung cancer patients on active therapy
+R1274|2015|Q4|Abstract 373: Analytical and clinical validation of an EpCAM-independent assay for CTC detection in peripheral blood of early breast cancer patients b
+R1275|2015|Q4|Characterization of cellulose degradation during accelerated ageing by SEC-MALS, SEC-DAD, and A4F-MALS methods
+R1276|2015|Q4|Design and Development of an Integrated Readout System for the Triple-GEM Detector
+R1277|2015|Q5|Handwriting recognition and retrieval for chemical structural formulas
+R1278|2015|Q5|COMMUNITY-BASED ECOMPLIANCE; CURBING AND PREVENTING DRUG RESISTANT TUBERCULOSIS
+R1279|2015|Q5|Multiple task transfer learning with small sample sizes
+R1280|2015|Q5|Caractéristiques des données pharmaceutiques nécessaires à un dossier patient informatisé
+R1281|2015|Q5|ASHP Guidelines on Preventing Medication Errors with Chemotherapy and Biotherapy
+R1282|2015|Q6|A Step Towards the Automated Diagnosis of Parkinson's Disease: Analyzing Handwriting Movements
+R1283|2015|Q6|Congenital Mirror Movements
+R1284|2015|Q5|Referral letters to the emergency department: is the medication list accurate?
+R1285|2015|Q1|Electronic Medication Prescribing Support System for Diagnosing Tropical Diseases
+R1286|2015|Q5|Automatic Optimization of Hardware Accelerators for Image Processing
+R1287|2014|Q1|The experience of speech recognition software abandonment by adolescents with physical disabilities
+R1288|2014|Q1|Regulations enable cannabis medication.
+R1289|2014|Q2|Pattern recognition with rejection: Application to handwritten digits
+R1290|2014|Q2|A Dempster–Shafer Theory based combination of handwriting recognition systems with multiple rejection strategies
+R1291|2014|Q2|ICFHR 2014 Competition on Recognition of On-Line Handwritten Mathematical Expressions (CROHME 2014)
+R1292|2014|Q2|Random Forest for Reliable Pre-classification of Handwritten Characters
+R1293|2014|Q2|On-Line Handwriting Recognition Based on Hopfield Neural Network
+R1294|2014|Q2|Rejecting Both Segmentation and Classification Errors in Handwritten Form Processing
+R1295|2014|Q2|On the Performance of Devnagari Handwritten Character Recognition
+R1296|2014|Q2|Mathematical Symbol Hypothesis Recognition with Rejection Option
+R1297|2014|Q2|The Authentication of Handwriting Signature by Using Motion Detection and QR Code
+R1298|2014|Q2|Handwritten Signature Confidentiality through Segmented Curve Generation
+R1299|2014|Q2|Document Writer Analysis with Rejection for Historical Arabic Manuscripts
+R1300|2014|Q2|User Interaction Optimization for an Evolving Classifier of Handwritten Gesture Commands
+R1301|2014|Q2|Global and Local Rejection Option in Multi–classification Task
+R1302|2014|Q2|Reliable Devanagri Handwritten Numeral Recognition using Multiple Classifier and Flexible Zoning Approach
+R1303|2014|Q2|An off-line cheque handwritten forgery detection based on feature route density matrix
+R1304|2014|Q2|Gabor Filter Based Technique for Offline Indic Script Identification from Handwritten Document Images
+R1305|2014|Q2|Importance sampling based discriminative learning for large scale offline handwritten Chinese character recognition
+R1306|2014|Q2|Use of wavelet-based two-dimensional scaling moments and structural features in cascade neuro-fuzzy classifiers for handwritten digit recognition
+R1307|2014|Q2|Performance and Stability Analysis of Echo Cancellers Based on Training Sequences
+R1308|2014|Q2|Enhanced Template Matching Using Dynamic Positional Warping for Identification of Specific Patterns in Electroencephalogram
+R1309|2014|Q3|Technology and the Digitization of Health Care
+R1310|2014|Q4|Dynamic control of train interval based on real-time calibration of safe headway
+R1311|2014|Q4|Inference of User Intent in Adaptive Input Interfaces
+R1312|2014|Q4|A CMOS interface for differential capacitive sensors using a time-to-digital converter
+R1313|2014|Q4|A GNSS/trackmap cooperative train positioning method for satellite-based train control
+R1314|2014|Q4|Response Of Unsaturated Silty Sand Over A Wider Range Of Suction States Using A Novel Double-walled Triaxial Testing System
+R1315|2014|Q4|A Rapid Phytohormone and Phytoalexin Screening Method for Physiological Phenotyping
+R1316|2014|Q5|AN AUDIT OF THE ACCURACY OF DRUG PRESCRIPTION INFORMATION ON TRANSFER LETTERS FROM THE PAEDIATRIC INTENSIVE CARE UNIT
+R1317|2014|Q5|Effects Of Input Technology On Human Working Memory For Medical Charting Information
+R1318|2014|Q5|Continuity of Cross-Border Healthcare and Health Data Circulation: Access to the Electronic Health Record
+R1319|2014|Q5|La supuestamente ilegible escritura de médico como artefacto visual y estímulo creativo para la educación artística
+R1320|2014|Q5|An artificial neural network approach to automatic speech processing
+R1321|2014|Q6|Creation of computer-assisted drug prescription in a pediatric hospital: the 8 years experience of the Children’s Hospital of Geneva
+R1322|2014|Q6|Steganoscription : exploring techniques for privacy-preserving crowdsourced transcription of handwritten documents
+R1323|2014|Q2|Improving mid stream urine sampling: reducing labelling error and laboratory rejection.
+R1324|2014|Q5|Stomal and peristomal complications: prioritizing management approaches in adults.
+R1325|2014|Q5|The emergency department "carousel": an ethnographically-derived model of the dynamics of patient flow.
+R1326|2014|Q1|Electronic Health Records: Cure-all or Chronic Condition?
+R1327|2013|Q1|MediPic: A mobile application for medical prescriptions
+R1328|2013|Q1|Effect analysis of hospital information construction to guide the clinical rational use of drugs
+R1329|2013|Q1|Investigation and analysis of clinical nurses' medication safety
+R1330|2013|Q2|Learning confidence transformation for handwritten Chinese text recognition
+R1331|2013|Q2|Rejection Schemes in Multi-class Classification -- Application to Handwritten Character Recognition
+R1332|2013|Q2|Evaluation of lexicon size variations on a verification and rejection system based on SVM, for accurate and robust recognition of handwritten words
+R1333|2013|Q2|A System for Handwritten Script Identification From Indian Document
+R1334|2013|Q2|NOVEL MULTISTAGE PROBABILISTIC KERNEL MODELING IN HANDWRITING RECOGNITION
+R1335|2013|Q2|Hidden Markov Models for Off-Line Cursive Handwriting Recognition
+R1336|2013|Q2|Handwritten Signature Verification Using DRT
+R1337|2013|Q2|Two-stage approach to keyword spotting in handwritten documents
+R1338|2013|Q2|A Discriminative Approach to On-Line Handwriting Recognition Using Bi-character Models
+R1339|2013|Q2|Writer Identification for Offline Handwritten Kanji without using Character Recognition Features
+R1340|2013|Q2|Identity verification based on haptic handwritten Signature: Novel fitness functions for GP framework
+R1341|2013|Q2|Two Novel Learning-Based Criteria and Methods Based on Multiple Classifiers for Rejecting Poor Handwritten Digits
+R1342|2013|Q2|Studying on the Off-line Handwritten Chinese Characters Recognition Based on Uncertainty Binary Tree SVM
+R1343|2013|Q2|Signature verification with writing posture analysis
+R1344|2013|Q3|What’s in a drug name?
+R1345|2013|Q3|Medication Errors
+R1346|2013|Q4|Coincidence Time Correction (CTC) method for TOF-PET scanners with correction to account for misalignment of calibration phantom
+R1347|2013|Q4|Comparison of Lunar DXA and QCT at the Femoral Neck using Asynchronous Calibration of CT Colonography Exams
+R1348|2013|Q4|Measurement of Wall Shear Stress by Using Micro-fabricated Hot-film and Floating-element Sensors
+R1349|2013|Q4|Abstract PD6-5: Pooled analysis of circulating tumor cells in metastatic breast cancer: Findings from 1944 individual patients data
+R1350|2013|Q4|Simultaneous Determination of Tetracyclines and Their Degradation Products in Complicated Matrix by Ultra Performance Liquid Chromatography with Tande
+R1351|2013|Q4|A CMOS 0.13μm read-out front-end for Triple-Gas-Electron-Multiplier detectors
+R1352|2013|Q4|Determination of trace tetracyclines in surface water by aluminum hydroxide coprecipitation coupled with high-performance liquid chromatography
+R1353|2013|Q4|Exploring Population Dynamics with Crowd-Sourced Data
+R1354|2013|Q5|Design and Development of a Prescription Module of Enteral Diets For a Neonatal Unit
+R1355|2013|Q5|Commentary: Handwriting in the digital age
+R1356|2013|Q5|Generating Graphical Reports on Cardiac Catheterization
+R1357|2013|Q5|Evaluation of a computerised clinical documentation system (CCDS) implementation in the transplant laboratory
+R1358|2013|Q5|The Use of Process and Simulation Modeling to Inform the Design of Electronic Prescribing Systems
+R1359|2013|Q5|Outside the Box
+R1360|2013|Q5|Диагностико-терапевтическая компьютерная программа «Первичный и вторичный паркинсонизм: клиническая диагностика и лечение» (краткое сообщение)
+R1361|2013|Q6|Factors underlying quality problems with alcohol screening in routine care
+R1362|2013|Q6|Temporal relation discovery between events and temporal expressions identified in clinical narrative.
+R1363|2012|Q2|Two-Stage Rejection Algorithm to Reduce Search Space for Character Recognition in OCR
+R1364|2012|Q2|On the relevance of age in handwritten biometric recognition
+R1365|2012|Q2|Handwritten Numeral Recognition Based on Modified MDF
+R1366|2012|Q2|A NOVEL AND PRACTICAL SYSTEM FOR VERIFYING SIGNATURES ON PERSIAN HANDWRITTEN BANK CHECKS
+R1367|2012|Q2|Segmentation and Recognition Strategy of Handwritten Connected Digits Based on the Oriented Sliding Window
+R1368|2012|Q2|SVM-DSmT COMBINATION FOR THE SIMULTANEOUS VERIFICATION OF OFF-LINE AND ON-LINE HANDWRITTEN SIGNATURES
+R1369|2012|Q2|Bayesian network based post processing of phonetic primitives in handwritten Pitman's Shorthand
+R1370|2012|Q2|Reliable and Error Tolerant Handwritten Numeral Classifier by Rejecting Undesirable Samples From the Training Set
+R1371|2012|Q2|Handwritten Signature Verification Using Multi Objective Optimization with Genetic Algorithms in a Forensic Architecture
+R1372|2012|Q2|A Study of Off-Line Handwritten Chinese Character Recognition with Optimized Decision and Iteration Based on Rough Set and the Granular Theorem
+R1373|2012|Q2|FPGA Design and Performance Evaluation of a Pulse-Based Echo Canceller for DVB-T/H
+R1374|2012|Q3|A systematic review of medication reconciliation strategies to reduce medication errors in community dwelling older adults.
+R1375|2012|Q4|Evaluation of Centrally Located Sources in Coincidence Timing Calibration for Time-of-Flight PET
+R1376|2012|Q4|Detection of Chlortetracycline Residues in Milk Based on Three-dimensional Fluorescence Spectroscopy
+R1377|2012|Q4|Determination of Chlorotetracycline and Doxycycline in Medicated Feedingstuffs by Liquid Chromatography
+R1378|2012|Q4|VALIDASI METODE KCKT DENGAN KOLOM RP-18 SILIKA KEMURNIAN TINGGI PADA PENETAPAN KADAR TETRASIKLIN, OKSITETRASIKLN, DAN KLORTETRASIKLIN DALAM PAKAN TERN
+R1379|2012|Q4|Comparison of Diesel Combustion CFD Models and Evaluation of the Effects of Model Constants
+R1380|2012|Q4|Abstract P2-01-01: Establishment and validation of circulating tumor cell-based prognostic nomograms in 497 first-line metastatic breast cancer patien
+R1381|2012|Q4|Screening of Optimal Ratios and Field Efficacy of Mixtures of Imidacloprid, Diafenthiuron and Chlorfenapyr against Myzus persicae
+R1382|2012|Q4|Simultaneous Determination of Tetracycline Antibiotics in Beehives by LiquidChromatography–Triple Quadrupole Mass Spectrometry
+R1383|2012|Q4|A RAPID HPLC-DAD METHOD FOR ANALYSIS OF THEAFLAVINS USING C12AS STATIONARY PHASE*
+R1384|2012|Q4|Reconhecimento de texto e rastreamento de objetos 2D/3D
+R1385|2012|Q4|Abstract C39: Label-free prostate cancer cell enrichment in blood using microfluidic acoustic wave technology
+R1386|2012|Q5|Development of a Secure Intelligent Electronic Prescription System: A Secure Intelligent Decision Support System for Prescribing Health Medications
+R1387|2012|Q5|Drug hypersensitivity in the age of electronic medical records
+R1388|2012|Q5|Development and Evaluation of an Hospital Pharmacy Generated Interim Residential Care Medication Administration Chart
+R1389|2012|Q5|Clinical Data-Mining: Integrating Practice and Research. By I. Epstein, New York, NY: Oxford University Press, 2010, 228 pp.
+R1390|2012|Q5|A Secure Intelligent Decision Support System for Prescribing Health Medications
+R1391|2012|Q5|Document Image Processing for Hospital Information Systems
+R1392|2011|Q1|The Soul-less Note
+R1393|2011|Q2|Improving Handwritten Chinese Text Recognition by Confidence Transformation
+R1394|2011|Q2|Dempster-Shafer Based Rejection Strategy for Handwritten Word Recognition
+R1395|2011|Q2|A novel hybrid CNN–SVM classifier for recognizing handwritten digits
+R1396|2011|Q2|Script Identification from Handwritten Document
+R1397|2011|Q2|A categorization system for handwritten documents
+R1398|2011|Q2|FUSIONS OF CNN AND SVM CLASSIFIERS FOR RECOGNIZING HANDWRITTEN CHARACTERS
+R1399|2011|Q2|Handwritten Street Name Recognition for Indian Postal Automation
+R1400|2011|Q2|Content Independent Writer Identification Using Occurrences of Writing Styles for Bangla Handwritings
+R1401|2011|Q2|Multimodal Biometric Person Authentication using Speech, Signature and Handwriting Features
+R1402|2011|Q2|Digit/Symbol Pruning and Verification for Arabic Handwritten Digit/Symbol Spotting
+R1403|2011|Q2|A NOVEL APPROACH FOR AUTHENTICATION OF ONLINE HANDWRITTEN SIGNATURE BASED ON RESIDUALS, POLES AND ZEROS
+R1404|2011|Q2|Radical-Based Hybrid Statistical-Structural Approach for Online Handwritten Chinese Character Recognition
+R1405|2011|Q2|A Two-Layer Classifier with Rejection Feature based on Discrimination Projection and Minimum L1-ball Covering Model
+R1406|2011|Q2|Space reconstruction based Biomimetic Pattern Recognition
+R1407|2011|Q3|Study of occurrence of noncompliance with prescription writing requirements and medication errors in outpatient department pharmacy in HUSM Kubang Ker
+R1408|2011|Q3|Author Information
+R1409|2011|Q4|An innovated analytical method for determine the CTC and its metabolites in animal excreta and sewage by LC-MS/MS
+R1410|2011|Q4|Chew-track-cards: a multiple-species small mammal detection device
+R1411|2011|Q4|Styrene‐assisted grafting of maleic anhydride onto isotactic poly butene‐1
+R1412|2011|Q4|Determination of tetracycline antibiotic residues in organic manure by SPE-HPLC
+R1413|2011|Q4|Temperature Induced Ionic Liquids Dispersive Liquid-Liquid Microextraction/Ultrahigh Pressure Liquid Chromatography Determination of Trace Tetracyclin
+R1414|2011|Q5|Technology: Clinical and Technological Innovations: Use of the Apple iPad in Clinical Supervision
+R1415|2011|Q5|Use of computerized systems in clinical research: A regulatory perspective
+R1416|2011|Q5|Vitruvian Man - Leonardo Da Vinci's Interpretation Of The Golden Proportion And Its Application In Modern Dentistry
+R1417|2011|Q5|Digital pen in mammography patient forms
+R1418|2011|Q5|Circulatory system in Alâ’im-i Cerrâhîn and Cerrâhnâme (surgical treatise) by unknown author of the Ottoman era
+R1419|2011|Q2|fMRI artefact rejection and sleep scoring toolbox.
+R1420|2010|Q2|Rejection Threshold Estimation for an Unknown Language Model in an OCR Task
+R1421|2010|Q2|Handwritten Word Verification by SVM-Based Hypotheses Re-scoring and Multiple Thresholds Rejection
+R1422|2010|Q2|Rejection Optimization Based on Threshold Mapping for Offline Handwritten Chinese Character Recognition
+R1423|2010|Q2|Pattern Recognition with Reject Option Based on Sparse Representation Combined with Manifold Distance Hyperspherical Covering Model
+R1424|2010|Q2|Novel word recognition and word spotting systems for offline Urdu handwriting
+R1425|2010|Q2|On-Line Handwriting Signature Verification Based on Parameters Optimization of HMM
+R1426|2010|Q2|Research on information fusion algorithm of on-line handwriting signature verification
+R1427|2010|Q2|A Novel Handwritten Urdu Word Spotting Based on Connected Components Analysis
+R1428|2010|Q2|A Tool to Develop Arabic Handwriting Recognition System Using Genetic Approach
+R1429|2010|Q2|Research of on-line handwriting signature verification algorithm based on information fusion
+R1430|2010|Q2|A Framework for the Combination of Different Arabic Handwritten Word Recognition Systems
+R1431|2010|Q2|Error Reduction Based on Error Categorization in Arabic Handwritten Numeral Recognition
+R1432|2010|Q2|Automatic Discrimination between Confusing Classes with Writing Styles Verification in Arabic Handwritten Numeral Recognition
+R1433|2010|Q2|A very high accuracy handwritten character recognition system for Farsi/Arabic digits using Convolutional Neural Networks
+R1434|2010|Q2|How to overcome some segmentation problems in a constrained handwritten Arabic character recognition system
+R1435|2010|Q2|Validation of dynamic signature for identity verification
+R1436|2010|Q2|One-Vs-All Training of Prototype Classifier for Pattern Classification and Retrieval
+R1437|2010|Q2|Brief review of research on Devanagari script
+R1438|2010|Q2|Script Identification – A Han and Roman Script Perspective
+R1439|2010|Q2|morpho-lexical analysis for printed Arabic words using c
+R1440|2010|Q3|NEMO: Extraction and normalization of organization names from PubMed affiliations
+R1441|2010|Q3|Looking back, looking forward
+R1442|2010|Q3|Patterns of Book Ownership in Late Seventeenth-Century England
+R1443|2010|Q4|Parameter calibration for synthesizing realistic-looking variability in offline handwriting
+R1444|2010|Q4|Notes on CTC/O2 Data Acquisition and Processing Using Sea-Bird Hardware and Software (As Available). In, The GO-SHIP Repeat Hydrography Manual: A Coll
+R1445|2010|Q4|Age-Related Changes in Hip Geometic Parameters in the Japanese Female Population: Cross-Sectional and Longitudinal Data from JPOS Cohort Study
+R1446|2010|Q4|Validation of HPLC method for determination of tetracycline residues in chicken meat and liver
+R1447|2010|Q4|Analysis of Tetracyclines (TCs) Residues in Honey with HPLC - UV
+R1448|2010|Q4|Method for the Determination of Basic Pesticides in (ppb) Levels in Wastewater.
+R1449|2010|Q4|Genetic profiling of circulating tumor cells in patients with advanced colorectal cancer.
+R1450|2010|Q5|Electronic Medical Prescription: An Overview of Current Status and Issues
+R1451|2010|Q5|Automated generation and deployment of clinical guidelines in the ICU
+R1452|2010|Q5|Direito à informação em saúde: análise do conhecimento do paciente acerca de seus direitos
+R1453|2010|Q2|An Efficient Hidden Markov Model for Offline Handwritten Numeral Recognition
+R1454|2009|Q1|State of the Art in Writer's Off-Line Identification
+R1455|2009|Q2|Rejection Strategies with Multiple Classifiers for Handwritten Character Recognition
+R1456|2009|Q2|Development of online handwriting recognition system: A case study with handwritten Bangla character
+R1457|2009|Q2|OPTIMIZATION OF REJECTION PARAMETERS TO ENHANCE RELIABILITY IN HANDWRITING RECOGNITION
+R1458|2009|Q2|A Novel Rejection Measurement in Handwritten Numeral Recognition Based on Linear Discriminant Analysis
+R1459|2009|Q2|Support Vector Machines for Dynamic Biometric Handwriting Classification.
+R1460|2009|Q2|On-line Handwritten Signature Verification Based on Two Levels Back Propagation Neural Network
+R1461|2009|Q2|Graph b-Coloring for Automatic Recognition of Documents
+R1462|2009|Q2|An expert system for the recognition of general symbols
+R1463|2009|Q3|A dictionary of epidemiology
+R1464|2009|Q3|Efficient automatic OCR word validation using word partial format derivation and language model
+R1465|2009|Q4|A HPLC with fluorescence detection method for the determination of tetracyclines residues and evaluation of their stability in honey
+R1466|2009|Q4|Determination of Tetracycline and Chlortetracycline by Ultraviolet-visible Spectrometry
+R1467|2009|Q4|Onset estimation for dual input DCE-MRI liver data : information criteria used to determine statistical optimality of global or pixel-wise onset estim
+R1468|2009|Q4|Modeling unsaturated soil behavior under multiaxial stress states
+R1469|2009|Q5|Executive Uses Clinical Lessons in Implementing New Technology
+R1470|2009|Q5|Role of information technology on documentation and security of medical data
+R1471|2009|Q5|Electronic prescribing of controlled substances
+R1472|2009|Q5|GREiF - Graphical Documentation of Retinal Findings Using a Standardized Digital Symbol Library
+R1473|2009|Q5|Multi-object segmentation using coupled nonparametric shape and relative pose priors
+R1474|2008|Q2|The use of Hartley transform in OCR with application to printed Arabic character recognition
+R1475|2008|Q2|Comparison of combination methods of Arabic handwritten word recognizers
+R1476|2008|Q2|Equalization On-Channel Repeater for Terrestrial Digital Multimedia Broadcasting System
+R1477|2008|Q2|Multiple classifier for degraded machine printed character recognition
+R1478|2008|Q2|Performance of an echo canceller based on pseudo-noise training sequences
+R1479|2008|Q3|SOUND‐ALIKE SYNDROMES: FIRST REPORT OF MORVAN'S, AND NOT MARFAN'S, SYNDROME
+R1480|2008|Q3|Formal modelling and design of mobile prescription applications
+R1481|2008|Q4|Determination of multi-tetracyclines residues in aquiculture products by HPLC
+R1482|2008|Q4|Pattern Recognition Technologies and Applications: Recent Advances
+R1483|2008|Q4|Determination of Chlortetracycline Residues in Chicken Excrement by HPLC-VWD
+R1484|2008|Q4|On-line preconcentration and determination of tetracycline residues in milk using solid-phase extraction in conjunction with flow injection spectropho
+R1485|2008|Q4|A nonparametric procedure for blind image deblurring
+R1486|2008|Q4|Portal Delay Estimation from DCE-MRI Liver Tissue Data: Feasibility and Effect on Vascular Parameter Estimates
+R1487|2008|Q5|e-Prescribing – Are We Ready?
+R1488|2008|Q5|Feds Push E-Prescribing Under Medicare
+R1489|2008|Q5|MO‐C‐AUD B‐01: Technology and the Crisis in the U.S. Health Care System
+R1490|2008|Q5|How Chinese Is ‘Chinese Medicine’?
+R1491|2008|Q2|From Data Topology to a Modular Classifier
+R1492|2007|Q2|Rejection Strategies Involving Classifier Combination for Handwriting Recognition
+R1493|2007|Q2|Farsi handwritten databases and offline handwritten isolated digits recognition
+R1494|2007|Q2|A novel cascade ensemble classifier system with a high recognition performance on handwritten digits
+R1495|2007|Q2|A Two-Stage System for Arabic Handwritten Digit Recognition Tested on a New Large Database.
+R1496|2007|Q2|Off-line Handwriting Verification of Context Dependent Based on Texture
+R1497|2007|Q2|A hybrid multiple classifier system of unconstrained handwritten numeral recognition
+R1498|2007|Q2|Adaptive combinations of classifiers with application to on-line handwritten character recognition
+R1499|2007|Q2|ONLINE HANDWRITTEN SIGNATURE VERIFICATION DISCRIMINATORS BASED ON GLOBAL FEATURE
+R1500|2007|Q2|Word Extraction Associated with a Confidence Index for On-Line Handwritten Sentence Recognition
+R1501|2007|Q2|Learning Handwritten Digit Recognition by the Max-Min Posterior Pseudo-Probabilities Method
+R1502|2007|Q2|Use of a Confusion Network to Detect and Correct Errors in an On-Line Handwritten Sentence Recognition System
+R1503|2007|Q2|Offline handwritten signature verification using radial basis function neural network
+R1504|2007|Q2|A Handwritten Digit Recognition Algorithm using Two-Dimensional Hidden Markov Models for Feature Extraction
+R1505|2007|Q2|A New Method for the Off-Line Recognition of Handwritten Digits Based on Convex-Concave Coding
+R1506|2007|Q2|On-line handwriting signature verification algorithm based on DTW energy feature matching of sharp trajectory change point
+R1507|2007|Q2|Reading text in consumer digital photographs
+R1508|2007|Q2|Use of Legal Amount to Confirm or Correct the Courtesy Amount on Farsi Bank Checks
+R1509|2007|Q2|CSM-autossociators combination for degraded machine printed character recognition
+R1510|2007|Q3|Medication Safety: Who's Accountable?
+R1511|2007|Q3|Pharmaceutical Errors: Risk for EPs, Prevention for Patients
+R1512|2007|Q3|Latest news and product developments
+R1513|2007|Q4|μIMU-based handwriting recognition calibration by optical tracking
+R1514|2007|Q4|Simultaneous Determination of Chlorotetracycline and Benzocaine in Bolus by Chemometric Methods
+R1515|2007|Q4|Determination of tetracyclines by near-infrared (NIR) spectroscopy and partial least-squares (PLS) regerssion method
+R1516|2007|Q5|AMA Briefing: Fragmented Health System Could Take Cue from Cancer Care
+R1517|2007|Q6|Computerassistierte Point of Care Dokumentation der Schockraumversorgung
+R1518|2006|Q2|Rejection strategies for offline handwritten text line recognition
+R1519|2006|Q2|Generalization Capacity of Handwritten Outlier Symbols Rejection with Neural Network
+R1520|2006|Q2|A two-stage outlier rejection strategy for numerical field extraction in handwritten documents
+R1521|2006|Q2|A system for processing handwritten bank checks automatically
+R1522|2006|Q2|Confidence modeling for handwriting recognition: algorithms and applications
+R1523|2006|Q2|On-Line Handwriting Signature Recognition Based on Wavelet Energy Feature Matching
+R1524|2006|Q2|Methodology for the design of NN-based month-word recognizers written on Brazilian bank checks
+R1525|2006|Q2|Segmentation of Mixed Chinese/English Documents Based on Chinese Radicals Recognition and Complexity Analysis in Local Segment Pattern
+R1526|2006|Q2|Online signature verification discriminators
+R1527|2006|Q2|A realization of FIR system for on-line writer recognition
+R1528|2006|Q3|Look-Alike, Sound-Alike Oncology Medications
+R1529|2006|Q3|New IOM Report Calls for Reduction of Costly Medication Errors, Focusing on Benefits of E-Prescribing
+R1530|2006|Q3|IOM Report: Medication Errors Injure Millions
+R1531|2006|Q3|Focusing on JCAHO National Patient Safety Goals
+R1532|2006|Q4|Changes in the Combustion Transformation Capability of EA-Conflo-IRMS and Their Impacts on Nitrogen and Carbon Isotope Ratio Measurement
+R1533|2006|Q5|The development and evaluation of a user interface model for clinical IT systems in residential aged care
+R1534|2006|Q5|The burden of paperwork.
+R1535|2006|Q5|Medication Errors in Children Reduced by Computerized Order Entry&Web Calculator Use
+R1536|2006|Q5|The Requirement of Health Record to satisfy the patients’ safety management
+R1537|2006|Q5|Quality of Medication Records and Use of Pharmacy Resources in Community Residential Care Facilities
+R1538|2006|Q6|A Trial of Digital Pen Technology
+R1539|2006|Q1|Prevalence of potential drug-drug interactions and its associated factors in a Brazilian teaching hospital.
+R1540|2006|Q5|Wireless handheld computers and voluntary utilization of computerized prescribing systems in the emergency department.
+R1541|2006|Q5|Barriers to accepting e-prescribing in the U.S.A.
+R1542|2005|Q2|Rejection strategy for convolutional neural network by adaptive topology applied to handwritten digits recognition
+R1543|2005|Q2|A Study on the Implementation Methods of MLP Neural Networks for the Recognition of Handwritten Numerals and the Rejection of Non-Numerals
+R1544|2005|Q2|Oriya handwritten numeral recognition system
+R1545|2005|Q2|High Performance Classifiers Combination for Handwritten Digit Recognition
+R1546|2005|Q2|New approach for segmentation and recognition of handwritten numeral strings
+R1547|2005|Q2|Digitalization System of Historical Hanja Documents using Mahalanobis Distance-based Rejection
+R1548|2005|Q2|Error analysis of a hybrid multiple classifier system for recognizing unconstrained handwritten numerals
+R1549|2005|Q2|Rejection algorithm for mis-segmented characters in multilingual document recognition
+R1550|2005|Q2|Recognition of handwritten numeric characters using neural networks designed on approximate reasoning architecture
+R1551|2005|Q2|A HYBRID POST-PROCESSING SYSTEM FOR OFFLINE HANDWRITTEN CHINESE CHARACTER RECOGNITION BASED ON A STATISTICAL LANGUAGE MODEL
+R1552|2005|Q2|Combining Model-based and Discriminative Approaches in a Modular Two-stage Classification System: Application to Isolated Handwritten Digit Recognitio
+R1553|2005|Q2|On-line writer recognition for thai based on velocity of barycenter of pen-point movement
+R1554|2005|Q2|Ink normalization and beautification
+R1555|2005|Q2|Dynamic time warping applied to Tamil character recognition
+R1556|2005|Q2|A multi-resolution approach to on-line signature intra-class variability modelling
+R1557|2005|Q2|Pattern Recognition and Data Mining: Third International Conference on Advances in Pattern Recognition, ICAPR 2005, Bath, UK, August 22-25, 2005, Proc
+R1558|2005|Q3|Emergency medicine, disease surveillance, and informatics
+R1559|2005|Q3|Avoiding Medication Errors: A Patient's Guide
+R1560|2005|Q4|Two-Surface Soil Constitutive Model Calibration for Coarse Granular Materials
+R1561|2005|Q4|EA-Conflo-IRMS联机系统的燃烧转化率漂移及其对氮、碳同位素比值测定的影响
+R1562|2005|Q4|Development of detection methods of residual oxolinic acid and tetracyclines in aquaculture products
+R1563|2005|Q4|Fetal Rhesus D mRNA Is Not Detectable in Maternal Plasma
+R1564|2005|Q5|Handwritten number recognition
+R1565|2005|Q5|The Search for the Holy Grail of Medical Documentation
+R1566|2005|Q5|REVIEW ON FRAMEWORK IN PATIENT SAFETY
+R1567|2005|Q6|Community Pharmacists' Expectations of a Pharmacy Network: A Baseline Evaluation
+R1568|2005|Q5|Provider response to computer-based care suggestions for chronic heart failure.
+R1569|2004|Q2|Rejection Strategies for Handwritten Word Recognition
+R1570|2004|Q2|Rejection strategies for offline handwritten sentence recognition
+R1571|2004|Q2|Handwritten Brazilian Month Recognition: An Analysis of Two NN Architectures and a Rejection Mechanism
+R1572|2004|Q2|A Statistical Correction-Rejection Strategy for OCR Outputs in Persian Personal Information Forms
+R1573|2004|Q2|A New Hybrid Approach to Handwritten Address Verification
+R1574|2004|Q2|Segmentation of Handwritten Characters for Digitalizing Korean Historical Documents
+R1575|2004|Q2|Off-line handwriting identification using HMM based recognizers
+R1576|2004|Q2|An efficient three-stage classifier for handwritten digit recognition
+R1577|2004|Q2|Improving DTW for Online Handwritten Signature Verification
+R1578|2004|Q2|A Recognition Based System for Segmentation of Touching Handwritten Numeral Strings
+R1579|2004|Q2|RAPID ANALYTICAL VERIFICATION OF HANDWRITTEN ALPHANUMERIC ADDRESS FIELDS
+R1580|2004|Q2|Confidence-scoring post-processing for off-line handwritten-character recognition verification
+R1581|2004|Q2|A class-modular GLVQ ensemble with outlier learning for handwritten digit recognition
+R1582|2004|Q2|A hybrid opto-electronic method for fast off-line handwritten signature verification
+R1583|2004|Q2|Improving Chinese/English OCR performance by using MCE-based character-pair modeling and negative training
+R1584|2004|Q2|Reconhecimento de Palavras Manuscritas usando
+R1585|2004|Q2|A new online signature verification algorithm using variable length segmentation and hidden Markov models
+R1586|2004|Q3|Internal Bleeding
+R1587|2004|Q4|Determination of oxytetracycline and chlortetracycline residues in eggs by HPLC
+R1588|2004|Q4|Flow injection chemiluminescence determination of tetracycline
+R1589|2004|Q4|Simultaneous Determination of Five Residual Antibioticsin Seafood by Capillary Electrophoresis
+R1590|2004|Q4|Plasma Mitochondrial DNA Concentrations after Trauma
+R1591|2004|Q5|Electronic multimedia data management for remote population in Ecuador
+R1592|2004|Q5|Increasing the accuracy of operative coding.
+R1593|2003|Q1|Telemedicine: The Practice of Medicine at a Distance. Resources in Technology
+R1594|2003|Q2|Rejection measures for handwriting sentence recognition
+R1595|2003|Q2|Rejection strategies and confidence measures for a k-NN classifier in an OCR task
+R1596|2003|Q2|Confidence modeling for verification post-processing for handwriting recognition
+R1597|2003|Q2|An MLP-SVM combination architecture for offline handwritten digit recognition
+R1598|2003|Q2|Learning quadratic discriminant function for handwritten character classification
+R1599|2003|Q2|Combining SVM classifiers for handwritten digit recognition
+R1600|2003|Q2|MOrpho-LEXical analysis for correcting OCR-generated Arabic words (MOLEX)
+R1601|2003|Q2|An incremental and hierarchical k-NN classifier for handwritten characters
+R1602|2003|Q2|Automatic recognition of handwritten dates on brazilian bank cheques
+R1603|2003|Q2|Multidimensional multistage k-NN classifiers for handwritten digit recognition
+R1604|2003|Q2|Handwritten digit recognition using statistical and rule-based decision fusion
+R1605|2003|Q2|Stability and style-variation modeling for on-line signature verification
+R1606|2003|Q2|A new convolutional map feature extraction for character recognition
+R1607|2003|Q2|On-line writer recognition for Thai numeral
+R1608|2003|Q2|Impact of lexicon completeness on city name recognition
+R1609|2003|Q2|A novel intelligent system for defining similar symbols
+R1610|2003|Q2|Assessing classification confidence using a weighted exponential based technique with the Learn++ incremental learning algorithm
+R1611|2003|Q2|Automatic grading prototype system for kanji dictation test
+R1612|2003|Q2|Dynamically connected neural network for character recognition
+R1613|2003|Q3|Websites of note
+R1614|2003|Q4|Quantitative multi-residue analysis of tetracyclines and their 4-epimers in pig tissues by high-performance liquid chromatography combined with positi
+R1615|2003|Q5|Illegible Handwriting in Medical Records
+R1616|2003|Q5|The electronic medical record and the PDA for psychosomatic medicine and C-L psychiatry
+R1617|2003|Q5|[Computerized physician order entry--an urgently required modality].
+R1618|2002|Q1|Life in the last lane
+R1619|2002|Q2|Neural networks with enhanced outlier rejection ability for off-line handwritten word recognition
+R1620|2002|Q2|Performance evaluation of pattern classifiers for handwritten character recognition
+R1621|2002|Q2|Efficient detection of abnormalities in large OCR databases
+R1622|2002|Q2|A case study on bagging, boosting and basic ensembles of neural networks for OCR
+R1623|2002|Q2|A new system for reading handwritten zip codes
+R1624|2002|Q2|On-line handwritten signature verification using hidden Markov model features
+R1625|2002|Q2|Feedback-Based Algorithm for Handwritten Character Recognition
+R1626|2002|Q2|Large vocabulary off-line handwritten word recognition
+R1627|2002|Q2|A system for cursive handwritten address recognition
+R1628|2002|Q2|HMM-based handwritten symbol recognition using on-line and off-line features
+R1629|2002|Q2|Handwritten numeral recognition with multiple features and multistage classifiers
+R1630|2002|Q2|Two-dimensional PHMM for handwriting digits recognition
+R1631|2002|Q2|On-line handwritten signature verification using wavelets and back-propagation neural networks
+R1632|2002|Q2|Off-line Thai handwriting recognition in legal amount
+R1633|2002|Q2|A structural method with local refining for handwritten character recognition
+R1634|2002|Q2|Recognition of handwritten similar Chinese characters by neural networks
+R1635|2002|Q2|Rejection methods for an adaptive committee classifier
+R1636|2002|Q2|Decision Fusion and Reliability Control in Handwritten Digit Recognition System
+R1637|2002|Q2|Totally unconstrained handwritten numeral recognition via fuzzy graphs
+R1638|2002|Q2|Non-cumulative character scoring in a forward search for online handwriting recognition
+R1639|2002|Q2|Handwritten character recognition based on moment features derived from image partition
+R1640|2002|Q2|Handwritten digit feature extraction and classification using neural networks
+R1641|2002|Q2|Multi-linguistic handwritten character recognition by Bayesian decision-based neural networks
+R1642|2002|Q2|Recognition of handwritten similar Chinese characters by self-growing probabilistic decision-based neural networks
+R1643|2002|Q2|Extraction and optimization of B-spline PBD templates for recognition of connected handwritten digit strings
+R1644|2002|Q2|Real-time verification of handwritten signatures using a hybrid opto-electronical method
+R1645|2002|Q2|Injection of human knowledge into the rejection criterion of a neural network classifier
+R1646|2002|Q2|Evaluation of a training method and of various rejection criteria for a neural network classifier used for off-line signature verification
+R1647|2002|Q2|A comparative study of the k nearest neighbour, threshold and neural network classifiers for handwritten signature verification using an enhanced dire
+R1648|2002|Q2|On-line signature verification based on stroke matching
+R1649|2002|Q2|Fusion of classifiers with fuzzy integrals
+R1650|2002|Q2|Theoretical and experimental analysis of a two-stage system for classification
+R1651|2002|Q2|Application of the HLVQ neural network to hand-written digit recognition
+R1652|2002|Q2|Cross-learning in analytic word recognition without segmentation
+R1653|2002|Q2|Cooperation and modularity for classification through neural network techniques
+R1654|2002|Q2|Thermographic imaging of the subcutaneous vascular network of the back of the hand for biometric identification
+R1655|2002|Q2|A HYBRID SCHEME FOR HANDPRINTED NUMERAL RECOGNITION BASED ON A SELF-ORGANIZING NETWORK AND MLP ClASSIFIERS
+R1656|2002|Q3|Lexicon assistance reduces manual verification of OCR output
+R1657|2002|Q3|What's in a Name Quite a Lot When It Comes to Marketing & Selling New Cancer Drugs
+R1658|2002|Q4|Integration and calibration of a plasticity model for granular materials
+R1659|2002|Q5|Computer analysis of handwriting dynamics during dopamimetic tests in Parkinson's disease
+R1660|2002|Q5|分析機器の Part11 対応
+R1661|2002|Q5|Human-Perception-Like Image Recognition System Based On The Associative Processor Architecture
+R1662|2002|Q5|Rx for caries prevention: time line for home care. A software aid for communication of patient instructions for management of dental caries.
+R1663|2001|Q1|Scanning and Image Processing System (SIPS) for Medication Ordering
+R1664|2001|Q2|Recognizing Thai handwritten characters and words for human–computer interaction
+R1665|2001|Q2|New efficient algorithm for recognizing handwritten Hindi digits
+R1666|2001|Q2|Feature selection and fusion in handwritten digit recognition system
+R1667|2001|Q2|Handwritten digit recognition by combining support vector machines using rule-based reasoning
+R1668|2001|Q2|Hidden Markov models with spectral features for 2D shape recognition
+R1669|2001|Q2|The Personal Identification Network: Biometric Signature Verification: Part II
+R1670|2001|Q5|Electronic patient records in general practice
+R1671|2000|Q2|A Recognition System for Devnagri and English Handwritten Numerals
+R1672|2000|Q2|Segmentation of single- or multiple-touching handwritten numeral string using background and foreground analysis
+R1673|2000|Q2|Cursive handwriting recognition using hidden Markov models and a lexicon-driven level building algorithm
+R1674|2000|Q2|A Novel Fusion of Holistic and Analytical Paradigms for the Recognition of Handwritten Address Fields
+R1675|2000|Q2|A hybrid system for signature verification
+R1676|2000|Q2|Automatic Identification of Textcoded Measurement Targets
+R1677|2000|Q2|An expert system for general symbol recognition
+R1678|2000|Q3|Approximate string matching algorithms for limited-vocabulary OCR output correction
+R1679|2000|Q3|Pattern matching techniques for correcting low-confidence OCR words in a known context
+R1680|2000|Q4|Quantification of the Aminosteroidal Non-Depolarizing Neuromuscular Blocking Agents Rocuronium and Vecuronium in Plasma with Liquid Chromatography-Tan
+R1681|2000|Q4|Miniaturization of the Luminescent Oxygen Channeling Immunoassay (LOCITM) for Use in Multiplex Array Formats and Other Biochips
+R1682|2000|Q5|Bioinformatics and Clinical Informatics: The Imperative to Collaborate

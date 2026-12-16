@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-16 15:35:23",
+ "query": "calibration temperature scaling CTC text recognition",
+ "status": "failed: HTTPError: HTTP Error 429: ",
+ "total": null,
+ "calls": []
+}

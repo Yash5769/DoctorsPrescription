@@ -1,0 +1,218 @@
+[
+  {
+    "source": "openalex",
+    "query_id": "Q1",
+    "query": "(prescription OR prescriptions OR \"medicine name\" OR \"medication name\" OR \"drug name\") AND (handwritten OR handwriting) AND (recognition OR OCR OR \"deep learning\" OR neural)",
+    "time": "2026-12-16 15:09:37",
+    "status": "ok",
+    "total_hits": 272,
+    "retrieved": 272
+  },
+  {
+    "source": "openalex",
+    "query_id": "Q2",
+    "query": "(handwritten OR handwriting OR \"text recognition\" OR OCR) AND (rejection OR \"reject option\" OR abstention OR \"selective prediction\" OR \"confidence estimation\" OR \"uncertainty estimation\")",
+    "time": "2026-12-16 15:09:43",
+    "status": "ok",
+    "total_hits": 627,
+    "retrieved": 400
+  },
+  {
+    "source": "openalex",
+    "query_id": "Q3",
+    "query": "(\"drug name\" OR \"medication name\" OR medicine) AND (OCR OR \"text recognition\" OR handwritten OR handwriting) AND (lexicon OR dictionary OR \"spelling correction\" OR \"post-correction\" OR \"look-alike\" OR \"sound-alike\" OR \"wrong drug\")",
+    "time": "2026-12-16 15:09:48",
+    "status": "ok",
+    "total_hits": 78,
+    "retrieved": 78
+  },
+  {
+    "source": "openalex",
+    "query_id": "Q4",
+    "query": "(\"connectionist temporal classification\" OR CTC OR \"text recognition\" OR \"handwriting recognition\") AND (calibration OR \"temperature scaling\")",
+    "time": "2026-12-16 15:09:51",
+    "status": "ok",
+    "total_hits": 265,
+    "retrieved": 265
+  },
+  {
+    "source": "openalex",
+    "query_id": "Q5",
+    "query": "(synthetic OR generated OR generation OR augmentation) AND (handwritten OR handwriting) AND (prescription OR prescriptions OR medical OR clinical OR drug)",
+    "time": "2026-12-16 15:09:57",
+    "status": "ok",
+    "total_hits": 669,
+    "retrieved": 400
+  },
+  {
+    "source": "openalex",
+    "query_id": "Q6",
+    "query": "(dataset OR benchmark OR corpus) AND (handwritten OR handwriting) AND (prescription OR prescriptions OR \"medical record\" OR clinical)",
+    "time": "2026-12-16 15:10:04",
+    "status": "ok",
+    "total_hits": 431,
+    "retrieved": 400
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q1",
+    "query": "(prescription*[tiab] OR \"medicine name\"[tiab] OR \"medication name\"[tiab] OR \"drug name\"[tiab]) AND handwrit*[tiab] AND (recogni*[tiab] OR OCR[tiab] OR \"deep learning\"[tiab] OR neural[tiab])",
+    "time": "2026-12-16 15:10:09",
+    "status": "ok",
+    "total_hits": 17,
+    "retrieved": 17
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q2",
+    "query": "(handwrit*[tiab] OR \"text recognition\"[tiab] OR OCR[tiab]) AND (rejection[tiab] OR \"reject option\"[tiab] OR abstention[tiab] OR \"selective prediction\"[tiab] OR \"confidence estimation\"[tiab] OR \"uncertainty estimation\"[tiab])",
+    "time": "2026-12-16 15:10:15",
+    "status": "ok",
+    "total_hits": 19,
+    "retrieved": 19
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q3",
+    "query": "(\"drug name\"[tiab] OR \"medication name\"[tiab] OR medicine[tiab]) AND (OCR[tiab] OR \"text recognition\"[tiab] OR handwrit*[tiab]) AND (lexicon[tiab] OR dictionary[tiab] OR \"spelling correction\"[tiab] OR \"post-correction\"[tiab] OR \"look-alike\"[tiab] OR \"sound-alike\"[tiab] OR \"wrong drug\"[tiab])",
+    "time": "2026-12-16 15:10:21",
+    "status": "ok",
+    "total_hits": 2,
+    "retrieved": 2
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q4",
+    "query": "(\"connectionist temporal classification\"[tiab] OR CTC[tiab] OR \"text recognition\"[tiab] OR \"handwriting recognition\"[tiab]) AND (calibration[tiab] OR \"temperature scaling\"[tiab])",
+    "time": "2026-12-16 15:10:24",
+    "status": "ok",
+    "total_hits": 53,
+    "retrieved": 53
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q5",
+    "query": "(synthetic[tiab] OR generat*[tiab] OR augmentation[tiab]) AND handwrit*[tiab] AND (prescription*[tiab] OR medical[tiab] OR clinical[tiab] OR drug[tiab])",
+    "time": "2026-12-16 15:10:31",
+    "status": "ok",
+    "total_hits": 121,
+    "retrieved": 121
+  },
+  {
+    "source": "pubmed",
+    "query_id": "Q6",
+    "query": "(dataset[tiab] OR benchmark[tiab] OR corpus[tiab]) AND handwrit*[tiab] AND (prescription*[tiab] OR \"medical record\"[tiab] OR clinical[tiab])",
+    "time": "2026-12-16 15:10:40",
+    "status": "ok",
+    "total_hits": 50,
+    "retrieved": 49
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q1",
+    "query": "(all:prescription OR all:\"medicine name\" OR all:\"medication name\" OR all:\"drug name\") AND (all:handwritten OR all:handwriting)",
+    "time": "2026-12-16 15:10:48",
+    "status": "ok",
+    "total_hits": 12,
+    "retrieved": 12
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q2",
+    "query": "(all:handwritten OR all:handwriting OR all:\"text recognition\" OR all:OCR) AND (all:rejection OR all:\"reject option\" OR all:abstention OR all:\"selective prediction\" OR all:\"confidence estimation\" OR all:\"uncertainty estimation\")",
+    "time": "2026-12-16 15:10:52",
+    "status": "ok",
+    "total_hits": 31,
+    "retrieved": 31
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q3",
+    "query": "(all:\"drug name\" OR all:\"medication name\" OR all:medicine) AND (all:OCR OR all:\"text recognition\" OR all:handwritten) AND (all:lexicon OR all:dictionary OR all:\"spelling correction\" OR all:\"post-correction\" OR all:\"look-alike\")",
+    "time": "2026-12-16 15:10:58",
+    "status": "ok",
+    "total_hits": 1,
+    "retrieved": 1
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q4",
+    "query": "(all:\"connectionist temporal classification\" OR all:CTC OR all:\"text recognition\" OR all:\"handwriting recognition\") AND (all:calibration OR all:\"temperature scaling\")",
+    "time": "2026-12-16 15:11:02",
+    "status": "ok",
+    "total_hits": 20,
+    "retrieved": 20
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q5",
+    "query": "(all:synthetic OR all:generated OR all:augmentation) AND (all:handwritten OR all:handwriting) AND (all:prescription OR all:medical OR all:clinical OR all:drug)",
+    "time": "2026-12-16 15:11:06",
+    "status": "ok",
+    "total_hits": 39,
+    "retrieved": 39
+  },
+  {
+    "source": "arxiv",
+    "query_id": "Q6",
+    "query": "(all:dataset OR all:benchmark) AND (all:handwritten OR all:handwriting) AND (all:prescription OR all:\"medical record\" OR all:clinical)",
+    "time": "2026-12-16 15:11:10",
+    "status": "ok",
+    "total_hits": 21,
+    "retrieved": 21
+  },
+  {
+    "source": "s2",
+    "query_id": "Q1",
+    "query": "handwritten prescription medicine name recognition",
+    "time": "2026-12-16 15:11:14",
+    "status": "failed: HTTPError: HTTP Error 429: ",
+    "total_hits": null,
+    "retrieved": 0
+  },
+  {
+    "source": "s2",
+    "query_id": "Q2",
+    "query": "handwriting text recognition rejection confidence estimation abstention",
+    "time": "2026-12-16 15:21:58",
+    "status": "failed: HTTPError: HTTP Error 429: ",
+    "total_hits": null,
+    "retrieved": 0
+  },
+  {
+    "source": "s2",
+    "query_id": "Q3",
+    "query": "drug name OCR handwriting lexicon correction look-alike",
+    "time": "2026-12-16 15:32:41",
+    "status": "ok",
+    "total_hits": 1,
+    "retrieved": 1
+  },
+  {
+    "source": "s2",
+    "query_id": "Q4",
+    "query": "calibration temperature scaling CTC text recognition",
+    "time": "2026-12-16 15:35:23",
+    "status": "failed: HTTPError: HTTP Error 429: ",
+    "total_hits": null,
+    "retrieved": 0
+  },
+  {
+    "source": "s2",
+    "query_id": "Q5",
+    "query": "synthetic handwriting generation medical prescription drug",
+    "time": "2026-12-16 15:46:06",
+    "status": "failed: HTTPError: HTTP Error 429: ",
+    "total_hits": null,
+    "retrieved": 0
+  },
+  {
+    "source": "s2",
+    "query_id": "Q6",
+    "query": "handwritten prescription dataset benchmark",
+    "time": "2026-12-16 15:56:49",
+    "status": "failed: HTTPError: HTTP Error 429: ",
+    "total_hits": null,
+    "retrieved": 0
+  }
+]

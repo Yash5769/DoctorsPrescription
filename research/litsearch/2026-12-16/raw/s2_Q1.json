@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-16 15:11:14",
+ "query": "handwritten prescription medicine name recognition",
+ "status": "failed: HTTPError: HTTP Error 429: ",
+ "total": null,
+ "calls": []
+}

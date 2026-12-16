@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-16 15:01:56",
+ "query": "(all:handwritten OR all:handwriting OR all:\"text recognition\" OR all:OCR) AND (all:rejection OR all:\"reject option\" OR all:abstention OR all:\"selective prediction\" OR all:\"confidence estimation\" OR all:\"uncertainty estimation\")",
+ "status": "failed: TimeoutError: The read operation timed out",
+ "total": null,
+ "calls": []
+}

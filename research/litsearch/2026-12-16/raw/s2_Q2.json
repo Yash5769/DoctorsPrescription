@@ -1,0 +1,7 @@
+{
+ "time": "2026-12-16 15:21:58",
+ "query": "handwriting text recognition rejection confidence estimation abstention",
+ "status": "failed: HTTPError: HTTP Error 429: ",
+ "total": null,
+ "calls": []
+}

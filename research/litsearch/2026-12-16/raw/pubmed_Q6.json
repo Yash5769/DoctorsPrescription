@@ -1,0 +1,80 @@
+{
+ "time": "2026-12-16 15:10:40",
+ "query": "(dataset[tiab] OR benchmark[tiab] OR corpus[tiab]) AND handwrit*[tiab] AND (prescription*[tiab] OR \"medical record\"[tiab] OR clinical[tiab])",
+ "status": "ok",
+ "total": 50,
+ "calls": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28dataset%5Btiab%5D+OR+benchmark%5Btiab%5D+OR+corpus%5Btiab%5D%29+AND+handwrit%2A%5Btiab%5D+AND+%28prescription%2A%5Btiab%5D+OR+%22medical+record%22%5Btiab%5D+OR+clinical%5Btiab%5D%29&retmax=400&retmode=json&mindate=2000&maxdate=2026&datetype=pdat",
+   "response": {
+    "header": {
+     "type": "esearch",
+     "version": "0.3"
+    },
+    "esearchresult": {
+     "count": "50",
+     "retmax": "50",
+     "retstart": "0",
+     "idlist": [
+      "43029694",
+      "42958395",
+      "42938955",
+      "42932271",
+      "42887331",
+      "42571320",
+      "42539637",
+      "42453711",
+      "42385938",
+      "42356863",
+      "42259901",
+      "42155349",
+      "42050861",
+      "41836340",
+      "41827971",
+      "41648134",
+      "41577997",
+      "41516679",
+      "41468543",
+      "41466036",
+      "41275042",
+      "41252371",
+      "41226087",
+      "41068358",
+      "40986851",
+      "40785904",
+      "40719065",
+      "40630584",
+      "40202779",
+      "39497308",
+      "39056862",
+      "36164614",
+      "35246576",
+      "34609298",
+      "34124215",
+      "33737980",
+      "33706810",
+      "33010729",
+      "25763452",
+      "32712729",
+      "32431170",
+      "32000780",
+      "31046995",
+      "30025534",
+      "30867620",
+      "28684255",
+      "24076508",
+      "21890871",
+      "19595928",
+      "16160660"
+     ],
+     "translationset": [],
+     "querytranslation": "(\"dataset\"[Title/Abstract] OR \"benchmark\"[Title/Abstract] OR \"corpus\"[Title/Abstract]) AND \"handwrit*\"[Title/Abstract] AND (\"prescription*\"[Title/Abstract] OR \"medical record\"[Title/Abstract] OR \"clinical\"[Title/Abstract]) AND 2000/01/01:2026/12/31[Date - Publication]"
+    }
+   }
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43029694%2C42958395%2C42938955%2C42932271%2C42887331%2C42571320%2C42539637%2C42453711%2C42385938%2C42356863%2C42259901%2C42155349%2C42050861%2C41836340%2C41827971%2C41648134%2C41577997%2C41516679%2C41468543%2C41466036%2C41275042%2C41252371%2C41226087%2C41068358%2C40986851%2C40785904%2C40719065%2C40630584%2C40202779%2C39497308%2C39056862%2C36164614%2C35246576%2C34609298%2C34124215%2C33737980%2C33706810%2C33010729%2C25763452%2C32712729%2C32431170%2C32000780%2C31046995%2C30025534%2C30867620%2C28684255%2C24076508%2C21890871%2C19595928%2C16160660&retmode=xml",
+   "response_xml_chars": 1001644
+  }
+ ]
+}

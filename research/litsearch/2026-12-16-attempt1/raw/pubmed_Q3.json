@@ -1,0 +1,32 @@
+{
+ "time": "2026-12-16 14:59:22",
+ "query": "(\"drug name\"[tiab] OR \"medication name\"[tiab] OR medicine[tiab]) AND (OCR[tiab] OR \"text recognition\"[tiab] OR handwrit*[tiab]) AND (lexicon[tiab] OR dictionary[tiab] OR \"spelling correction\"[tiab] OR \"post-correction\"[tiab] OR \"look-alike\"[tiab] OR \"sound-alike\"[tiab] OR \"wrong drug\"[tiab])",
+ "status": "ok",
+ "total": 2,
+ "calls": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22drug+name%22%5Btiab%5D+OR+%22medication+name%22%5Btiab%5D+OR+medicine%5Btiab%5D%29+AND+%28OCR%5Btiab%5D+OR+%22text+recognition%22%5Btiab%5D+OR+handwrit%2A%5Btiab%5D%29+AND+%28lexicon%5Btiab%5D+OR+dictionary%5Btiab%5D+OR+%22spelling+correction%22%5Btiab%5D+OR+%22post-correction%22%5Btiab%5D+OR+%22look-alike%22%5Btiab%5D+OR+%22sound-alike%22%5Btiab%5D+OR+%22wrong+drug%22%5Btiab%5D%29&retmax=400&retmode=json&mindate=2000&maxdate=2026&datetype=pdat",
+   "response": {
+    "header": {
+     "type": "esearch",
+     "version": "0.3"
+    },
+    "esearchresult": {
+     "count": "2",
+     "retmax": "2",
+     "retstart": "0",
+     "idlist": [
+      "22139043",
+      "12856392"
+     ],
+     "translationset": [],
+     "querytranslation": "(\"drug name\"[Title/Abstract] OR \"medication name\"[Title/Abstract] OR \"medicine\"[Title/Abstract]) AND (\"OCR\"[Title/Abstract] OR \"text recognition\"[Title/Abstract] OR \"handwrit*\"[Title/Abstract]) AND (\"lexicon\"[Title/Abstract] OR \"dictionary\"[Title/Abstract] OR \"spelling correction\"[Title/Abstract] OR \"post-correction\"[Title/Abstract] OR \"look-alike\"[Title/Abstract] OR \"sound-alike\"[Title/Abstract] OR \"wrong drug\"[Title/Abstract]) AND 2000/01/01:2026/12/31[Date - Publication]"
+    }
+   }
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22139043%2C12856392&retmode=xml",
+   "response_xml_chars": 14437
+  }
+ ]
+}

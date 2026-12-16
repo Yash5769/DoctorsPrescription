@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-16 15:03:26",
+ "query": "(all:\"connectionist temporal classification\" OR all:CTC OR all:\"text recognition\" OR all:\"handwriting recognition\") AND (all:calibration OR all:\"temperature scaling\")",
+ "status": "ok",
+ "total": 20,
+ "calls": [
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22connectionist+temporal+classification%22+OR+all%3ACTC+OR+all%3A%22text+recognition%22+OR+all%3A%22handwriting+recognition%22%29+AND+%28all%3Acalibration+OR+all%3A%22temperature+scaling%22%29&start=0&max_results=200&sortBy=relevance",
+   "response_xml_chars": 50532
+  }
+ ]
+}

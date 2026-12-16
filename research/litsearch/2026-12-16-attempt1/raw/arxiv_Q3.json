@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-16 15:03:00",
+ "query": "(all:\"drug name\" OR all:\"medication name\" OR all:medicine) AND (all:OCR OR all:\"text recognition\" OR all:handwritten) AND (all:lexicon OR all:dictionary OR all:\"spelling correction\" OR all:\"post-correction\" OR all:\"look-alike\")",
+ "status": "ok",
+ "total": 1,
+ "calls": [
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=%28all%3A%22drug+name%22+OR+all%3A%22medication+name%22+OR+all%3Amedicine%29+AND+%28all%3AOCR+OR+all%3A%22text+recognition%22+OR+all%3Ahandwritten%29+AND+%28all%3Alexicon+OR+all%3Adictionary+OR+all%3A%22spelling+correction%22+OR+all%3A%22post-correction%22+OR+all%3A%22look-alike%22%29&start=0&max_results=200&sortBy=relevance",
+   "response_xml_chars": 3892
+  }
+ ]
+}

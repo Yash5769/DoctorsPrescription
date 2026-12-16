@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-16 15:10:48",
+ "query": "(all:prescription OR all:\"medicine name\" OR all:\"medication name\" OR all:\"drug name\") AND (all:handwritten OR all:handwriting)",
+ "status": "ok",
+ "total": 12,
+ "calls": [
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=%28all%3Aprescription+OR+all%3A%22medicine+name%22+OR+all%3A%22medication+name%22+OR+all%3A%22drug+name%22%29+AND+%28all%3Ahandwritten+OR+all%3Ahandwriting%29&start=0&max_results=200&sortBy=relevance",
+   "response_xml_chars": 27080
+  }
+ ]
+}

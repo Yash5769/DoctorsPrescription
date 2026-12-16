@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-16 15:11:06",
+ "query": "(all:synthetic OR all:generated OR all:augmentation) AND (all:handwritten OR all:handwriting) AND (all:prescription OR all:medical OR all:clinical OR all:drug)",
+ "status": "ok",
+ "total": 39,
+ "calls": [
+  {
+   "url": "https://export.arxiv.org/api/query?search_query=%28all%3Asynthetic+OR+all%3Agenerated+OR+all%3Aaugmentation%29+AND+%28all%3Ahandwritten+OR+all%3Ahandwriting%29+AND+%28all%3Aprescription+OR+all%3Amedical+OR+all%3Aclinical+OR+all%3Adrug%29&start=0&max_results=200&sortBy=relevance",
+   "response_xml_chars": 98650
+  }
+ ]
+}

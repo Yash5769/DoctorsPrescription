@@ -1,0 +1,52 @@
+{
+ "time": "2026-12-16 15:32:41",
+ "query": "drug name OCR handwriting lexicon correction look-alike",
+ "status": "ok",
+ "total": 1,
+ "calls": [
+  {
+   "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=drug+name+OCR+handwriting+lexicon+correction+look-alike&limit=100&year=2000-2026&fields=title%2Cyear%2Cvenue%2CexternalIds%2Cabstract%2CpublicationTypes%2Curl",
+   "response": {
+    "total": 1,
+    "offset": 0,
+    "data": [
+     {
+      "paperId": "1b043500c5a035ff7ddfff50f921446fb47e8123",
+      "externalIds": {
+       "DOI": "10.35882/jeeemi.v8i4.2062",
+       "CorpusId": 295573747
+      },
+      "url": "https://www.semanticscholar.org/paper/1b043500c5a035ff7ddfff50f921446fb47e8123",
+      "title": "A Graph-Assisted Post-OCR Framework with Damerau-Levenshtein Spelling Correction for Drug Name Recognition from Pharmaceutical Packaging",
+      "venue": "Journal of Electronics Electromedical Engineering and Medical Informatics",
+      "year": 2026,
+      "openAccessPdf": {
+       "url": "https://jeeemi.org/index.php/jeeemi/article/download/2062/470",
+       "status": "GOLD",
+       "license": "CCBYSA",
+       "disclaimer": "Notice: Paper or abstract available at https://api.unpaywall.org/v2/10.35882/jeeemi.v8i4.2062?email=<INSERT_YOUR_EMAIL> or https://doi.org/10.35882/jeeemi.v8i4.2062, which is subject to the license by the author or copyright owner provided with this content. Please go to the source to verify the license and copyright information for your use."
+      },
+      "publicationTypes": [
+       "JournalArticle"
+      ],
+      "authors": [
+       {
+        "authorId": "2344873197",
+        "name": "Fito Satrio"
+       },
+       {
+        "authorId": "2372569799",
+        "name": "Muhammad Raafi'u Firmansyah"
+       },
+       {
+        "authorId": "2378608814",
+        "name": "Diah Septiani"
+       }
+      ],
+      "abstract": "Medication errors remain a persistent threat to patient safety, with a global prevalence of approximately 3%, rising to 11% in elderly care and 7% in intensive care units. In Indonesia, the large number of BPOM-registered pharmaceutical products increases the risk of drug misidentification from look-alike, sound-alike (LASA) names. At the same time, conventional OCR pipelines remain limited by heterogeneous layouts, font variation, and brand\u2013generic name ambiguity. This study develops an integrated, lightweight post-OCR framework resolving both character-level OCR errors and brand\u2013generic naming ambiguity without costly large language models. The main contributions are a Damerau-Levenshtein Spelling Correction (DLSC) module correcting character-level errors against a validated drug dictionary, and a Graph Traversal Correction (GTC) mechanism modeling brand\u2013generic relationships as a directed graph for disambiguation. The framework was evaluated on a self-collected, web-scraped dataset of 9,500 Indonesian drug packaging images spanning 3,678 brand labels, split 80:20 at the brand-label level; three pretrained OCR engines (Tesseract, EasyOCR, PaddleOCR) were benchmarked without domain-specific fine-tuning under both CPU and GPU configurations, with the training subset serving only as a consistency check rather than fitting data, since DLSC and GTC are rule-based and undergo no parameter training. PaddleOCR + DLSC + GTC achieved the best performance, raising accuracy from 50.94% (Raw OCR) to 96.13% on training and 96.69% on testing data, with WER reduced to 3.82%/3.44% and CER to 3.64%/3.76%. Paired McNemar statistical testing confirmed GTC\u2019s improvement over DLSC is significant across all three engines, and baseline comparison confirmed this gain stems specifically from explicit transposition modeling rather than generic dictionary correction. GTC added only 0.05\u20130.06 ms beyond DLSC regardless of CPU or GPU configuration. Findings indicate that combining lightweight edit-distance correction with graph-based disambiguation substantially improves drug-name recognition accuracy under resource-constrained, pretrained-model deployment conditions"
+     }
+    ]
+   }
+  }
+ ]
+}

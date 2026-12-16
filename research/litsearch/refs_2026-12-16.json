@@ -1,0 +1,738 @@
+{
+ "marti2002iam": {
+  "doi": "10.1007/s100320200071",
+  "found": true,
+  "title": "The IAM-database: an English sentence database for offline handwriting recognition",
+  "year": 2002,
+  "authors": [
+   "Urs-Viktor Marti",
+   "Horst Bunke"
+  ],
+  "venue": "International Journal on Document Analysis and Recognition (IJDAR)",
+  "type": "article",
+  "biblio": {
+   "volume": "5",
+   "issue": "1",
+   "first_page": "39",
+   "last_page": "46"
+  },
+  "abstract": ""
+ },
+ "graves2006ctc": {
+  "doi": "10.1145/1143844.1143891",
+  "found": true,
+  "title": "Connectionist temporal classification: labelling unsegmented sequence data with recurrent neural networks",
+  "year": 2006,
+  "authors": [
+   "Alex Graves",
+   "Santiago Fernández",
+   "Faustino J. Gomez",
+   "Jürgen Schmidhuber"
+  ],
+  "venue": "International Conference on Machine Learning",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "369",
+   "last_page": "376"
+  },
+  "abstract": "Many real-world sequence learning tasks require the prediction of sequences of labels from noisy, unsegmented input data. In speech recognition, for example, an acoustic signal is transcribed into words or sub-word units. Recurrent neural networks (RNNs) are powerful sequence learners that would seem well suited to such tasks. However, because they require pre-segmented training data, and post-processing to transform their outputs into label sequences, their applicability has so far been limited. This paper presents a novel method for training RNNs to label unsegmented sequences directly, thereby solving both problems. An experiment on the TIMIT speech corpus demonstrates its advantages over both a baseline HMM and a hybrid HMM-RNN."
+ },
+ "shi2017crnn": {
+  "doi": "10.1109/tpami.2016.2646371",
+  "found": true,
+  "title": "An End-to-End Trainable Neural Network for Image-Based Sequence Recognition and Its Application to Scene Text Recognition",
+  "year": 2016,
+  "authors": [
+   "Baoguang Shi",
+   "Xiang Bai",
+   "Cong Yao"
+  ],
+  "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "type": "article",
+  "biblio": {
+   "volume": "39",
+   "issue": "11",
+   "first_page": "2298",
+   "last_page": "2304"
+  },
+  "abstract": "Image-based sequence recognition has been a long-standing research topic in computer vision. In this paper, we investigate the problem of scene text recognition, which is among the most important and challenging tasks in image-based sequence recognition. A novel neural network architecture, which integrates feature extraction, sequence modeling and transcription into a unified framework, is proposed. Compared with previous systems for scene text recognition, the proposed architecture possesses four distinctive properties: (1) It is end-to-end trainable, in contrast to most of the existing algorithms whose components are separately trained and tuned. (2) It naturally handles sequences in arbitrary lengths, involving no character segmentation or horizontal scale normalization. (3) It is not confined to any predefined lexicon and achieves remarkable performances in both lexicon-free and lexicon-based scene text recognition tasks. (4) It generates an effective yet much smaller model, which is more practical for real-world application scenarios. The experiments on standard benchmarks, including the IIIT-5K, Street View Text and ICDAR datasets, demonstrate the superiority of the proposed"
+ },
+ "puigcerver2017": {
+  "doi": "10.1109/icdar.2017.20",
+  "found": true,
+  "title": "Are Multidimensional Recurrent Layers Really Necessary for Handwritten Text Recognition?",
+  "year": 2017,
+  "authors": [
+   "Joan Puigcerver"
+  ],
+  "venue": "IAPR International Conference on Document Analysis and Recognition (ICDAR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "67",
+   "last_page": "72"
+  },
+  "abstract": "Current state-of-the-art approaches to offline Handwritten Text Recognition extensively rely on Multidimensional Long Short-Term Memory networks. However, these architectures come with quite an expensive computational cost, and we observe that they extract features visually similar to those of convolutional layers, which are computationally cheaper. This suggests that the two-dimensional long-term dependencies, which are potentially modeled by multidimensional recurrent layers, may not be essential to achieve a good recognition accuracy, at least in the lower layers of the architecture. In this work, an alternative model is explored that relies only on convolutional and one-dimensional recurrent layers that achieves better or equivalent results than those of the current state-of-the-art architecture, and runs significantly faster. In addition, we observe that using random distortions during training as synthetic data augmentation dramatically improves the accuracy of our model. Thus, are multidimensional recurrent layers really necessary for Handwritten Text Recognition? Probably not."
+ },
+ "loshchilov2019adamw": {
+  "doi": "10.48550/arxiv.1711.05101",
+  "found": true,
+  "title": "Decoupled Weight Decay Regularization",
+  "year": 2017,
+  "authors": [
+   "Ilya Loshchilov",
+   "Frank Hutter"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "L$_2$ regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is \\emph{not} the case for adaptive gradient algorithms, such as Adam. While common implementations of these algorithms employ L$_2$ regularization (often calling it \"weight decay\" in what may be misleading due to the inequivalence we expose), we propose a simple modification to recover the original formulation of weight decay regularization by \\emph{decoupling} the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). Our proposed decoupled weight decay has already been adopted by many researchers, and the community has implemented it in TensorFlow and PyTorch; the complete source code for our experi"
+ },
+ "guo2017calibration": {
+  "doi": "10.48550/arxiv.1706.04599",
+  "found": true,
+  "title": "On Calibration of Modern Neural Networks",
+  "year": 2017,
+  "authors": [
+   "Chuan Guo",
+   "Geoff Pleiss",
+   "Yu Sun",
+   "Kilian Q. Weinberger"
+  ],
+  "venue": "International Conference on Machine Learning",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "1321",
+   "last_page": "1330"
+  },
+  "abstract": "Confidence calibration -- the problem of predicting probability estimates representative of the true correctness likelihood -- is important for classification models in many applications. We discover that modern neural networks, unlike those from a decade ago, are poorly calibrated. Through extensive experiments, we observe that depth, width, weight decay, and Batch Normalization are important factors influencing calibration. We evaluate the performance of various post-processing calibration methods on state-of-the-art architectures with image and document classification datasets. Our analysis and experiments not only offer insights into neural network learning, but also provide a simple and straightforward recipe for practical settings: on most datasets, temperature scaling -- a single-parameter variant of Platt Scaling -- is surprisingly effective at calibrating predictions."
+ },
+ "geifman2017selective": {
+  "doi": "10.48550/arxiv.1705.08500",
+  "found": true,
+  "title": "Selective Classification for Deep Neural Networks",
+  "year": 2017,
+  "authors": [
+   "Yonatan Geifman",
+   "Ran El‐Yaniv"
+  ],
+  "venue": "neural information processing systems",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": "30",
+   "issue": null,
+   "first_page": "4878",
+   "last_page": "4887"
+  },
+  "abstract": "Selective classification techniques (also known as reject option) have not yet been considered in the context of deep neural networks (DNNs). These techniques can potentially significantly improve DNNs prediction performance by trading-off coverage. In this paper we propose a method to construct a selective classifier given a trained neural network. Our method allows a user to set a desired risk level. At test time, the classifier rejects instances as needed, to grant the desired risk (with high probability). Empirical results over CIFAR and ImageNet convincingly demonstrate the viability of our method, which opens up possibilities to operate DNNs in mission-critical applications. For example, using our method an unprecedented 2% error in top-5 ImageNet classification can be guaranteed with probability 99.9%, and almost 60% test coverage."
+ },
+ "naeini2015ece": {
+  "doi": "10.1609/aaai.v29i1.9602",
+  "found": true,
+  "title": "Obtaining Well Calibrated Probabilities Using Bayesian Binning",
+  "year": 2015,
+  "authors": [
+   "Mahdi Pakdaman Naeini",
+   "Gregory F. Cooper",
+   "Miloš Hauskrecht"
+  ],
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": "29",
+   "issue": "1",
+   "first_page": "2901",
+   "last_page": "2907"
+  },
+  "abstract": "Learning probabilistic predictive models that are well calibrated is critical for many prediction and decision-making tasks in artificial intelligence. In this paper we present a new non-parametric calibration method called Bayesian Binning into Quantiles (BBQ) which addresses key limitations of existing calibration methods. The method post processes the output of a binary classification algorithm; thus, it can be readily combined with many existing classification algorithms. The method is computationally tractable, and empirically accurate, as evidenced by the set of experiments reported here on both real and simulated datasets."
+ },
+ "niculescu2005probabilities": {
+  "doi": "10.1145/1102351.1102430",
+  "found": true,
+  "title": "Predicting good probabilities with supervised learning",
+  "year": 2005,
+  "authors": [
+   "Alexandru Niculescu-Mizil",
+   "Rich Caruana"
+  ],
+  "venue": "International Conference on Machine Learning",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "625",
+   "last_page": "632"
+  },
+  "abstract": "We examine the relationship between the predictions made by different learning algorithms and true posterior probabilities. We show that maximum margin methods such as boosted trees and boosted stumps push probability mass away from 0 and 1 yielding a characteristic sigmoid shaped distortion in the predicted probabilities. Models such as Naive Bayes, which make unrealistic independence assumptions, push probabilities toward 0 and 1. Other models such as neural nets and bagged trees do not have these biases and predict well calibrated probabilities. We experiment with two ways of correcting the biased probabilities predicted by some learning methods: Platt Scaling and Isotonic Regression. We qualitatively examine what kinds of distortions these calibration methods are suitable for and quantitatively examine how much data they need to be effective. The empirical results show that after calibration boosted trees, random forests, and SVMs predict the best probabilities."
+ },
+ "bertolami2006rejection": {
+  "doi": "10.1016/j.patrec.2006.06.002",
+  "found": true,
+  "title": "Rejection strategies for offline handwritten text line recognition",
+  "year": 2006,
+  "authors": [
+   "Roman Bertolami",
+   "Matthias Zimmermann",
+   "Horst Bunke"
+  ],
+  "venue": "Pattern Recognition Letters",
+  "type": "article",
+  "biblio": {
+   "volume": "27",
+   "issue": "16",
+   "first_page": "2005",
+   "last_page": "2012"
+  },
+  "abstract": ""
+ },
+ "zimmermann2004sentence": {
+  "doi": "10.1109/icpr.2004.1334301",
+  "found": true,
+  "title": "Rejection strategies for offline handwritten sentence recognition",
+  "year": 2004,
+  "authors": [
+   "Matthias Zimmermann",
+   "Roman Bertolami",
+   "Horst Bunke"
+  ],
+  "venue": "Proceedings - International Conference on Pattern Recognition/Proceedings/International Conference on Pattern Recognition",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "550",
+   "last_page": "553 Vol.2"
+  },
+  "abstract": "This work investigates three different rejection strategies for offline handwritten sentence recognition. The rejection strategies are implemented as a postprocessing step of a hidden Markov model based text recognition system and are based on confidence measures derived from a list of candidate sentences produced by the recognizer. The better performing confidence measures make use of the fact that the recognizer integrates a word bigram language model. Experimental results on extracted sentences from the IAM database validate the effectiveness of the proposed rejection strategies."
+ },
+ "koerich2004rejection": {
+  "doi": "10.1109/iwfhr.2004.88",
+  "found": true,
+  "title": "Rejection Strategies for Handwritten Word Recognition",
+  "year": 2004,
+  "authors": [
+   "Alessandro L. Koerich"
+  ],
+  "venue": "International Workshop on Frontiers in Handwriting Recognition (IWFHR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "479",
+   "last_page": "484"
+  },
+  "abstract": "In this paper, we investigate different rejection strategies to verify the output of a handwriting recognition system. We evaluate a variety of novel rejection thresholds including global, class-dependent and hypothesis-dependent thresholds to improve the reliability in recognizing unconstrained handwritten words. The rejection thresholds are applied in a post-processing mode to either reject or accept the output of the handwriting recognition system which consists of a list with the N-best word hypotheses. Experimental results show that the best rejection strategy is able to improve the reliability of the handwriting recognition system from about 78% to 94% while rejecting 30% of the word hypotheses."
+ },
+ "pitrelli2003confidence": {
+  "doi": "10.1109/iwfhr.2002.1030880",
+  "found": true,
+  "title": "Confidence modeling for verification post-processing for handwriting recognition",
+  "year": 2003,
+  "authors": [
+   "John F. Pitrelli",
+   "Michael Perrone"
+  ],
+  "venue": "International Workshop on Frontiers in Handwriting Recognition (IWFHR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "30",
+   "last_page": "35"
+  },
+  "abstract": "We apply confidence-scoring techniques to verify the output of a handwriting recognizer. We evaluate a variety of scoring functions, including likelihood ratios and estimated posterior probabilities of correctness, in a postprocessing mode to generate confidence scores at the character or word level. Using the post-processor in conjunction with an HMM-based on-line handwriting recognizer for large-vocabulary word recognition, receiver-operating-characteristic (ROC) curves reveal that our post-processor is able to reject correctly 90% of recognizer errors while only falsely rejecting 33% of correctly-recognized words. For isolated-digit recognition, we achieve a correct rejection rate of 90% while keeping false rejection down to 13%."
+ },
+ "ayllon2024calibration": {
+  "doi": "10.1007/978-3-031-70536-6_9",
+  "found": true,
+  "title": "Analysis of the Calibration of Handwriting Text Recognition Models",
+  "year": 2024,
+  "authors": [
+   "Eric Ayllon",
+   "Francisco J. Castellanos",
+   "Jorge Calvo-Zaragoza"
+  ],
+  "venue": "Lecture notes in computer science",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "139",
+   "last_page": "155"
+  },
+  "abstract": ""
+ },
+ "zhu2019calibration": {
+  "doi": "10.1007/978-3-030-36718-3_36",
+  "found": true,
+  "title": "On Probability Calibration of Recurrent Text Recognition Network",
+  "year": 2019,
+  "authors": [
+   "Xinghua Zhu",
+   "Jianzong Wang",
+   "Zhenhou Hong",
+   "Junxiong Guo",
+   "Jing Zhong Xiao"
+  ],
+  "venue": "Lecture notes in computer science",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "425",
+   "last_page": "436"
+  },
+  "abstract": ""
+ },
+ "str2023calibration": {
+  "doi": "10.1007/978-3-031-25069-9_18",
+  "found": true,
+  "title": "On Calibration of Scene-Text Recognition Models",
+  "year": 2023,
+  "authors": [
+   "Ron Slossberg",
+   "Oron Anschel",
+   "Amir Markovitz",
+   "Ron Litman",
+   "Aviad Aberdam",
+   "Shahar Tsiper",
+   "Shai Mazor",
+   "Jon Wu",
+   "Raghaven Manmatha"
+  ],
+  "venue": "Lecture notes in computer science",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "263",
+   "last_page": "279"
+  },
+  "abstract": ""
+ },
+ "casls2021": {
+  "doi": "10.1145/3474085.3475618",
+  "found": true,
+  "title": "Context-Aware Selective Label Smoothing for Calibrating Sequence Recognition Model",
+  "year": 2021,
+  "authors": [
+   "Shuangping Huang",
+   "Yu Luo",
+   "Zhenzhou Zhuang",
+   "Jin-Gang Yu",
+   "Mengchao He",
+   "Yongpan Wang"
+  ],
+  "venue": "ACM International Conference on Multimedia (ACM MM)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "4591",
+   "last_page": "4599"
+  },
+  "abstract": "Despite the success of deep neural network (DNN) on sequential data (i.e., scene text and speech) recognition, it suffers from the over-confidence problem mainly due to overfitting in training with the cross-entropy loss, which may make the decision-making less reliable. Confidence calibration has been recently proposed as one effective solution to this problem. Nevertheless, the majority of existing confidence calibration methods aims at non-sequential data, which is limited if directly applied to sequential data since the intrinsic contextual dependency in sequences or the class-specific statistical prior is seldom exploited. To the end, we propose a Context-Aware Selective Label Smoothing (CASLS) method for calibrating sequential data. The proposed CASLS fully leverages the contextual dependency in sequences to construct confusion matrices of contextual prediction statistics over different classes. Class-specific error rates are then used to adjust the weights of smoothing strength in order to achieve adaptive calibration. Experimental results on sequence recognition tasks, including scene text recognition and speech recognition, demonstrate that our method can achieve the state"
+ },
+ "wang2011ct": {
+  "doi": "10.1109/icdar.2011.110",
+  "found": true,
+  "title": "Improving Handwritten Chinese Text Recognition by Confidence Transformation",
+  "year": 2011,
+  "authors": [
+   "Qiufeng Wang",
+   "Fei Yin",
+   "Cheng‐Lin Liu"
+  ],
+  "venue": "IAPR International Conference on Document Analysis and Recognition (ICDAR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "518",
+   "last_page": "522"
+  },
+  "abstract": "This paper investigates the effects of confidence transformation (CT) of the character classifier outputs in handwritten Chinese text recognition. The classifier outputs are transformed to confidence values in three confidence types, namely, sigmoid, soft max and Dempster-Shafer theory of evidence (D-S evidence). The confidence parameters are optimized by minimizing the cross-entropy (CE) loss function (both binary and multi-class) on a validation dataset, where we add non-character samples to enhance the outlier rejection capability in text recognition. Experimental results on the CASIA-HWDB database show that confidence transformation improves the handwritten text recognition performance significantly and adding non-characters for confidence parameter estimation is beneficial. Among the confidence types, the D-S evidence performs best."
+ },
+ "kessentini2011ds": {
+  "doi": "10.1109/icdar.2011.112",
+  "found": true,
+  "title": "Dempster-Shafer Based Rejection Strategy for Handwritten Word Recognition",
+  "year": 2011,
+  "authors": [
+   "Thomas Bürger",
+   "Yousri Kessentini",
+   "Thierry Paquet"
+  ],
+  "venue": "IAPR International Conference on Document Analysis and Recognition (ICDAR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "528",
+   "last_page": "532"
+  },
+  "abstract": "In this paper, a novel rejection strategy is proposed to optimize the reliability of an handwritten word recognition system. The proposed approach is based on several steps. First, we combine the outputs of several HMM classifiers using the Dempster-Shafer theory (DST). Then, we take advantage of the expressivity of mass functions (the counter part of probability distributions in DST) to characterize the quality/reliability of the classification. Finally, we use this characterization to decide whether a test word is rejected or not. Experiments carried out on RIMES and IFN/ENIT datasets show that the proposed approach outperforms other state-of-the-art rejection methods."
+ },
+ "ctcconf2023": {
+  "doi": "10.21437/interspeech.2023-2355",
+  "found": true,
+  "title": "Word-level Confidence Estimation for CTC Models",
+  "year": 2023,
+  "authors": [
+   "Burin Naowarat",
+   "Thananchai Kongthaworn",
+   "Ekapol Chuangsuwanich"
+  ],
+  "venue": "Interspeech (USB)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "3297",
+   "last_page": "3301"
+  },
+  "abstract": "Measuring confidence in Automatic Speech Recognition (ASR) is important for ensuring the reliability of downstream applications. Previous works proposed Confidence Estimation Module (CEM) for predicting confidences for autoregressive attention-based and neural transducer architectures. However, CEM for connectionist temporal classification (CTC) models have not been explored. In this work, we expand the idea of CEM to CTC models and further propose considering surrounding words for estimating confidences. Our experiments on four test sets in two languages demonstrate that our proposed method significantly reduces calibration errors of both common and rare words compared to naive confidences from CTC softmax. Moreover, we show that the approach is also effective for hard words and out-of-domain test sets, indicating its potential to be used as a reliable trigger for human intervention."
+ },
+ "quiniou2007confusion": {
+  "doi": "10.1109/icdar.2007.4378736",
+  "found": true,
+  "title": "Use of a Confusion Network to Detect and Correct Errors in an On-Line Handwritten Sentence Recognition System",
+  "year": 2007,
+  "authors": [
+   "Solen Quiniou",
+   "Éric Anquetil"
+  ],
+  "venue": "IAPR International Conference on Document Analysis and Recognition (ICDAR)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "382",
+   "last_page": "386"
+  },
+  "abstract": "In this paper we investigate the integration of a confusion network into an on-line handwritten sentence recognition system. The word posterior probabilities from the confusion network are used as confidence scored to detect potential errors in the output sentence from the Maximum A Posteriori decoding on a word graph. Dedicated classifiers (here, SVMs) are then trained to correct these errors and combine the word posterior probabilities with other sources of knowledge. A rejection phase is also introduced in the detection process. Experiments on handwritten sentences show a 28.5 % relative reduction of the word error rate."
+ },
+ "grc2026vlm": {
+  "doi": "10.48550/arxiv.2603.19790",
+  "found": true,
+  "title": "Geometric Risk Control for Vision-Language Model OCR",
+  "year": 2026,
+  "authors": [
+   "Weile Gong",
+   "Zijian Lu",
+   "Mingcai Chen",
+   "Yiping Zuo",
+   "Xin He",
+   "Weiru Fan"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "Vision-language models (VLMs) enable flexible generative optical character recognition (OCR), while their open-ended decoders can expose wrong but fluent text with weak visual support. In audit-sensitive records, such an output can be more costly than abstention. Frozen or externally served VLMs therefore require an external decision layer that can determine whether a transcription has sufficient visual evidence for release. We introduce the Geometric Risk Controller (GRC), a model-agnostic controller that treats controlled geometric transformations as repeatable black-box probes, screens structurally implausible continuations, and releases the unique candidate supported by coherent cross-view evidence. The protocol provides empirical selective exposure control with explicit coverage and query cost under a reproducible fixed decision rule. Experiments across frozen VLMs and standard scene-text benchmarks consistently reduce mean, upper-tail, and catastrophic error among released outputs while retaining high coverage."
+ },
+ "probes2025vlm": {
+  "doi": "10.48550/arxiv.2511.19806",
+  "found": true,
+  "title": "Reading Between the Lines: Abstaining from VLM-Generated OCR Errors via Latent Representation Probes",
+  "year": 2025,
+  "authors": [
+   "Jihan Yao",
+   "Achin Kulshrestha",
+   "Nathalie Rauschmayr",
+   "Reed Roberts",
+   "Banghua Zhu",
+   "Yulia Tsvetkov",
+   "Federico Tombari"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "As VLMs are deployed in safety-critical applications, their ability to abstain from answering when uncertain becomes crucial for reliability, especially in Scene Text Visual Question Answering (STVQA) tasks. For example, OCR errors like misreading \"50 mph\" as \"60 mph\" could cause severe traffic accidents. This leads us to ask: Can VLMs know when they can't see? Existing abstention methods suggest pessimistic answers: they either rely on miscalibrated output probabilities or require semantic agreement unsuitable for OCR tasks. However, this failure may indicate we are looking in the wrong place: uncertainty signals could be hidden in VLMs' internal representations. Building on this insight, we propose Latent Representation Probing (LRP): training lightweight probes on hidden states or attention patterns. We explore three probe designs: concatenating representations across all layers, aggregating attention over visual tokens, and ensembling single layer probes by majority vote. Experiments on four benchmarks across image and video modalities show LRP improves abstention accuracy by 7.6\\% over best baselines. Our analysis reveals: probes generalize across various uncertainty sources a"
+ },
+ "lexicon2026southsudan": {
+  "doi": "10.68258/pajps_clinpharm.63834",
+  "found": true,
+  "title": "Clinical Lexicon-Guided Error Correction as an AI Safety Layer for Handwritten Prescriptions: Reducing Word Error and Flagging High-Risk Transcriptions in South Sudan",
+  "year": 2026,
+  "authors": [
+   "Aguet Elizabeth Deng"
+  ],
+  "venue": null,
+  "type": "article",
+  "biblio": {
+   "volume": "1",
+   "issue": "10",
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "Background: The same constraint, however, can create a dangerous failure mode if out-of-lexicon terms are forced toward plausible but incorrect medication names. Objective: This study designed and validated a lexicon-based post-processing module for a Residual U-Net handwritten-text-recognition system, with the pre-specified requirement that post-processing reduce final Word Error Rate (WER) by at least two percentage points. Methods: Handwritten prescriptions remain a patient-safety concern where electronic prescribing is limited and clinical staff must interpret variable, abbreviated and sometimes illegible scripts. Results: Raw predictions were compared with a curated clinical lexicon containing drug names, dosage expressions, units, frequency abbreviations, dosage forms and common instructions. The reported WER fell from 8.5% before correction to 3.2% after correction, an absolute reduction of 5.3 percentage points and a derived relative reduction of 62.4%. These results show that domain-constrained post-processing can materially improve transcription fidelity while providing a basis for risk-sensitive human review. Conclusion: Low-confidence tokens were evaluated with Levensht"
+ },
+ "ocrlasa2026": {
+  "doi": "10.5281/zenodo.22912561",
+  "found": true,
+  "title": "bangdang-ai-developer/ocr-lasa-safety: v1.0.0",
+  "year": 2026,
+  "authors": [
+   "bangdang-ai-developer"
+  ],
+  "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+  "type": "software",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "Initial archival release of the code, analysis scripts, and confirmatory results for \"A Quantified Safety-Accuracy Trade-off: Margin-Ranking and Severity-Weighted LoRA Fine-Tuning for Look-Alike/Sound-Alike Drug Name Errors in Handwritten Prescription OCR\" (manuscript in preparation for PeerJ Computer Science). This release corresponds to the code and results reported in the manuscript at paper_latex/main.tex."
+ },
+ "review2026postocr": {
+  "doi": "10.1109/isiea70139.2026.11772650",
+  "found": true,
+  "title": "A Review of OCR and Post-OCR Correction Techniques for Handwritten Medical Prescription Interpretation",
+  "year": 2026,
+  "authors": [
+   "Layuru Karunathilaka",
+   "Vijayakanthan Ganesalingam",
+   "Vaishali Ravi",
+   "Fakhreldin Ali",
+   "Suhier Elfaki",
+   "Reem Osman"
+  ],
+  "venue": "IEEE Symposium on Industrial Electronics & Applications (ISIEA)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "1",
+   "last_page": "6"
+  },
+  "abstract": "Misinterpretation of handwritten medical prescriptions remains a critical patient safety threat. This paper reviews twenty recent studies across two functionally distinct paradigms: traditional OCR systems that convert handwriting into text, and post-OCR correction systems that refine outputs using language models and medical knowledge bases. A cross-study gap analysis reveals that neither paradigm alone is sufficient for clinical deployment: raw OCR silently propagates approximately 59% of valid-but-wrong-word errors, while post-correction systems presuppose transcription quality that current architectures cannot reliably provide. The two paradigms serve fundamentally different functions: visual-to-textual fidelity on one side, textualto-semantic correctness on the other. A complete prescription digitization pipeline demands both. Key unsolved challenges include LASA drug name confusion, medical abbreviation expansion, dosage validation, and the absence of shared benchmarks for end-to-end evaluation."
+ },
+ "rxscribe2026": {
+  "doi": "10.48550/arxiv.2609.13280",
+  "found": true,
+  "title": "RxScribe Bench: A Multi-Axis Benchmark for Evaluating Vision-Language Models on Indian Outpatient Prescriptions",
+  "year": 2026,
+  "authors": [
+   "Somil",
+   "Vijay Saini",
+   "Vidit Verma",
+   "Riya",
+   "Aastha Batta",
+   "Vibhuti Malhotra",
+   "Chayan Khetan",
+   "Piyush Mittal",
+   "Puneet Poonia"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "Prescription transcription errors are not interchangeable. A model that fabricates a drug and a model that misreads a legible dose pose very different clinical risks, yet prescription-transcription accuracy is typically reported as a single blended figure that treats the two as equivalent. We introduce RxScribe Bench, a benchmark for evaluating vision-language models on handwritten prescription digitization that decomposes performance into four axes tied to clinical severity, rather than folding everything into a single aggregated score. Given only a prescription image and an output schema, a model produces a structured record, which is then compared field by field against a human-authored ground truth of identical shape, with each field also labeled for visibility and legibility. The four axes isolate distinct failure modes, namely Correctness, Hallucination, Engagement, and Robustness. The Robustness axis withholds its hard-field results rather than reporting one when the supporting sample falls below a minimum-evidence threshold. We evaluate frontier vision-language models on real prescriptions across independent cold runs per image, and find that no single model wins across all"
+ },
+ "rosheta2026": {
+  "doi": "10.48550/arxiv.2612.11437",
+  "found": true,
+  "title": "Rosheta: Can Vision-Language Models Read What Pharmacists Read? A Benchmark for Handwritten, Code-Switched Prescriptions",
+  "year": 2026,
+  "authors": [
+   "Youssef Mohamed",
+   "Imran Razzak",
+   "Xiuying Chen"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "Misread handwritten prescriptions harm patients, yet no one has measured against an expert standard whether vision-language models (VLMs) can read them, meaning recover a complete, structured medication order rather than a transcript of the ink. We present Rosheta: 2,000 real handwritten Egyptian prescriptions (6,651 medication items, 89% Arabic-English code-switched) with pharmacist-verified gold annotations and validated field-specific scoring. We evaluate 20 open and closed VLMs against three independent pharmacists, all scored by the identical pipeline on a shared 500-prescription subset. Pharmacists reach 94.3% identification F1 and 87.4% complete-order accuracy; the best model on each criterion reaches 35.3% F1 and 1.6% complete orders, a roughly fifty-fold gap. The failure is upstream: given the gold content as clean text, even 2B-8B open models score 96-98% under the identical prompt and scoring. On images, models degrade most, and fail silently, on the least legible prescriptions, and their wrong-name errors resolve to real drugs from different therapeutic classes: plausible, clinically hazardous misreads confirmed by blinded pharmacist audit. Current VLMs cannot be truste"
+ },
+ "ondevice2026": {
+  "doi": "10.48550/arxiv.2611.18699",
+  "found": true,
+  "title": "Where Does an On-Device Prescription Reader Lose Medications? A Frozen-Replay Study, from a 270M Language Model to a 2B Vision-Language Model",
+  "year": 2026,
+  "authors": [
+   "Ilan Sezhiyan Jayaraman"
+  ],
+  "venue": "arXiv",
+  "type": "preprint",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "On-device models let a phone read a prescription without sending the photograph anywhere, but small models fail in ways that are hard to attribute: to the camera, the OCR, the model, or the rules around it. We study a phone-based pipeline that reads a prescription photograph with PaddleOCR, extracts medications with a 270M-parameter language model, and filters the result with a deterministic backstop before showing suggestions. Replaying identical frozen inputs through each configuration, with deterministic generation verified, we compare configurations with paired document-level intervals on 49 captures of 15 synthetic prescriptions (6 typed, 9 handwritten by one writer). Production recall is 8%, and 0 of 45 on handwriting. The backstop removes no correct medication and cuts unsafe outputs from 45 to 1. On handwriting nearly all medications never reach the model in readable form; on typed sheets the model mostly picks the wrong text. We trace much of the handwriting floor to a defect in our own crop step, then replace the pipeline: rotated-box crops, a 2B-parameter vision-language model that re-reads prescription lines and extracts the medications, and per-line numeric grounding. "
+ },
+ "rxhandbd2026": {
+  "doi": "10.17632/dsb5r6vskg",
+  "found": true,
+  "title": "RxHandBD: A Handwritten Prescription Word Image Dataset",
+  "year": 2026,
+  "authors": [
+   "Md. Masudul Islam"
+  ],
+  "venue": "Mendeley Data",
+  "type": "dataset",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "This dataset provides a standardized, ready-to-use collection of 5,578 cropped, handwritten words extracted from physical medical prescriptions. It is explicitly designed to accelerate research and development in Optical Character Recognition (OCR) and Handwritten Text Recognition (HTR) systems within the healthcare domain. 2 Version of Dataset: Original Raw Data (RxHandBD Original.zip) AI Compatible Data (RxHandBD.zip) Dataset Structure & Characteristics To facilitate immediate machine learning application, the dataset has been pre-organized into standard Training and Testing splits (an 80/20 ratio). All images are standardized to a 128x128 pixel resolution to ensure uniformity across neural network input layers. Total Images: 5,578 (.jpg format) Vocabulary: 1,559 unique text entries (including generic medicines, pharmaceutical brands, dosage forms, and clinical instructions). Training Set: 4,463 images (80% of the dataset) accompanied by train_labels.csv. Testing Set: 1,115 images (20% of the dataset) accompanied by test_labels.csv. Potential Use Cases Digitizing handwritten prescriptions is a critical step in modernizing healthcare systems, reducing medication dispensing errors,"
+ },
+ "doctorbd2026": {
+  "doi": "10.17632/zjjtptvn6f",
+  "found": true,
+  "title": "Doctor’s Handwritten Prescription BD dataset",
+  "year": 2026,
+  "authors": [
+   "Abdur Rahim"
+  ],
+  "venue": "Mendeley Data",
+  "type": "dataset",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": null,
+   "last_page": null
+  },
+  "abstract": "🔗 This dataset was used in the following publication: A. R. Mia, M. A. -A. -S. Chowdhury, A. A. Mamun, A. M. Ruddra and N. T. Tanny, \"A Deep Neural Network Approach with Pioneering Local Dataset to Recognize Doctor's Handwritten Prescription in Bangladesh,\" 2024 International Conference on Advances in Computing, Communication, Electrical, and Smart Systems (iCACCESS), Dhaka, Bangladesh, 2024. DOI: 10.1109/ACCESS.2024.10499631 💊 Prescription Word Dataset for Machine Learning This dataset was created by extracting and processing prescription images to support educational research and experimentation in machine learning models, particularly for text recognition and classification in healthcare contexts. 📸 Dataset Creation Process To transform the prescription images into a structured dataset suitable for machine learning, a specialized word detection algorithm was employed. This code segmented the prescription images into individual words, converting the data into a format that facilitates accurate recognition by ML models. Word segmentation was the first crucial step. Each word was manually screened to retain only pharmaceutical terms. All non-drug terms were discarded. Manual labell"
+ },
+ "medwords2022": {
+  "doi": "10.1038/s41598-022-07571-z",
+  "found": true,
+  "title": "An online cursive handwritten medical words recognition system for busy doctors in developing countries for ensuring efficient healthcare service delivery",
+  "year": 2022,
+  "authors": [
+   "Shaira Tabassum",
+   "Nuren Abedin",
+   "Md. Mahmudur Rahman",
+   "Md Moshiur Rahman",
+   "Mostafa Taufiq Ahmed",
+   "Rafiqul Islam",
+   "Ashir Ahmed"
+  ],
+  "venue": "Scientific Reports",
+  "type": "article",
+  "biblio": {
+   "volume": "12",
+   "issue": "1",
+   "first_page": "3601",
+   "last_page": "3601"
+  },
+  "abstract": "Doctors in developing countries are too busy to write digital prescriptions. Ninety-seven percent of Bangladeshi doctors write handwritten prescriptions, the majority of which lack legibility. Prescriptions are harder to read as they contain multiple languages. This paper proposes a machine learning approach to recognize doctors' handwriting to create digital prescriptions. A 'Handwritten Medical Term Corpus' dataset is developed containing 17,431 samples of 480 medical terms. In order to improve the recognition efficiency, this paper introduces a data augmentation technique to widen the variety and increase the sample size. A sequence of line data is extracted from the augmented images of 1,591,100 samples and fed to a Bidirectional Long Short-Term Memory (LSTM) network. Data augmentation includes pattern Rotating, Shifting, and Stretching (RSS). Eight different combinations are applied to evaluate the strength of the proposed method. The result shows 93.0% average accuracy (max: 94.5%, min: 92.1%) using Bidirectional LSTM and RSS data augmentation. This accuracy is 19.6% higher than the recognition result with no data expansion. The proposed handwritten recognition technology can"
+ },
+ "yolotrocr2026": {
+  "doi": "10.1109/peccii70991.2026.11662060",
+  "found": true,
+  "title": "A YOLO-TrOCR Pipeline with Dictionary Refinement for Handwritten Medicine Name Extraction",
+  "year": 2026,
+  "authors": [
+   "Arna Roy",
+   "Dipto saha",
+   "Sourav Debnath"
+  ],
+  "venue": "International Conference on Power, Electronics, Communications, Computing, and Intelligent Infrastructure (PECCII)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "1",
+   "last_page": "6"
+  },
+  "abstract": "Extracting medicine names from handwritten prescriptions is challenging because of irregular handwriting, complex layouts, and the visual similarity of many drug names. This paper presents a three-stage framework for medicine-name extraction from prescription images through medicine-region detection, handwritten text recognition, and dictionary-guided refinement. A YOLO-based detector is used to localize medicine regions, and the detected crops are recognized by a fine-tuned TrOCR model. The resulting text is then refined using a Bangladesh-specific medicine dictionary to improve medicine-name prediction. The detector achieved 0.8673 precision, 0.8303 recall, 0.8850 mAP@0.50, and 0.5252 mAP@0.50:0.95. On the labeled crop test set, dictionary-guided refinement improved exact-match accuracy from 0.7355 to 0.7518 and normalized-match accuracy from 0.7373 to 0.7917. In the detector-driven setting, 114 of 130 detected crops, or 87.69%, were aligned with dictionary entries after refinement. These findings indicate that combining detection, OCR, and dictionary-guided refinement can improve medicine-name extraction from handwritten prescriptions."
+ },
+ "bcd2026": {
+  "doi": "10.1109/sibgrapi72550.2026.11799081",
+  "found": true,
+  "title": "BCD-Dataset: A Challenge Dataset of Clinical Documents for Handwritten Text Recognition",
+  "year": 2026,
+  "authors": [
+   "Pedro Rocha",
+   "Arthur Flor de Sousa Neto",
+   "Byron Bezerra"
+  ],
+  "venue": "SIBGRAPI Conference on Graphics, Patterns and Images (SIBGRAPI)",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "1",
+   "last_page": "6"
+  },
+  "abstract": "Handwritten Text Recognition (HTR) research relies on public datasets, yet few resources reflect the complexity of real clinical documents. Access to healthcare records is often restricted by privacy regulations, limiting the development and evaluation of HTR systems in operational scenarios. We introduce BCD-Dataset, a dataset of Brazilian clinical documents designed to support HTR research while preserving compliance with data protection constraints. The dataset contains 13,916 text-line samples extracted from real healthcare forms after the removal of personally identifiable information. Although the benchmark operates at the text-line level, the samples preserve handwriting variability, acquisition artifacts, field boundaries, printed elements, and mixed handwritten and machine-printed content inherited from the original forms. To establish baseline results, six representative HTR architectures were evaluated under a unified experimental protocol. FLOR-V2 achieved the lowest Character Error Rate (8.23%), while HTR-VT obtained the lowest Word Error Rate (19.24%). Category-level analyses revealed substantial performance differences across semantic field types, with medical text w"
+ },
+ "retsinas2024best": {
+  "doi": "10.48550/arxiv.2404.11339",
+  "found": false
+ },
+ "li2024htrvt": {
+  "doi": "10.48550/arxiv.2409.08573",
+  "found": false
+ },
+ "li2021trocr": {
+  "doi": "10.48550/arxiv.2109.10282",
+  "found": false
+ },
+ "fujitake2023dtrocr": {
+  "doi": "10.48550/arxiv.2308.15996",
+  "found": false
+ },
+ "coquenet2020van": {
+  "doi": "10.48550/arxiv.2012.03868",
+  "found": false
+ },
+ "paul2023weakly": {
+  "doi": "10.1007/978-3-031-41685-9_28",
+  "found": true,
+  "title": "Weakly Supervised Information Extraction from Inscrutable Handwritten Document Images",
+  "year": 2023,
+  "authors": [
+   "Sujoy Paul",
+   "Gagan Madan",
+   "Akankshya Mishra",
+   "Narayan Hegde",
+   "Pradeep Kumar",
+   "Gaurav Aggarwal"
+  ],
+  "venue": "Lecture notes in computer science",
+  "type": "conference-paper",
+  "biblio": {
+   "volume": null,
+   "issue": null,
+   "first_page": "445",
+   "last_page": "463"
+  },
+  "abstract": ""
+ }
+}

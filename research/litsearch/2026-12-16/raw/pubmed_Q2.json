@@ -1,0 +1,49 @@
+{
+ "time": "2026-12-16 15:10:15",
+ "query": "(handwrit*[tiab] OR \"text recognition\"[tiab] OR OCR[tiab]) AND (rejection[tiab] OR \"reject option\"[tiab] OR abstention[tiab] OR \"selective prediction\"[tiab] OR \"confidence estimation\"[tiab] OR \"uncertainty estimation\"[tiab])",
+ "status": "ok",
+ "total": 19,
+ "calls": [
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28handwrit%2A%5Btiab%5D+OR+%22text+recognition%22%5Btiab%5D+OR+OCR%5Btiab%5D%29+AND+%28rejection%5Btiab%5D+OR+%22reject+option%22%5Btiab%5D+OR+abstention%5Btiab%5D+OR+%22selective+prediction%22%5Btiab%5D+OR+%22confidence+estimation%22%5Btiab%5D+OR+%22uncertainty+estimation%22%5Btiab%5D%29&retmax=400&retmode=json&mindate=2000&maxdate=2026&datetype=pdat",
+   "response": {
+    "header": {
+     "type": "esearch",
+     "version": "0.3"
+    },
+    "esearchresult": {
+     "count": "19",
+     "retmax": "19",
+     "retstart": "0",
+     "idlist": [
+      "42752669",
+      "39628364",
+      "38348481",
+      "37103230",
+      "36248630",
+      "36065147",
+      "32517529",
+      "31928358",
+      "31848463",
+      "30839491",
+      "29182954",
+      "26258815",
+      "25133227",
+      "26734289",
+      "23757560",
+      "23088180",
+      "21461381",
+      "19147874",
+      "16237988"
+     ],
+     "translationset": [],
+     "querytranslation": "(\"handwrit*\"[Title/Abstract] OR \"text recognition\"[Title/Abstract] OR \"OCR\"[Title/Abstract]) AND (\"rejection\"[Title/Abstract] OR \"reject option\"[Title/Abstract] OR \"abstention\"[Title/Abstract] OR \"selective prediction\"[Title/Abstract] OR \"confidence estimation\"[Title/Abstract] OR \"uncertainty estimation\"[Title/Abstract]) AND 2000/01/01:2026/12/31[Date - Publication]"
+    }
+   }
+  },
+  {
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42752669%2C39628364%2C38348481%2C37103230%2C36248630%2C36065147%2C32517529%2C31928358%2C31848463%2C30839491%2C29182954%2C26258815%2C25133227%2C26734289%2C23757560%2C23088180%2C21461381%2C19147874%2C16237988&retmode=xml",
+   "response_xml_chars": 264762
+  }
+ ]
+}
