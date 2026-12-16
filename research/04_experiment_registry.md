@@ -630,3 +630,36 @@ The README's IAM command replaces the choices made before it was read:
 | Decoding | greedy | **greedy as primary result** (same class as the CTC models); **beam 10 also reported** on the final configuration | beam 10 |
 
 Code: `augment_trocr`, inverse-square-root schedule, patience and `--num_beams` added to `rxpipeline/htr/trocr.py`; 3 new tests (7 in all for B4). CPU smoke run with A1 settings: 2 steps, resume, validation all work.
+
+## EXP-DEC1-T: one test evaluation of the final B1 system (planned 2026-12-16, before running)
+Researcher instruction (2026-12-16): focus on B1 and B3, test both, pick the better one, start the paper.
+| Item | Setting |
+|---|---|
+| System | EXP-B1-L1-S1..S3 best checkpoints, mean of frame probabilities, character 6-gram Witten-Bell LM on the 6,482 training transcriptions, prefix beam 16, alpha 0.1, beta 0.5: all read from `research/results/EXP-DEC1-FINAL/decoder.json`, fixed on validation before this entry |
+| Data | IAM Aachen test, 2,915 lines, 161 writers; run once; nothing changed after seeing it |
+| Check | Each seed's recomputed test log-probs must decode greedily to exactly its saved `predictions_test_*.tsv` (EXP-B1-L1-T), else the script stops |
+| Reported | CER, WER, case-folded and no-punctuation CER, line and word accuracy, writer-bootstrap 95% intervals, median and worst writer, for: each single seed, ensemble greedy, ensemble + LM. Paired writer bootstrap (10,000): singles pooled vs ensemble, ensemble vs ensemble + LM, singles vs final |
+| Script | `research/scripts/test_final_decoder.py`, output `research/results/EXP-DEC1-T/` (refuses to overwrite) |
+
+## EXP-B3 amendment A2 (2026-12-16 ~23:00): four data-loader processes, speed only
+The authors' loader default is 0 worker processes, so image loading and augmentation (0.13 s per batch of 32, measured on this machine) ran in series with the GPU step (0.62 s per iteration). From iteration 44,001 of seed 1 and for seeds 2 and 3: `--num-workers 4`, persistent workers (0.05 s per batch measured). Same data, same augmentation code and probabilities; only the random streams that draw augmentations differ, and the seed-1 resume already reshuffles data order (stated in EXP-B3). Code change: `train_b3.py` passes `persistent_workers` and checks `--exp-id` inside `main()` (Windows starts loader processes by re-importing the script); `run_b3.py` adds `--num-workers 4`. Seed 1's `environment.json` keeps the hash of the code it started with.
+
+## ARCH-SEL: choosing the model to carry into Phase 2 (planned 2026-12-16, before B3 finishes)
+Candidates: B1 (CNN-BiLSTM-CTC, final configuration) and B3 (HTR-VT, 3 seeds). B2 and B4 were cancelled by the researcher.
+| Item | Rule |
+|---|---|
+| Same treatment | B3 gets the same post-processing as B1: 3-seed ensemble (mean of frame probabilities) and the same character LM, alpha and beta chosen on the full validation set over the EXP-DEC1-FINAL grid (alpha 0-0.7, beta 0-2, beam 16) |
+| Decision metric | Validation CER of each full system (ensemble + LM). Both are selected on validation, so both carry the same optimism; held-out-half CERs (EXP-LM1 halves) reported alongside |
+| Tie | If B3's full system is less than 0.10 points better on validation, B1 is kept: 7.3M parameters against HTR-VT's much larger model, so faster to adapt to small prescription data |
+| Test | After the choice is fixed, B3's three seeds and its full system get one test evaluation each (EXP-B3-T), with the EXP-DEC1-T metrics and a paired writer bootstrap against the B1 final system. The test result is reported and does not change the choice |
+| Also reported | Parameters, training time, inference time per line, and the EXP-C001/C002 confidence analysis for B3's validation outputs |
+
+### EXP-DEC1-T result (2026-12-16 ~23:00) — run once, as pre-registered
+All three seeds' recomputed test outputs decoded exactly to their saved EXP-B1-L1-T predictions. Full table: `research/results/EXP-DEC1-T/report.md`.
+| System (IAM Aachen test) | CER % (95% CI, writers) | WER % | Line acc. % | Word acc. % |
+|---|---|---|---|---|
+| Single seeds (greedy) | 5.87, 5.88, 5.83 | 21.10, 21.06, 21.28 | 27.8-28.1 | 79.2-79.5 |
+| 3-seed ensemble, greedy | 5.09 (4.30-5.97) | 18.81 | 32.35 | 81.61 |
+| **Final B1 system: ensemble + character LM** | **4.53 (3.79-5.33)** | **15.97** | **38.04** | **84.64** |
+
+Paired writer bootstrap: singles to ensemble -0.77 points (p < 0.0001, 152/161 writers better); ensemble to + LM -0.56 (p < 0.0001, 113/161); singles to final -1.33 (-1.53 to -1.14, p < 0.0001, 157/161). The final system is below the Stage 4 benchmark (4.62%, set from published CNN-BiLSTM-CTC results). Caveat for the paper: that benchmark is greedy, no-LM; the fair comparison for an LM system is with published LM results.
