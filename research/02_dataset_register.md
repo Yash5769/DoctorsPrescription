@@ -81,13 +81,29 @@ Other leads, unverified (S): RxScribe Bench (200 Indian prescriptions; availabil
 - A viewed sample also had a label that looks inconsistent with its image ("Indever" beside "Inderen"). Needs a systematic label review by a qualified person.
 - Square 128×128 crops leave 10 time steps at stride 16 even at height 160. Check whether the "Raw" download keeps the aspect ratio.
 
+### RxHandBD v3 "Original Raw Data" (acquired 2026-12-16, EXP-A005/A005b)
+Source: https://data.mendeley.com/datasets/dsb5r6vskg/3 (version 3, published 2026-03-20; Bangladesh University of Business and Technology; CC BY 4.0). File `RxHandBD-Raw.zip`, 128,150,558 bytes, SHA-256 `7bf9fc741112a32e29968758374ee40a806ac08fd3b8b7c575fff1c694e996e2` (matches Mendeley's published hash). Scripted download was blocked by a Cloudflare bot check; the researcher downloaded it in a browser. Stored as `data/raw/rxhandbd_v3_download/` (zip) and `data/raw/rxhandbd_raw/` (extracted; not in git). Archive checked before extraction: 5,578 JPG, `Prescription_Labels.csv` and `.xlsx`, no unsafe paths.
+
+| Check | Result |
+|---|---|
+| Image size | **All 5,578 are 512×512 RGB squares** (Mendeley's description: "standardized to a 512x512 pixel resolution"). The "raw" version does **not** keep the original aspect ratio |
+| Look | Black ink on white, cleaned; JPEG keeps 251–256 grey levels; fragments of neighbouring words at some edges |
+| Labels, split | Identical to the 128×128 copy for all 5,578 images (4,463 train / 1,115 test); label file has only image name and text (no prescription, writer or doctor ID) |
+| Duplicates | 0 exact; 3 near-duplicate test/train pairs (difference hash ≤ 2 bits), all with the same label |
+| Vocabulary | 1,787 distinct labels, 1,147 seen once; 557 of 1,115 test labels unseen in train (438 ignoring case); median 7 characters, 713 labels contain a space |
+| Horizontal compression | Median ink-box width/height 1.32 (5th–95th percentile 0.80–2.03) for a median 7-character word: the words were squeezed horizontally into the square; the original shape cannot be recovered |
+| CTC feasibility (height 64, width stride 8) | Full square: 1,027 of 5,578 labels too long for the frames; cropped to ink: 644 |
+
+Consequence for Phase 2: these crops need a width rescale (stretching back to an assumed handwriting aspect) or a finer model stride; the factor must be chosen on validation data. This is a design decision for the adaptation stage, not yet made.
+
 ## Text resources (not images)
 
 | Resource | Terms | Use and limit |
 |---|---|---|
 | [RxNorm Current Prescribable](https://www.nlm.nih.gov/research/umls/rxnorm/docs/prescribe.html) | No licence restriction; full RxNorm needs free UMLS licence (S) | US drugs; foreign-only drugs excluded (S), so Bangladeshi brands will largely be missing |
 | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/spl-resources.cfm) | No licence statement on the pages read | US labels; confirm terms first |
-| [Bangladesh medicinal products](https://data.mendeley.com/datasets/zhtvkny53n) | Not checked (S) | Candidate local lexicon; verify licence and provenance |
+| [Bangladesh medicinal products](https://data.mendeley.com/datasets/zhtvkny53n) | **CC BY 4.0** (checked 2026-12-16 on the Mendeley record, version 1, published 2024-09-18, DOI 10.17632/zhtvkny53n.1; Md Mahmudur Rahman, Md M Khan, University of Dhaka) | Candidate drug-name lexicon: one CSV of generic names, brand names, dosage strengths and manufacturers, 2,177,882 bytes, SHA-256 `293036d5…a8fd`. **Source of the list not stated** by the record (no linked article); coverage of our prescription labels unknown until downloaded. Download blocked for scripts (Cloudflare). **Acquired 2026-12-16** by the researcher (browser); zip SHA-256 `52a53ca3…2301`, extracted CSV matches the published hash; stored as `data/raw/bd_medicinal_products/bd_medicinal_products.csv` (not in git). 21,361 products: 13,622 brands, 1,507 generics, 111 dosage forms, 226 manufacturers. Coverage (EXP-A006): Doctor's BD 100% of labels and all 78 brand→generic pairs agree with its labels; RxHandBD about 60% of word labels exactly (67% if every word only has to occur in the list), 43% of test labels unseen in training |
+| [Common Drug Codes for India (CDCI), Flat Files Package](https://www.nrces.in/services/national-releases) | **CC BY 4.0** (License.txt, read 2026-12-16), with conditions: redistribution and derivatives allowed **within India**; SNOMED CT codes and terms inside follow the SNOMED CT Affiliate Licence; brand names remain their owners' marks; no warranty of accuracy | Indian drug-name lexicon for the fresh Indian test set. Release 2026-12-15 by NRCeS, C-DAC Pune; downloaded by the researcher after a CAPTCHA (zip SHA-256 `ef9580db…248d`; file checksums in `data/raw/cdci/SHA256SUMS.txt`); stored in `data/raw/cdci/` (not in git, and must not be published outside India). 72,784 product names, 94,587 branded entries, 10,429 generic clinical drugs, 3,298 substances, 8,243 suppliers, 427 dose forms (EXP-A007). Licence status of all branded entries recorded as "UNKNOWN" |
 | [Synthea](https://raw.githubusercontent.com/synthetichealth/synthea/master/LICENSE) | Apache 2.0 (main site failed to load) | Synthetic records; no handwriting. Not needed for recognition |
 | [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/) | Credentialing, training, data use agreement | No images. [Agreement prohibits sharing with third parties, including APIs](https://physionet.org/news/post/llm-responsible-use/): never paste MIMIC data into an AI assistant. Deferred |
 

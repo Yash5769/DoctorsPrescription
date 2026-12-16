@@ -9,7 +9,7 @@ Evidence level: **T** = table or text read in the paper; **A** = abstract only; 
 |---|---|---|---|---|---|
 | [Retsinas et al., best practices](https://arxiv.org/pdf/2404.11339) (CNN-BiLSTM-CTC) | 4.62 | 15.89 | lexicon-free, 240 epochs | test set; partition from Puigcerver 2017, sizes not stated | T |
 | [HTR-VT](https://arxiv.org/pdf/2409.08573) (ViT encoder, CTC) | 4.7 | 14.9 | none | 6,482 / 976 / 2,915 | T |
-| [TrOCR small / base / large](https://arxiv.org/abs/2109.10282) | 4.22 / 3.42 / 2.89 | not given | large synthetic pretraining, no external LM | 6,161 / 966 / 2,915 | T |
+| [TrOCR small / base / large](https://arxiv.org/abs/2109.10282) | 4.22 / 3.42 / 2.89 | not given | stage 1: 684 M printed lines from web PDFs; stage 2: 17.9 M handwritten (IIIT-HWS + synthetic fonts); beam 10; no external LM. Fine-tune: Adam 2e-5, inverse sqrt, 500 warm-up, batch 8 × 8 GPUs, up to 300 epochs (README). IAM in pretraining not stated (checked 2026-12-16, registry EXP-B4) | 6,161 / 966 / 2,915 | T |
 | [DTrOCR](https://arxiv.org/pdf/2308.15996) | 2.38 | not given | large synthetic pretraining, no external LM | 6,161 train, 2,915 test | T |
 | [Few-shot writer adaptation](https://arxiv.org/abs/2603.29450) (8M parameters, preprint) | 3.92 | not read | uses examples from target writer | not read | A |
 
@@ -51,6 +51,8 @@ I found no peer-reviewed RxHandBD benchmark in this search.
 So "add confidence scores" or "add a drug dictionary" is **not** a contribution on its own.
 
 ## 5. Candidate gaps (hypotheses to be tested against a systematic search)
+**Update 2026-12-16:** the systematic search has been run; verdicts on G1–G5 and H1 are in
+[09_systematic_review_results.md](09_systematic_review_results.md) (G1, G2 partly addressed; G3, G4, H1 not found).
 
 | ID | Question | Why it may matter | Nearest prior work | Feasible now? |
 |---|---|---|---|---|

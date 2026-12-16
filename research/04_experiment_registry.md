@@ -269,10 +269,10 @@ Pre-launch check EXP-B1-P1-V1 (validation images): every config differs from the
 Verdict: no operation reached the 0.10 margin, so no extra seeds were run and `ops = []` stays the default. Single seed per arm: "not promoted", not "no effect". Test set not touched. Runs: `EXP-B1-P1-{STRETCH,MEDIAN,BINARIZE,DESKEW}-S1`, results in `research/results/`.
 
 ### ABL-PRE1 interruption (2026-12-05)
-The binarize run stopped after epoch 82 (last write 23:03:56). Windows application events show the Claude desktop app being updated at 23:04:06 (its service stopped and restarted), which closes the app's terminal tabs. Resumed at epoch 83 on 2026-12-06 at 01:19 from `last.pt` (copy kept).
+The binarize run stopped after epoch 82 (last write 23:03:56). Windows application events show the desktop application hosting the training terminal being updated at 23:04:06 (its service stopped and restarted), which closes that application's terminal tabs. Resumed at epoch 83 on 2026-12-06 at 01:19 from `last.pt` (copy kept).
 
 ### Correction to the ABL-SCHED1 second interruption
-The same signature is present at 2026-12-03 15:48:33 (Claude desktop app service stopped for an update; `bash.exe` reported hung and closed), matching the stop after epoch 232. This replaces the earlier unproven explanation.
+The same signature is present at 2026-12-03 15:48:33 (the hosting desktop application's service stopped for an update; `bash.exe` reported hung and closed), matching the stop after epoch 232. This replaces the earlier unproven explanation.
 
 ## EXT-DL1: external code and weights for B3 and B4 (2026-12-06)
 Downloaded with the researcher's explicit approval. Stored outside the repository (not committed): `C:\Users\yash\external\`.
@@ -284,3 +284,346 @@ Downloaded with the researcher's explicit approval. Stored outside the repositor
 | Python packages | pip: transformers 5.26.0, huggingface_hub 2.6.0, safetensors 0.8.0, tokenizers 0.23.3 | | | Added to the GPU environment; list updated in `data_manifests/env_gpu_requirements.txt`. torch unchanged (2.14.1+cu130). |
 
 Choice of stage-1 weights: the published `trocr-*-handwritten` checkpoints were already fine-tuned on IAM, so they would leak IAM training information into a comparison on IAM. Stage 1 was pretrained on other data. Whether stage 1 saw IAM test lines still has to be checked against the TrOCR paper before B4 results are reported. B4 stays a separate "pretrained" track. No training was run and no test data touched.
+
+## EXP-E002: environment rebuilt on the current machine (2026-12-15)
+The project moved to a machine without the recorded tools (log, 2026-12-15). Rebuilt with the researcher's approval:
+
+| Item | Location | Check |
+|---|---|---|
+| Python 3.14.0 (winget, python.org installer, hash verified) | user install | – |
+| GPU environment | `C:\Users\Yash Srivastava\venvs\doctors-gpu` | torch 2.14.1+cu130, torchvision 0.29.1+cu130, CUDA 13.0, cuDNN 9.24.0: same as EXP-E001. GPU `nms` and CTC backward run. Project tests: 46 passed |
+| Packages | `data_manifests/env_gpu_requirements_2026-12-15.txt` | Every package of the earlier list at the same version; 14 additions are the B3 dependencies (timm 1.0.32, scikit-image 0.26.0, scipy 1.18.1, tensorboard 2.22.0, opencv-python-headless 5.1.0.95 and their requirements) |
+| HTR-VT code | `C:\Users\Yash Srivastava\external\HTR-VT` | GitHub archive of commit `649ce7fe…`, zip SHA-256 `16090d5a…3ffe3`. Builds 53,486,096 parameters at 512x64, 80 classes |
+| editdistance stand-in | `C:\Users\Yash Srivastava\external\shims\editdistance.py` | Pure-Python Levenshtein; `eval("kitten","sitting") = 3` |
+
+Differences from EXP-E001: Windows build 26300 (was 26200), NVIDIA driver 617.24 (was 610.60). TrOCR weights not re-downloaded (B4 not needed yet). B1 has not been re-run on this machine, so equality of results across machines is untested.
+
+## EXP-B3-SPEED-001: HTR-VT throughput at the authors' IAM settings (2026-12-15)
+**Purpose:** measure time per iteration before pre-registering B3. Not a result; no validation or test evaluation.
+**Setup:** authors' `run/iam.sh` settings (batch 128, 512x64, SAM, mask ratio 0.4, attention mask 0.1, span 8, weight decay 0.5, lr 1e-3), `--total-iter 42` (41 iterations), evaluation switched off, our Aachen train list from `data/processed/htrvt_iam`. Output outside the repository (`external\htrvt_runs\B3-SPEED-001`).
+**Result:** did not reach iteration 10 in 21 minutes (data loading 25 s, then training 18:48:27 to 19:09), so **more than 2 minutes per iteration**. Stopped by hand. Process memory: 6.7 GB dedicated GPU memory plus **13.6 GB spilled to shared system memory**. GPU showed 100% busy at 81 W, consistent with waiting on spilled memory.
+**Consequence:** batch 128 does not fit in 8 GB. At this speed the paper's 100,000 iterations would take at least 146 days. B3 at the authors' settings is not feasible on this GPU. Any B3 run needs a smaller batch, mixed precision, gradient accumulation or a combination, which departs from the authors' recipe and must be pre-registered with that departure stated.
+
+## EXP-B3-SPEED-002 and -003: batch 32, with and without bf16 (2026-12-15)
+**Purpose:** find a B3 setting that fits in 8 GB, and its cost. Not a result.
+**Setup:** as SPEED-001 except batch 32. Run through `external\htrvt_patches\train_amp.py`, a wrapper that leaves the authors' files unchanged: it optionally wraps HTR-VT's `compute_loss` (both SAM passes) in `torch.autocast(bfloat16)` and records synchronised time stamps per iteration and peak memory. The authors' code already casts the output to float32 before log-softmax and CTC.
+
+| Run | Precision | s / iteration (iterations 11–41) | Peak allocated / reserved GPU memory | Loss at iteration 40 |
+|---|---|---|---|---|
+| SPEED-002 | bf16 autocast | **0.612** | 3.57 / 3.98 GB | 178.2 |
+| SPEED-003 | float32 | **0.852** | 5.09 / 6.09 GB | 151.8 |
+
+Both fit on the card with no spill to system memory. bf16 is 28% faster and uses about 1.5 GB less. The two loss values at iteration 40 are not comparable as evidence: 40 iterations into warm-up, with different numerics.
+
+**Projected training time per seed** (training only; evaluation every 1,000 iterations adds more, not measured):
+
+| Schedule | Iterations at batch 32 | bf16 | float32 |
+|---|---|---|---|
+| Same number of iterations as the authors | 100,000 | about 17 h | about 24 h |
+| Same number of training samples as the authors (100,000 × 128) | 400,000 | about 68 h | about 95 h |
+
+Three seeds triple these. Not yet measured: batch 64 (might fit with bf16), evaluation time, and whether results at batch 32 match the authors' reported CER. These choices go into the B3 pre-registration.
+
+## EXP-M001: complete validation metrics and paired significance tests (2026-12-15)
+**Purpose:** check every evaluation metric the research brief requires against what exists, and test which B1 changes are statistically real. Validation only; no test predictions read; no training.
+**Method:** `research/scripts/full_metrics.py` recomputes, from each run's saved `predictions_val.tsv` (best checkpoint), CER, WER, case-folded CER, CER without punctuation, exact-line accuracy and word accuracy, with 95% intervals by bootstrapping writers. Configurations are compared on the same 976 lines with a paired bootstrap over the 56 writers (seeds pooled per configuration; 10,000 resamples, seed 0). Output: `research/results/EXP-M001/report.md` and `report.json`.
+**Consistency:** the recomputed CER equals the logged CER for all 13 runs.
+
+| Configuration (validation, mean ± SD over 3 seeds) | CER % | WER % | Case-folded CER % | Line acc. % | Word acc. % |
+|---|---|---|---|---|---|
+| B1 control, 100 epochs | 4.13 ± 0.10 | 17.25 ± 0.32 | 4.00 ± 0.10 | 32.0 ± 1.0 | 83.46 ± 0.32 |
+| B1 + strong augmentation, 100 epochs | 3.93 ± 0.01 | 16.48 ± 0.13 | 3.78 ± 0.01 | 32.6 ± 0.9 | 84.18 ± 0.06 |
+| B1 + strong augmentation, 240 epochs | **3.75 ± 0.03** | **15.62 ± 0.12** | 3.58 ± 0.03 | 34.0 ± 0.3 | 85.03 ± 0.08 |
+
+| Paired comparison (B minus A, CER points) | Difference | 95% CI | p | Writers improved |
+|---|---|---|---|---|
+| control → strong augmentation | −0.20 | −0.33 to −0.08 | 0.0006 | 38 / 56 |
+| strong augmentation → 240 epochs | −0.19 | −0.31 to −0.08 | 0.0004 | 35 / 56 |
+| control → strong augmentation + 240 epochs | −0.39 | −0.58 to −0.22 | <0.0001 | 42 / 56 |
+| preprocessing screens (stretch, median, binarize, deskew) vs their control | −0.03 to +0.06 | all intervals include 0 | 0.50–0.92 | 23–29 / 56 |
+
+**Findings.**
+1. Both adopted or tested B1 changes are statistically clear improvements, and they add up: −0.39 points (−9.4% relative) from the control.
+2. The 240-epoch gain is real (p = 0.0004; last-epoch CER also improves, 3.97 → 3.78, so it is not an artefact of best-epoch selection) but smaller than the pre-set 0.2-point threshold. That threshold decided the default for later **ablations** (cost 2.4×); it did not decide the final B1 configuration. Best B1 configuration on validation: strong augmentation + 240 epochs.
+3. No preprocessing operation has a detectable effect (one seed each); the "off" decision of ABL-PRE1 stands.
+4. Case and punctuation account for little: case-folding lowers CER by about 0.15 points, removing punctuation by about 0.35.
+Limits: the bootstrap treats the 56 validation writers as the sampling unit and seeds as fixed; across-seed SDs (0.01–0.10) are small next to the differences.
+
+**Metric coverage against the research brief** (✓ done, ◐ partial, ✗ missing):
+
+| Required metric | State |
+|---|---|
+| CER, WER, recognition accuracy (exact line, word) | ✓ all B1 runs (validation); test for B1 control only |
+| Writer-clustered intervals; paired tests between models | ✓ (this entry) |
+| Case-folded CER (for drug names) | ✓ IAM; prescription sets pending |
+| Architecture comparison: CRNN/CNN-BiLSTM-CTC, Transformer HTR, TrOCR | ◐ only B1 trained on IAM; B2 (ConvNeXt), B3 (HTR-VT), B4 (TrOCR) not run |
+| Hyperparameter optimisation | ◐ augmentation, schedule, preprocessing only |
+| Confidence: risk–coverage, AURC, coverage at fixed risk, ECE | ✗ nothing computed; needed for the brief's "flag uncertain entries" rule |
+| Entity precision / recall / F1, wrong-drug substitution rate | ✗ Phase II; needs prescription annotations and a lexicon |
+| Model size and inference speed (lightweight optimisation) | ◐ parameters recorded; inference speed not measured |
+
+## EXP-B1-L1-T: test evaluation of the final B1 configuration (planned 2026-12-15, before running)
+| Item | Setting |
+|---|---|
+| Question | Test CER of the final B1 configuration, chosen on validation only (EXP-M001): strong augmentation + 240 epochs, the same schedule as the 4.62% reference |
+| Runs | EXP-B1-L1-S1, -S2, -S3, each `best.pt` (chosen by validation CER), evaluated once with `rxpipeline.htr.evaluate --split test --confirm_final`, evaluation batch 32 as all reported numbers |
+| Test set | IAM Aachen test, 2,915 lines, 161 writers. Previously evaluated only for EXP-B1-001 (6.63%) |
+| Reported | Mean ± SD over seeds of CER, WER, case-folded CER, line and word accuracy; writer-bootstrap 95% CI; paired writer-bootstrap difference against EXP-B1-001 (seed 1 of each, the only control on test) |
+| Rules | No setting is changed after seeing these numbers; no further test evaluation of B1 variants. Stage 4 gate (within about 1 point of 4.62%) judged on the 3-seed mean |
+| Approval | Researcher, 2026-12-15 |
+
+### EXP-B1-L1-T result (2026-12-15; each seed evaluated once)
+| Run | Best epoch | Test CER % (95% CI, writers) | WER % | Case-folded CER % | Line acc. % | Word acc. % | Worst writer CER % |
+|---|---|---|---|---|---|---|---|
+| EXP-B1-L1-S1 | 232 | 5.87 (4.99–6.86) | 21.10 | 5.63 | 28.06 | 79.44 | 40.1 |
+| EXP-B1-L1-S2 | 210 | 5.88 (5.03–6.80) | 21.06 | 5.65 | 27.86 | 79.53 | 35.4 |
+| EXP-B1-L1-S3 | 195 | 5.83 (4.93–6.79) | 21.28 | 5.61 | 27.79 | 79.21 | 36.8 |
+| **Final B1, mean ± SD** | | **5.86 ± 0.03** | **21.15 ± 0.12** | 5.63 ± 0.02 | 27.9 ± 0.1 | 79.4 ± 0.2 | 37.4 ± 2.4 |
+| EXP-B1-001 (control, seed 1, 2026-12-02) | 94 | 6.63 (5.60–7.75) | 23.83 | 6.38 | 25.0 | 76.7 | 49.3 |
+
+Paired writer bootstrap against the control: **−0.77 CER points** (95% CI −1.02 to −0.54, p < 0.0001; 114 of 161 writers improved; seed 1 alone: −0.75). Relative reduction 11.5% in CER and 11.2% in WER.
+
+**Reading.**
+- The improvement found on validation carries over to test and is about twice as large there (validation −0.33 for seed 1 vs seed 1; test −0.75). The worst test writer improves most (49.3% → about 37%), so stronger augmentation and the longer schedule appear to help unusual hands most. This is an observation, not a tested hypothesis.
+- **Stage 4 gate still not met:** 5.86% is 1.24 points above the 4.62% reference, which the gate allows only up to about 1 point. Same schedule (240 epochs) and no extra data, so schedule length is now ruled out as the main cause. Remaining known differences: line image preparation (the reference repository's README reports results on its own crops) and the evaluation split (the paper inherits Puigcerver's partition; sizes not stated). Not tested.
+- Test set has now been evaluated for two B1 configurations (control and final), as planned. No further B1 variant goes to test. Files: `runs/EXP-B1-L1-S*/predictions_test_*.tsv`, `research/results/EXP-B1-L1-T/`.
+
+## EXP-C001: confidence and abstention of the final B1 (planned 2026-12-15, before running)
+| Item | Setting |
+|---|---|
+| Question | Can B1's own output probabilities identify its errors well enough to abstain on them? Groundwork for the brief's rule to flag uncertain entries (candidate gap G1) |
+| Models and data | Final B1, EXP-B1-L1-S1..S3 `best.pt`; IAM Aachen **validation** only (976 lines, 56 writers). No test |
+| Line-level scores | **L-frame**: geometric mean of the per-frame maximum probability over all frames; **L-charmin**: lowest character confidence on the line (a character's confidence = highest probability among the frames that emit it); **L-ctc**: P(prediction \| image) summed over all CTC alignments, per character (exp of mean log-probability per character) |
+| Word-level scores | Words = space-separated runs of the decoded line. **W-charmin**: lowest character confidence in the word; **W-prod**: product of its character confidences |
+| Correctness | Line: exact match. Word: a predicted word is correct if the word alignment matches it to an identical reference word; inserted words count as wrong |
+| Metrics | Risk–coverage curves; AURC and excess AURC over the oracle ordering; coverage at risk ≤ 1%, 2%, 5%; selective CER of accepted lines; ECE (15 equal-width bins) for L-ctc (unnormalised, as P(line exact)) and W-prod (as P(word correct)) |
+| Threshold check | Writers split into two fixed halves (sorted writer IDs, alternating). Threshold chosen on one half to reach word risk ≤ 2% and ≤ 5%, applied to the other half; realised risk and coverage reported both ways |
+| Decision rule (set now) | The word-level score with the lower mean AURC over the 3 seeds becomes the default for Phase II. Line-level scores are reported, not used for a decision |
+| Limits known in advance | Validation was also used to pick each run's best epoch. IAM is general English, so word coverage here is not an estimate for drug names |
+
+### EXP-C001 result (2026-12-15)
+Code: `src/rxpipeline/eval/confidence.py` (4 unit tests in `tests/htr/test_confidence.py`), `research/scripts/confidence_study.py`. Decoded text equals each run's saved `predictions_val.tsv` for all 976 lines of all three runs. Output: `research/results/EXP-C001/` (`report.md`, `report.json`, `line_scores.tsv`). Mean ± SD over the 3 seeds; about 7,470 predicted words per run.
+
+Without abstention: word error 14.82 ± 0.16% (share of predicted words that are wrong), line error 66.0%, CER 3.75%.
+
+| Word score | AURC % | Excess AURC % | Coverage at 1% risk | at 2% risk | at 5% risk |
+|---|---|---|---|---|---|
+| W-charmin | 3.34 ± 0.06 | 2.18 ± 0.06 | 32.2 ± 3.7% | 53.0 ± 0.7% | 78.5 ± 0.2% |
+| **W-prod** | **3.29 ± 0.05** | **2.13 ± 0.05** | 32.1 ± 4.4% | 54.1 ± 1.1% | 79.0 ± 0.1% |
+
+| Line score | AURC, line error % | Excess AURC % | Selective CER at 50% / 80% / 90% coverage | Coverage at selective CER ≤ 1% / 2% |
+|---|---|---|---|---|
+| L-frame | 55.7 ± 1.0 | 26.3 ± 1.1 | 2.80 / 3.18 / 3.40% | 1% / 13% |
+| L-charmin | 43.3 ± 0.5 | 13.9 ± 0.2 | 1.96 / 2.99 / 3.31% | 27% / 51% |
+| **L-ctc** | **41.3 ± 0.8** | **11.9 ± 0.7** | **1.71 / 2.69 / 3.09%** | **31% / 60%** |
+
+**Decision (pre-set rule):** W-prod has the lower mean AURC and becomes the default word score for Phase II. The margin over W-charmin is small (0.05 points, about one SD), so the two are practically equivalent.
+
+**Findings.**
+1. **Abstention works at word level.** Holding back the least confident 21% of words lowers the error among accepted words from 14.8% to 5%; holding back 46% lowers it to 2%.
+2. **The choice of score matters a lot at line level.** The frame-average score (mean of per-frame maximum probability, which includes blank frames) is clearly worst: excess AURC 26.3 vs 11.9 for the CTC sequence probability. At 2% selective CER it keeps 13% of lines against 60%.
+3. **Raw probabilities are strongly overconfident.** As P(line exact), L-ctc averages 0.63 while 0.34 of lines are exact; of lines with P > 0.8, only 62.5% are exact (ECE 29.4%). W-prod as P(word correct): ECE 9.7%. The raw scores rank errors well but cannot be read as probabilities without calibration.
+4. **Thresholds transfer between writers only roughly.** Chosen on one half of the writers for a 5% word risk, they give 3.8–6.8% on the other half (2% target: 1.5–2.8%). A safety threshold needs a margin or a larger calibration set. Coverage at 1% risk varies by about ±4 points between seeds, so it is not yet a stable figure.
+Limits: validation only; general English words, not drug names; the frame and character scores ignore the alternative readings that CTC sums over.
+
+## EXP-C002: calibration of B1 confidence (planned 2026-12-16, before running)
+| Item | Setting |
+|---|---|
+| Question | Can a post-hoc calibrator make B1's confidence usable as a probability, and does that give safer thresholds on new writers? |
+| Models and data | As EXP-C001: final B1 seeds 1–3, IAM Aachen validation only, the same two fixed writer halves. Every fit uses one half; every number is reported on the other half, both directions |
+| Calibrators | **Temperature**: log-probabilities divided by T before softmax (does not change the decoded text); T from a grid of 91 values, 0.5–5 log-spaced, minimising log loss. **Platt**: logistic regression on the logit of the raw score (monotone, so ranking unchanged) |
+| Targets | Word: W-prod as P(word correct) (the Phase II default from EXP-C001). Line: L-ctc unnormalised as P(line exact) |
+| Metrics (held-out half) | ECE (15 equal-width bins), Brier score, log loss, word AURC (temperature can change the ranking) |
+| Thresholds on new writers | For a 2% and a 5% target word risk on the held-out half: (a) **transferred** threshold chosen with labels on the fitting half (as EXP-C001); (b) **label-free**: on the held-out half, accept the most confident words while the mean of (1 − calibrated probability) stays at or below the target. Report realised risk and coverage of each |
+| Decision rule (set now) | The calibrator with the lower mean held-out word ECE over 3 seeds × 2 directions is adopted for Phase II, provided it at least halves the raw ECE; otherwise no calibrator is adopted. Label-free thresholds count as usable only if realised risk stays within 1.5× the target in all 6 held-out cases |
+| Test set | Not touched |
+
+### EXP-C002 result (2026-12-16)
+Code: calibration functions added to `src/rxpipeline/eval/confidence.py` (2 more unit tests), `research/scripts/calibration_study.py`. Decoded text matched the saved predictions for all runs. Output: `research/results/EXP-C002/`. Every number below is measured on the held-out half of the writers; mean over 3 seeds × 2 directions.
+
+| Word level, W-prod as P(word correct) | ECE % | Brier | Log loss | Word AURC % | Mean predicted P vs actual accuracy |
+|---|---|---|---|---|---|
+| Raw | 9.77 | 0.102 | 0.477 | 3.35 | 0.949 vs 0.851 |
+| **Temperature (T = 2.10–2.15)** | **1.43** | **0.080** | **0.265** | 3.28 | 0.848 vs 0.851 |
+| Platt | 1.84 | 0.082 | 0.271 | 3.31 | 0.852 vs 0.851 |
+
+| Line level, L-ctc as P(line exact) | ECE % | Brier | Log loss | Mean predicted P vs actual |
+|---|---|---|---|---|
+| Raw | 29.48 | 0.251 | 0.818 | 0.634 vs 0.339 |
+| **Temperature (T = 1.80–1.89)** | **6.62** | **0.146** | **0.447** | 0.337 vs 0.339 |
+| Platt | 7.42 | 0.155 | 0.476 | 0.337 vs 0.339 |
+
+| Word thresholds on new writers | Target 2%: realised risk (range) / coverage | Target 5%: realised risk (range) / coverage |
+|---|---|---|
+| Raw, label-free | 10.86% (10.00–11.92) / 93.5% | 14.51% (13.36–15.97) / 99.5% |
+| Threshold transferred with labels (any score) | 2.09–2.14% (1.52–2.83) / 55–57% | 5.06–5.29% (3.84–6.84) / 79–80% |
+| **Temperature, label-free** | **2.45% (1.89–2.80) / 61.5%** | **5.05% (4.46–5.78) / 79.7%** |
+| Platt, label-free | 2.40% (1.91–2.88) / 59.1% | 4.93% (4.31–5.63) / 78.6% |
+
+**Decision (pre-set rule): temperature scaling is adopted** for Phase II (held-out ECE 1.43% vs raw 9.77%, an 85% reduction; the rule required at least 50%). Label-free thresholds with calibrated probabilities are **usable** by the pre-set rule (all 6 cases within 1.5× the target, for both calibrators).
+
+**Findings.**
+1. One parameter fixes most of the overconfidence. The fitted temperature is nearly identical across seeds and writer halves (2.10–2.15 for words, 1.80–1.89 for lines), so it is a property of the model, not of the writers it was fitted on.
+2. After calibration, the model's own probabilities can set an abstention threshold for new writers **without any labels from them**: at a 5% target the realised error is 5.05% with a narrower spread (4.46–5.78) than a threshold copied from labelled writers (3.84–6.84). With raw probabilities the same procedure fails badly (14.5% error at a 5% target).
+3. At the 2% target the label-free method overshoots slightly on average (2.45%), so the tail is still a little optimistic; a safety margin is needed at strict targets.
+4. Temperature also changes the ranking slightly and improves word AURC (3.35 → 3.28); Platt cannot change ranking.
+Limits: validation only, general English; the calibrator is fitted on 28 writers; drug names may need their own calibration.
+
+## ARCH1: architecture comparison on IAM (planned 2026-12-16, before running)
+Brief, Phase I: compare CRNN/CNN-BiLSTM-CTC, Transformer-based HTR and TrOCR and identify the best baseline. B1 (residual CNN-BiLSTM-CTC) is done. Common protocol for every architecture:
+
+| Item | Rule |
+|---|---|
+| Data | IAM Aachen lines, the same 6,482 train / 976 validation ID lists and XML labels as B1; test (2,915) only once per final configuration of each architecture |
+| Seeds | 3 per architecture |
+| Selection | Best checkpoint by validation CER, as each architecture's own code or our pipeline does it |
+| Metrics | Computed by our code from saved predictions, identical for all (`full_metrics.py` definitions): CER, WER, case-folded CER, line and word accuracy, writer-bootstrap intervals; paired writer bootstrap against B1 final. Also parameters, training time and inference time per line on the RTX 3070 |
+| Confidence | Each architecture's validation outputs also go through the EXP-C001/C002 analysis (AURC, coverage at risk, temperature calibration) |
+| Departures | Any change from an architecture's published recipe is stated before the run; results are reported as "under our compute budget", not as reproductions |
+| Order | B3 (HTR-VT, ready) → B2 (ConvNeXt-Tiny + BiLSTM + CTC, needs the fixes listed in the roadmap) → B4 (TrOCR stage-1 fine-tune, weights to re-download). B2 and B4 get their own pre-registration before running |
+
+## EXP-B3: HTR-VT under our compute budget (planned 2026-12-16, before running)
+| Item | Setting |
+|---|---|
+| Code | Authors' HTR-VT at commit `649ce7fe` (model, SAM, augmentation, data loader, learning-rate schedule, EMA all unchanged), driven by `external/htrvt_patches/train_b3.py`, which repeats their training loop and adds: bf16 autocast, checkpoints every 2,000 iterations with resume, full validation predictions, our run-directory files |
+| Settings kept from the authors' `run/iam.sh` | 512×64 input, patch 4×64, max lr 1e-3, 1,000 warm-up iterations then cosine, AdamW + SAM (rho 0.05), weight decay 0.5, mask ratio 0.4, span 8, proj 8, dilation/erosion kernel 2, EMA 0.9999; evaluation of the EMA model every 1,000 iterations; best checkpoint by validation CER |
+| **Departures (stated in advance)** | Batch **32** instead of 128 (does not fit in 8 GB, EXP-B3-SPEED-001); **bf16** mixed precision (EXP-B3-SPEED-002); learning rate not rescaled for the smaller batch; therefore 100,000 iterations see **one quarter** of the authors' training samples. Resume reshuffles the data order, so a resumed run is not bit-identical to an uninterrupted one. GPU CTC backward is non-deterministic in their code (not changed) |
+| Notes from reading the code | `--attn-mask-ratio` and `--alpha` are parsed but not used by the authors' training code; HTR-VT squeezes lines wider than 512 px at height 64 into 512 px (their design). Labels as HTR-VT reads them equal ours for all validation lines and 6,481 of 6,482 training lines (one double space collapsed) |
+| Runs | EXP-B3-S1, -S2, -S3 (seeds 1–3), one after another, each about 17–18 h; started in a separate PowerShell window so desktop-app updates cannot stop them |
+| Gates before seed 1 | Pilot EXP-B3-P1: 2,000 iterations with validation at 1,000 and 2,000; stop after the first checkpoint and resume; loss must fall, validation must run, predictions must match the saved file format |
+| Reference | Published HTR-VT: 4.7% test CER, 14.9% WER on the same Aachen split at batch 128 (literature review, level T) |
+| Test set | Not touched until all three seeds finish and B3's final configuration is fixed |
+
+### EXP-B3-P1: pilot (2026-12-16) — all gates passed
+2,000 iterations (`--total-iter 2001`), seed 1, validation at 1,000 and 2,000, deliberate stop after 1,000, then resume. Run directory `runs/EXP-B3-P1/`.
+- Training loss 197 (iteration 100) → 56 (iteration 2,000). Validation CER (EMA model) 10.1% at 1,000 → 7.9% at 2,000. Validation pass: about 17–22 s for 976 lines (0.018 s per line, batch 8).
+- **Problem found and fixed:** the first resume failed because the checkpoint was loaded onto the GPU and PyTorch requires the saved random-number state on the CPU. Fixed by loading to CPU (`train_b3.py`); the second resume continued at 1,001 with a continuous loss (63.8 → 61.3).
+- An earlier launch was refused because the launcher creates the run folder before the runner checks it; the runner now checks for `config.json` instead.
+- `predictions_val.tsv`: 976 lines, same order and references as our split. `summary.json`, `best.pt`, `last.pt` written.
+- Speed in a real run: about 0.46 s per iteration (faster than the 41-iteration speed test), so about 13–14 h per seed including 99 validations.
+- **Authors' schedule quirk (kept):** `update_lr_cos` uses the iteration number, not iterations since warm-up, so the cosine reaches its minimum at iteration 99,000 of 100,000 and rises slightly in the last 1,000. Kept unchanged as part of their recipe.
+
+### EXP-B3-S1..S3 launched (2026-12-16 ~14:40)
+Started by `external/htrvt_patches/run_b3_seeds.bat` through Explorer, so the run is independent of the desktop app's terminal. Restart the same file after any interruption: finished seeds are skipped, the current one resumes from its last checkpoint (every 2,000 iterations). Expected finish: seed 1 about 04:00 on 2026-12-17, all three about 2026-12-18 morning. *Revised 2026-12-16 15:00:* the first 3,300 iterations averaged 0.62 s (CPU-heavy smoke tests ran alongside; data loading is on the CPU), so allow up to about 17 h per seed: seed 1 by about 08:00 on 2026-12-17, all three by about 2026-12-19 morning. Validation CER at 3,000 iterations: 6.2%.
+
+## EXP-A005 and EXP-A005b: audit of RxHandBD v3 raw images (2026-12-16, Phase 2 data preparation, no training)
+Scripts `research/scripts/audit_rxhandbd_raw.py` and `audit_rxhandbd_ink.py`; outputs `research/results/EXP-A005/` (report, per-image index with size, split, label, MD5) and `EXP-A005b/` (grey levels, ink boxes). Findings in the dataset register: the "raw" release is 512×512 squares, horizontally compressed, labels and split identical to the 128×128 copy, 0 exact and 3 near duplicates across the split, 557 of 1,115 test labels unseen in train; cropping to ink reduces CTC-infeasible labels at stride 8 from 1,027 to 644.
+
+## EXP-A006: drug-name lexicon coverage (2026-12-16, Phase 2 data preparation, no training)
+Script `research/scripts/lexicon_coverage.py`; output `research/results/EXP-A006/report.json`. Lexicon: Bangladesh medicinal-products list (Mendeley zhtvkny53n v1, CC BY 4.0, source of the list not stated). Matching is case-insensitive, no fuzzy matching.
+
+| Label set | Labels | Whole label in lexicon | Every word in lexicon |
+|---|---|---|---|
+| Doctor's BD (all splits) | 4,680 (78 names) | 100% | 100% |
+| RxHandBD train | 4,463 | 60.0% | 67.6% |
+| RxHandBD test | 1,115 | 59.1% | 65.7% |
+| RxHandBD test, labels unseen in train | 431 | 43.2% | 52.2% |
+
+- All 78 Doctor's BD brands are in the list, and the list's generic name agrees with Doctor's BD's label for every one: an independent check that the list is accurate for these brands.
+- RxHandBD words outside the list are of four kinds (from the most frequent): instructions and other words ("Diet", "high", "Diabetic", "CBC"), abbreviations ("tab", "supp"), brands absent from the list ("Dexter", 100 labels; "Calboral", "Vonocab"), and spellings that look like label or handwriting variants ("Fexofenadinee"). 4 labels contain "?" for unreadable letters.
+- Consequence: forcing every reading onto the list would turn about 40% of RxHandBD words into wrong entries. A lexicon step must allow out-of-list words or abstain, which is what hypothesis H1 tests.
+
+## EXP-A007: Indian drug list (CDCI) and its overlap with the Bangladeshi data (2026-12-16, no training)
+Script `research/scripts/cdci_profile.py`; output `research/results/EXP-A007/report.json`. Exact, case-insensitive matching.
+
+| Overlap | Result |
+|---|---|
+| Bangladeshi brand names that are Indian product names | 1,428 of 13,622 (10.5%) |
+| Bangladeshi generic components that are Indian substance names | 922 of 1,492 (61.8%) |
+| Distinct RxHandBD training labels that are Indian product or substance names | 135 of 1,277 (for example Cefixime, Ceftriaxone, Omeprazole, Montelukast, Clexane) |
+| Distinct Doctor's BD training names that are Indian product or substance names | 16 of 78 (for example Montair, Rivotril, Fexo) |
+
+A few matches are generic words that happen to be substance names ("blood", "protein"). Consequence: an Indian test set will consist mostly of names never seen in training, so Bangladeshi training mainly transfers character-level handwriting reading, not vocabulary; the "seen" group of the fresh test can only draw on about 135 shared names.
+
+## EXP-ENS1 and EXP-LM1: accuracy without new training (planned 2026-12-16, before running)
+Researcher's request: make the model as accurate as possible. Both studies reuse the three final B1 checkpoints
+(EXP-B1-L1-S1..S3), validation only; the test set is not touched.
+
+| Item | EXP-ENS1: seed ensemble | EXP-LM1: character language model in decoding |
+|---|---|---|
+| Question | Does averaging the three seeds' frame probabilities lower CER? | Does CTC prefix beam search with a character n-gram language model lower CER and WER? |
+| Method | Same architecture and frame rate, so frames align: average the per-frame probabilities of the three models (log of the mean), greedy decoding | Character n-gram (order 6, Witten–Bell interpolation) trained **only on the 6,482 IAM Aachen training transcriptions**; prefix beam search (beam 16) with score log P_CTC + α log P_LM + β per character |
+| Tuning | None | α ∈ {0, 0.1, 0.2, 0.3, 0.5, 0.7}, β ∈ {0, 0.5, 1, 2}; chosen on one half of the validation writers and measured on the other half, both directions (as EXP-C002) |
+| Comparison | Each single seed; paired writer bootstrap of the ensemble against the best single seed | Greedy decoding of the same model; paired writer bootstrap on held-out halves |
+| Decision rule (set now) | Adopt if CER is lower than **every** single seed and the paired test against the best seed gives p < 0.05 | Adopt if held-out CER improves by more than 0.10 points in both directions |
+| Reporting | IAM results with the language model are reported separately from lexicon-free results, as in the literature |
+
+### EXP-ENS1 / EXP-LM1 results (2026-12-16; validation only)
+Code: `src/rxpipeline/htr/decode.py` (5 unit tests), `research/scripts/cache_val_logprobs.py` (cache in `runs/EXP-DEC-cache/`; greedy decoding of the cache equals each run's saved predictions), `research/scripts/decode_study.py`; output `research/results/EXP-DEC1/report.json`.
+
+**EXP-ENS1 (seed ensemble, greedy):**
+
+| Model | Validation CER | WER | Line accuracy |
+|---|---|---|---|
+| Seed 1 / 2 / 3 | 3.71 / 3.78 / 3.75% | 15.49 / 15.72 / 15.64% | 33.8 / 33.9 / 34.3% |
+| **3-seed ensemble** | **3.19%** | **13.62%** | **38.7%** |
+
+Paired writer bootstrap against the best seed: −0.53 CER points (95% CI −0.69 to −0.36, p < 0.0001; 41 of 56 writers better). **Adopted** by the pre-set rule (lower than every seed, p < 0.05).
+
+**EXP-LM1 (character 6-gram LM, beam 16; α, β fitted on one writer half, CER measured on the other):**
+
+| Model | Fit half 0 → held-out half 1: CER greedy → LM (α, β) | Fit half 1 → held-out half 0 | WER on held-out halves, greedy → LM |
+|---|---|---|---|
+| Seed 1 | 3.38 → 3.04% (0.5, 1.0) | 4.07 → 3.75% (0.3, 1.0) | 14.1 → 11.8%; 17.0 → 14.9% |
+| Seed 2 | 3.31 → 3.15% (0.5, 0.0) | 4.28 → 3.81% (0.3, 1.0) | 14.1 → 12.2%; 17.5 → 14.9% |
+| Seed 3 | 3.37 → 2.99% (0.3, 1.0) | 4.16 → 3.73% (0.3, 0.5) | 14.3 → 12.2%; 17.1 → 14.5% |
+| Ensemble (reported) | 2.87 → 2.65% (0.1, 0.5) | 3.53 → 3.26% (0.1, 0.0) | 12.4 → 10.9%; 15.0 → 13.3% |
+
+Gains 0.16–0.47 CER points in all six seed cases: **adopted** by the pre-set rule (more than 0.10 in both directions).
+
+**Final decoder** (`research/scripts/select_final_decoder.py`, `research/results/EXP-DEC1-FINAL/decoder.json`): 3-seed ensemble + character 6-gram LM, beam 16, **α = 0.1, β = 0.5**, chosen on the full validation set (validation CER 2.90%, optimistic because selected on the same data; the held-out-half estimates above are the honest validation figures).
+
+**Diagnostic (beam search without LM on the ensemble):** at α = 0, β = 0 the ensemble's beam output had 3.53% CER against 3.19% greedy. Checked on 300 lines: wherever beam and greedy differ (7 lines for seed 1, 38 for the ensemble) the beam output has the higher exact CTC probability, so the search is correct; averaging three models' frame probabilities makes the most probable labelling slightly worse than the best path. Averaging log-probabilities instead is an untested alternative.
+
+**Leakage check:** the LM is trained on IAM Aachen training transcriptions only; only 3 test lines repeat a training sentence exactly (EXP-A003b).
+
+## EXP-B2: ConvNeXt-Tiny backbone + B1 head (planned 2026-12-16, before running)
+| Item | Setting |
+|---|---|
+| Question | Does an ImageNet-pretrained backbone beat B1's small residual CNN trained from scratch, with everything else equal? (The brief's CNN-BiLSTM-CTC with a modern pretrained CNN; controlled backbone comparison) |
+| Code | `src/rxpipeline/htr/model_convnext.py`, selected by `[model] type = "b2_convnext"` in our B1 pipeline (`train.py`); config `configs/htr/b2_iam_convnext.toml` |
+| Model | torchvision ConvNeXt-Tiny, ImageNet-1k weights (`ConvNeXt_Tiny_Weights.DEFAULT`), stem to stage 3 (384 channels); then B1's head unchanged: column-wise max-pool over height, packed 3-layer BiLSTM (256), CTC with a 0.1-weighted CTC shortcut. 16.9 M parameters (B1: 7.3 M) |
+| Fixes from the roadmap | Per-sample CTC lengths (the earlier model counted padding as text); width stride 8 instead of 16 (the downsample before stage 3 uses stride (2, 1), keeping its pretrained 2×2 kernel), which gives 199 frames for a 1,600 px line instead of 100; grey input copied to 3 channels and ImageNet-normalised; all settings saved in checkpoints |
+| Training | Identical to final B1 (`b1_iam_augstrong_240.toml`): strong augmentation, 240 epochs, AdamW lr 1e-3 with steps at 50% and 75%, batch 16, float32, deterministic CTC on CPU; **except** the backbone learns at 0.1 × lr (1e-4), a standard choice for pretrained layers, stated here |
+| Runs | EXP-B2-S1..S3 after B3 finishes; pilot EXP-B2-P1 first (speed and memory on the GPU; 240 epochs may be long) |
+| Later ablations (validation only) | ImageNet normalisation off; width stride 16 (the earlier design) |
+| Checks done (2026-12-16) | 19 unit tests (output length formula exact for both strides at widths 32–1,600, padding never reaches valid frames, parameter groups, model dispatch). CPU smoke run with random weights: 2 epochs on 16 lines, resume to epoch 3, all run files written |
+| Weights (downloaded 2026-12-16, researcher approved) | `https://download.pytorch.org/models/convnext_tiny-983f1562.pth` (torchvision `IMAGENET1K_V1`, ImageNet-1k top-1 82.52%), 114,419,221 bytes, SHA-256 `983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d` (prefix matches torchvision's filename check), stored in the torch hub cache `C:\Users\Yash Srivastava\.cache\torch\hub\checkpoints\`. Licence: BSD-3-Clause per torchvision (not re-read on the download page). All 147 backbone tensors of the built B2 model are identical to the file, including the stride-(2, 1) downsample convolution |
+
+## EXP-B4: TrOCR-base, stage-1 weights, fine-tuned (planned 2026-12-16, before running)
+| Item | Setting |
+|---|---|
+| Question | Transformer encoder-decoder with large-scale pretraining (the brief's TrOCR); a separate "pretrained" track, not compared as if trained from scratch |
+| Weights | `microsoft/trocr-base-stage1`, revision `59270604…`, `model.safetensors` SHA-256 `881612ed…62f9` (re-downloaded 2026-12-16, identical to EXT-DL1). `pytorch_model.bin` not downloaded (pickle format). 384.9 M parameters. **Licence: the model card states none**; not redistributed; check the original repository's licence before any release of derived weights |
+| Loading checks | Only the vision pooler (unused by the encoder-decoder) is missing from the checkpoint; one fairseq buffer is unused. The decoder's sinusoidal position table is left empty by transformers' meta-device loading; our loader rebuilds it and refuses to run if any tensor is still empty |
+| Code | `src/rxpipeline/htr/trocr.py` (train, resume, evaluate with the test guard), config `configs/htr/b4_iam_trocr_base_stage1.toml` |
+| Input and labels | Original-resolution IAM line PNG → RGB → the model's processor (384×384, mean/std 0.5); our XML labels, tokenised by TrOCR's RoBERTa tokenizer, which round-trips all 7,458 train and validation labels exactly (tested), ≤ 128 tokens |
+| **Our choices (the paper's fine-tuning recipe has not been read)** | Adafactor (no momentum, factored second moments) instead of Adam, because AdamW state for 385 M parameters does not fit in 8 GB; lr 5e-5, 1 warm-up epoch then cosine to 0; 20 epochs; effective batch 32 (8 × 4 accumulation); bf16; gradient checkpointing; gradient clipping 1.0; B1's strong-augmentation families and ranges re-implemented on PIL images; greedy decoding (num_beams 1), the same decoding class as the CTC models |
+| Leakage check still open | Whether TrOCR's stage-1 pretraining data include IAM test text or images (EXT-DL1) must be checked against the paper before B4 is reported |
+| Runs | EXP-B4-S1..S3 after B2; pilot EXP-B4-P1 first (memory: if 8 lines per micro-batch do not fit, 4 × 8 accumulation, same effective batch) |
+| Checks done (2026-12-16) | 4 unit tests (augmentation seeded, label padding, schedule, tokenizer round trip). CPU smoke run: 8 lines, 2 optimiser steps, stop, resume, validation generation and predictions file all work |
+
+### EXP-B4 leakage check (2026-12-16; TrOCR paper HTML v5 and unilm/trocr README, read by a delegated reader)
+Sources: https://arxiv.org/html/2109.10282, https://github.com/microsoft/unilm/blob/master/trocr/README.md, https://github.com/microsoft/unilm/blob/master/LICENSE.
+- **Stage 1** (the weights we use): 684 M **printed** text lines cropped from about 2 M public, digital-born PDF pages rendered to images. No handwriting. Stage-2 models are initialised from it.
+- **Stage 2** (not used by us): handwritten 17.9 M lines (IIIT-HWS plus synthetic lines in 5,427 handwriting fonts with Wikipedia text); printed receipts; scene text.
+- **IAM in pre-training:** not stated either way; no deduplication against IAM test is mentioned. IAM appears only as a benchmark.
+- **Assessment.** IAM **images** cannot be in stage 1 (handwritten scans vs rendered printed PDFs). IAM **text** comes from the LOB corpus of published 1961 British English; passages from those sources could occur in web PDFs, which would give the decoder prior knowledge of some test sentences (language, not handwriting). This risk is **low but cannot be excluded** and is stated as a limitation of B4. Using stage 1 avoids stage 2's synthetic handwriting entirely, so B4 is **not** a reproduction of the paper's 3.42%: that model had 17.9 M extra handwritten lines.
+- **Comparability:** the paper fine-tunes on 6,161 train / 966 validation lines (ours: 6,482 / 976 Aachen) and tests on the same 2,915 lines; decoding uses beam 10; no external language model.
+- **Licence:** unilm repository MIT (covers "the Software"; weights not mentioned). The HuggingFace card states none. Paper: CC BY-NC-SA 4.0.
+
+### EXP-B4 amendment A1 (2026-12-16, before any run): follow the authors' fine-tuning recipe where 8 GB allows
+The README's IAM command replaces the choices made before it was read:
+
+| Setting | Before (unread recipe) | **A1 (authors where feasible)** | Authors (README) |
+|---|---|---|---|
+| Optimiser | Adafactor | Adafactor (Adam state does not fit) | Adam |
+| Learning rate, schedule | 5e-5, cosine | **2e-5, inverse square root, 500 warm-up updates from 1e-8** | same |
+| Weight decay | 0 | **1e-4** | 1e-4 |
+| Effective batch | 32 | **64** (8 × 8 accumulation) | 8 per GPU × 8 GPUs |
+| Epochs | 20 | **cap 40, early stop after 10 epochs without improvement** (cap confirmed after the pilot) | up to 300, patience 20 |
+| Augmentation | B1's families | **paper's: one of original, rotation ±10°, Gaussian blur, dilation, erosion, downscaling, underlining, equal chance** (blur, downscale and underline strengths not given: ours in the config) | "DA2" |
+| Precision | bf16 | bf16 | fp16 |
+| Decoding | greedy | **greedy as primary result** (same class as the CTC models); **beam 10 also reported** on the final configuration | beam 10 |
+
+Code: `augment_trocr`, inverse-square-root schedule, patience and `--num_beams` added to `rxpipeline/htr/trocr.py`; 3 new tests (7 in all for B4). CPU smoke run with A1 settings: 2 steps, resume, validation all work.
