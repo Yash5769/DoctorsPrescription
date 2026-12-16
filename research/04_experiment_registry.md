@@ -663,3 +663,8 @@ All three seeds' recomputed test outputs decoded exactly to their saved EXP-B1-L
 | **Final B1 system: ensemble + character LM** | **4.53 (3.79-5.33)** | **15.97** | **38.04** | **84.64** |
 
 Paired writer bootstrap: singles to ensemble -0.77 points (p < 0.0001, 152/161 writers better); ensemble to + LM -0.56 (p < 0.0001, 113/161); singles to final -1.33 (-1.53 to -1.14, p < 0.0001, 157/161). The final system is below the Stage 4 benchmark (4.62%, set from published CNN-BiLSTM-CTC results). Caveat for the paper: that benchmark is greedy, no-LM; the fair comparison for an LM system is with published LM results.
+
+## B3-GATE1: seed-1 checkpoint rule (researcher decision, 2026-12-16 23:10, before seed 1 finished)
+Seeds 2 and 3 cost about 28 of the remaining 37 hours. Rule, applied automatically by `run_b3.py` when seed 1 ends: **seeds 2 and 3 run only if seed 1's best validation CER (EMA model, best checkpoint) is below 3.60%**, i.e. at least 0.11 points below the best B1 single seed (3.71%) and 0.15 below the B1 mean (3.75%). The outcome is written to `runs/EXP-B3-S1/gate_B3-GATE1.txt`.
+- If it passes: ARCH-SEL as registered (3 seeds, ensemble + LM, compare full systems).
+- If it fails: B1 is kept as the Phase 2 model. B3 is reported with one seed: its greedy single-model validation and one test evaluation, compared with B1's single seeds (not with B1's ensemble), stated as a one-seed result. The seed-1 validation output still goes through the confidence analysis.
