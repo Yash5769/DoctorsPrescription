@@ -1,0 +1,113 @@
+{
+ "rows": {
+  "ProductMaster": 72784,
+  "BrandMaster": 94587,
+  "GenericMaster": 10429,
+  "SubstanceMaster": 3298,
+  "SupplierMaster": 8243,
+  "DrugFormMaster": 427
+ },
+ "distinct_product_names": 72784,
+ "distinct_substance_names": 3298,
+ "brand_rows_by_licence_status": {
+  "UNKNOWN": 94587
+ },
+ "brand_rows_updated_year": {
+  "": 6,
+  "2024": 76227,
+  "2025": 12675,
+  "2026": 5679
+ },
+ "bangladesh_brands_also_indian_products": {
+  "bd_brands": 13622,
+  "in_indian_products": 1428
+ },
+ "bangladesh_generic_components_also_indian_substances": {
+  "bd_components": 1492,
+  "in_indian_substances": 922
+ },
+ "rxhandbd_train_labels": {
+  "distinct_labels": 1277,
+  "are_indian_products": 120,
+  "are_indian_substances": 23,
+  "are_either": 135,
+  "examples_products": [
+   "a-flux",
+   "ace",
+   "acemox",
+   "aeropen",
+   "afix",
+   "albutein",
+   "alcef",
+   "alcet",
+   "amikacin",
+   "amitip",
+   "anset",
+   "arlin",
+   "bactrocin",
+   "betaloc",
+   "cefaclav",
+   "cefazid",
+   "cefim",
+   "cefixime",
+   "ceftron",
+   "cildip",
+   "ciprox",
+   "clacef",
+   "clexane",
+   "clopid",
+   "colistin"
+  ],
+  "examples_substances": [
+   "amikacin",
+   "blood",
+   "calamine",
+   "cefixime",
+   "ceftazidime",
+   "ceftriaxone",
+   "cefuroxime",
+   "clindamycin",
+   "colistin",
+   "entecavir",
+   "fexofenadine",
+   "ibuprofen",
+   "imipenem",
+   "ketorolac",
+   "levofloxacin",
+   "levothyroxine",
+   "meropenem",
+   "metronidazole",
+   "montelukast",
+   "omeprazole",
+   "protein",
+   "retinol",
+   "vancomycin"
+  ]
+ },
+ "doctor_bd_train_labels": {
+  "distinct_labels": 78,
+  "are_indian_products": 15,
+  "are_indian_substances": 1,
+  "are_either": 16,
+  "examples_products": [
+   "ace",
+   "az",
+   "bacmax",
+   "canazole",
+   "candinil",
+   "conaz",
+   "dinafex",
+   "esonix",
+   "fenadin",
+   "fexo",
+   "fexofast",
+   "ketocon",
+   "metro",
+   "montair",
+   "rivotril"
+  ],
+  "examples_substances": [
+   "baclofen"
+  ]
+ }
+}

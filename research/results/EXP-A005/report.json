@@ -1,0 +1,134 @@
+{
+  "label_rows": 5578,
+  "image_files": 5578,
+  "images_without_label": [],
+  "labels_without_image": [],
+  "width": {
+    "min": 512,
+    "p5": 512,
+    "median": 512.0,
+    "p95": 512,
+    "max": 512
+  },
+  "height": {
+    "min": 512,
+    "p5": 512,
+    "median": 512.0,
+    "p95": 512,
+    "max": 512
+  },
+  "aspect_w_over_h": {
+    "min": 1.0,
+    "p5": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0
+  },
+  "square_images": 5578,
+  "modes": {
+    "RGB": 5578
+  },
+  "ctc_infeasible_at_h64_stride8": {
+    "raw_images": 1027,
+    "square_128_copy": 1027,
+    "frames_for_square_image": 8
+  },
+  "split_membership": {
+    "train": 4463,
+    "test": 1115
+  },
+  "labels_equal_to_old_copy": 5578,
+  "labels_differing_from_old_copy": {
+    "count": 0,
+    "examples": []
+  },
+  "exact_duplicates": {
+    "groups": 0,
+    "images": 0,
+    "groups_across_train_test": 0,
+    "groups_with_different_labels": 0,
+    "examples_across": [],
+    "examples_conflicting": []
+  },
+  "near_duplicates_test_vs_train_dhash_le2": {
+    "pairs": 3,
+    "test_images_involved": 2,
+    "pairs_with_different_labels": 0,
+    "examples": [
+      [
+        "P0640.jpg",
+        "P1187.jpg",
+        "Dexter",
+        "Dexter"
+      ],
+      [
+        "P0640.jpg",
+        "P1381.jpg",
+        "Dexter",
+        "Dexter"
+      ],
+      [
+        "P0998.jpg",
+        "P1554.jpg",
+        "Neuroxen",
+        "Neuroxen"
+      ]
+    ]
+  },
+  "vocabulary": {
+    "distinct_labels": 1787,
+    "singletons": 1147,
+    "test_labels_unseen_in_train": 557,
+    "test_labels_unseen_casefold": 438,
+    "chars_per_label": {
+      "min": 2,
+      "p5": 4,
+      "median": 7.0,
+      "p95": 11,
+      "max": 18
+    },
+    "labels_with_space": 713,
+    "most_common": [
+      [
+        "Tablet",
+        146
+      ],
+      [
+        "Napa",
+        114
+      ],
+      [
+        "Dexter",
+        100
+      ],
+      [
+        "Omeprazole",
+        87
+      ],
+      [
+        "Injection",
+        78
+      ],
+      [
+        "Algin",
+        69
+      ],
+      [
+        "Neuro-B",
+        68
+      ],
+      [
+        "Diet",
+        59
+      ],
+      [
+        "Nexe",
+        54
+      ],
+      [
+        "Ceftriaxone",
+        52
+      ]
+    ]
+  }
+}

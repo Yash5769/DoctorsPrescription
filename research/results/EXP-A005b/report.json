@@ -1,0 +1,24 @@
+{
+  "images": 5578,
+  "grey_levels_per_image": {
+    "min": 251,
+    "p5": 256,
+    "median": 256.0,
+    "p95": 256,
+    "max": 256
+  },
+  "images_with_at_most_16_levels": 0,
+  "no_ink_found": 0,
+  "ink_box_aspect_w_over_h": {
+    "min": 0.06,
+    "p5": 0.802,
+    "median": 1.318,
+    "p95": 2.026,
+    "max": 3.625
+  },
+  "ctc_infeasible_h64_stride8": {
+    "full_square": 1027,
+    "cropped_to_ink": 644,
+    "labels": 5578
+  }
+}

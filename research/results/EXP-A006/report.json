@@ -1,0 +1,362 @@
+{
+ "lexicon": {
+  "rows": 21361,
+  "distinct_brands": 13622,
+  "distinct_generics": 1507,
+  "generic_components": 1492,
+  "dosage_forms": 111,
+  "distinct_manufacturers": 226,
+  "brands_with_several_generics": 273
+ },
+ "rxhandbd_train": {
+  "labels": 4463,
+  "distinct": 1456,
+  "exact": 2676,
+  "exact_share": 0.5996,
+  "exact_distinct": 573,
+  "all_words": 3017,
+  "all_words_share": 0.676,
+  "uncovered_most_common": [
+   [
+    "Dexter",
+    62
+   ],
+   [
+    "Diet",
+    59
+   ],
+   [
+    "diet",
+    35
+   ],
+   [
+    "tab",
+    31
+   ],
+   [
+    "Fenix-V",
+    18
+   ],
+   [
+    "supp",
+    18
+   ],
+   [
+    "m-lucas 10",
+    17
+   ],
+   [
+    "Devixil",
+    16
+   ],
+   [
+    "Don A",
+    16
+   ],
+   [
+    "Dexter 60",
+    13
+   ],
+   [
+    "Eslilex",
+    13
+   ],
+   [
+    "lactomore",
+    13
+   ],
+   [
+    "alafix",
+    12
+   ],
+   [
+    "Calboral D",
+    12
+   ],
+   [
+    "Calboral Dx",
+    12
+   ],
+   [
+    "high",
+    11
+   ],
+   [
+    "Biscor",
+    10
+   ],
+   [
+    "Diabetic",
+    10
+   ],
+   [
+    "CBC",
+    9
+   ],
+   [
+    "monfast",
+    9
+   ],
+   [
+    "Nufw",
+    9
+   ],
+   [
+    "Detfacf",
+    7
+   ],
+   [
+    "Eslilex 5",
+    7
+   ],
+   [
+    "Estes",
+    7
+   ],
+   [
+    "Fexofenadinee",
+    7
+   ]
+  ]
+ },
+ "rxhandbd_test": {
+  "labels": 1115,
+  "distinct": 496,
+  "exact": 659,
+  "exact_share": 0.591,
+  "exact_distinct": 275,
+  "all_words": 732,
+  "all_words_share": 0.6565,
+  "uncovered_most_common": [
+   [
+    "Dexter",
+    38
+   ],
+   [
+    "Calboral",
+    22
+   ],
+   [
+    "Vonocab",
+    15
+   ],
+   [
+    "Dexnaaf",
+    10
+   ],
+   [
+    "Seko",
+    8
+   ],
+   [
+    "Apeelo",
+    7
+   ],
+   [
+    "m-lucas 10",
+    7
+   ],
+   [
+    "Zo.mups 20",
+    7
+   ],
+   [
+    "calboral",
+    6
+   ],
+   [
+    "DON A",
+    5
+   ],
+   [
+    "Itokine",
+    5
+   ],
+   [
+    "Nexpro",
+    5
+   ],
+   [
+    "Prestel",
+    5
+   ],
+   [
+    "arth",
+    4
+   ],
+   [
+    "Coragen-D",
+    4
+   ],
+   [
+    "Coralcal",
+    4
+   ],
+   [
+    "geolan",
+    4
+   ],
+   [
+    "Indo",
+    4
+   ],
+   [
+    "Kinate",
+    4
+   ],
+   [
+    "Lecor",
+    4
+   ],
+   [
+    "Trilock 10",
+    4
+   ],
+   [
+    "Bilau",
+    3
+   ],
+   [
+    "Ezytake",
+    3
+   ],
+   [
+    "mig",
+    3
+   ],
+   [
+    "Nervion",
+    3
+   ]
+  ]
+ },
+ "rxhandbd_test_unseen_in_train": {
+  "labels": 431,
+  "distinct": 273,
+  "exact": 186,
+  "exact_share": 0.4316,
+  "exact_distinct": 107,
+  "all_words": 225,
+  "all_words_share": 0.522,
+  "uncovered_most_common": [
+   [
+    "Seko",
+    8
+   ],
+   [
+    "Apeelo",
+    7
+   ],
+   [
+    "Zo.mups 20",
+    7
+   ],
+   [
+    "Prestel",
+    5
+   ],
+   [
+    "Coragen-D",
+    4
+   ],
+   [
+    "Coralcal",
+    4
+   ],
+   [
+    "geolan",
+    4
+   ],
+   [
+    "Trilock 10",
+    4
+   ],
+   [
+    "Bilau",
+    3
+   ],
+   [
+    "Ezytake",
+    3
+   ],
+   [
+    "Radifil",
+    3
+   ],
+   [
+    "TRD Coutine",
+    3
+   ],
+   [
+    "Adovas",
+    2
+   ],
+   [
+    "Cidex",
+    2
+   ],
+   [
+    "Coralgue D",
+    2
+   ],
+   [
+    "Estes 300",
+    2
+   ],
+   [
+    "Feup",
+    2
+   ],
+   [
+    "Gavinaaf",
+    2
+   ],
+   [
+    "Limtab",
+    2
+   ],
+   [
+    "methomol",
+    2
+   ],
+   [
+    "Nexemig",
+    2
+   ],
+   [
+    "prolix",
+    2
+   ],
+   [
+    "Termitan",
+    2
+   ],
+   [
+    "TRD Couture",
+    2
+   ],
+   [
+    "??r??",
+    2
+   ]
+  ]
+ },
+ "doctor_bd": {
+  "labels": 4680,
+  "distinct": 78,
+  "exact": 4680,
+  "exact_share": 1.0,
+  "exact_distinct": 78,
+  "all_words": 4680,
+  "all_words_share": 1.0,
+  "uncovered_most_common": []
+ },
+ "doctor_bd_brand_generic_pairs": {
+  "pairs": 78,
+  "brand_in_lexicon": 78,
+  "generic_agrees": 78,
+  "brand_missing": [],
+  "generic_disagrees": []
+ },
+ "doctor_bd_distinct_names": 78
+}

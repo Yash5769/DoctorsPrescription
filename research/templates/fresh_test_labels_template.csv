@@ -1,0 +1,1 @@
+crop_id,doctor_code,sheet_code,capture,box_x0,box_y0,box_x1,box_y1,scripted_text,annotator1_text,annotator2_text,adjudicated_text,intended_brand,intended_generic,changed_from_script,legibility,in_training_labels,in_lexicon,lookalike_group,notes

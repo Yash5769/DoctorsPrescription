@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prescription handwriting collection: field materials</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #111; max-width: 180mm; margin: 0 auto; }
+  h1 { font-size: 16pt; margin: 0 0 4mm; }
+  h2 { font-size: 13pt; margin: 6mm 0 2mm; }
+  .page { page-break-after: always; padding-top: 2mm; }
+  .page:last-child { page-break-after: auto; }
+  .muted { color: #555; font-size: 9.5pt; }
+  .field { display: inline-block; border-bottom: 1px solid #000; min-width: 55mm; height: 5mm; }
+  .wide { min-width: 120mm; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border: 1px solid #444; padding: 1.5mm 2mm; vertical-align: top; }
+  .lines td { height: 11mm; }
+  .lines td.num { width: 8mm; text-align: center; color: #555; }
+  .code { font-family: Consolas, monospace; font-size: 13pt; border: 2px solid #000; padding: 1mm 3mm; }
+  .tick { display: inline-block; width: 4.5mm; height: 4.5mm; border: 1px solid #000; margin-right: 2mm; vertical-align: -1mm; }
+  .screen-note { background: #fff6d6; border: 1px solid #e0c060; padding: 3mm; margin: 4mm 0; }
+  @media print { .screen-note { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="screen-note">
+  This file prints as separate A4 pages: researcher instructions, participant information, consent form, writing sheet
+  and session log. Print the information sheet and consent form once per doctor, the writing sheet five times per
+  training or validation doctor, and the session log once. Test-group writing sheets are generated later.
+</div>
+
+<div class="page">
+  <h1>Researcher instructions</h1>
+  <p>Protocol: <code>research/10_fresh_test_collection_protocol.md</code>. Allocation:
+  <code>research/collection/doctor_allocation.csv</code> (drawn once with seed 20261216, never redrawn).</p>
+  <h2>For every doctor</h2>
+  <ol>
+    <li>Give the next unused doctor code in order (D001, D002, ...). Do not skip or choose codes. Look up the code's
+        group (train, val or test) in the allocation file.</li>
+    <li>Hand over the information sheet; answer questions; collect the signed consent form. Write the code on the
+        consent form only in the box provided. Keep consent forms in a separate folder from the writing sheets.</li>
+    <li>Record the real name and code in your offline key list only (not on any computer file in the project).</li>
+    <li><b>Train or val code:</b> give 5 writing sheets. Write the sheet codes yourself before handing them over:
+        <span class="code">D001-S01</span> to <span class="code">D001-S05</span>. Ask the doctor to write at normal
+        prescribing speed with their usual pen. Note start and end time on the session log.</li>
+    <li><b>Test code:</b> consent now, but the doctor writes later. Test scripts are generated only after training
+        and validation sheets are labelled; arrange a second visit.</li>
+    <li>Check each sheet for any name, signature, registration number, phone number or patient detail. Cover any you
+        find with opaque tape before scanning.</li>
+  </ol>
+  <h2>Scanning</h2>
+  <ul>
+    <li>Flatbed scan: 300 dpi, greyscale, PNG or TIFF, file name = sheet code (for example <code>D001-S01.png</code>).</li>
+    <li>Then one phone photo of the same sheet, flat, in daylight, file name with suffix <code>_phone</code>.</li>
+    <li>Do not crop or resize the scans; cropping keeps each word's real shape and is done later with recorded boxes.</li>
+  </ul>
+</div>
+
+<div class="page">
+  <h1>Participant information sheet</h1>
+  <p class="muted">Study: Reading handwritten prescriptions with machine learning, and knowing when not to read them.
+  Researcher: Yash Srivastava (yashsri4321@gmail.com).</p>
+  <h2>What is this study about?</h2>
+  <p>We are building a computer system that reads medicine names on handwritten prescriptions and says "unclear"
+  when it cannot read a word reliably, so that it never silently turns one medicine into another. To teach and test it,
+  we need samples of how doctors write medicine names in everyday practice.</p>
+  <h2>What will I be asked to do?</h2>
+  <p>On five short sheets, write the medicines you prescribe most often, one per line, exactly as you would write them
+  on a prescription: brand or generic name, strength, form and how often to take it. This takes about 15 to 20 minutes.
+  Some doctors are asked to come back once to copy a short prepared list instead; the researcher will tell you if this
+  applies to you.</p>
+  <h2>What will not be collected?</h2>
+  <p>No patient information of any kind. Please do not write your name, signature, registration number or any
+  patient detail on the sheets. Your sheets are labelled with a code such as D014, and only the researcher keeps the
+  list linking codes to names, on paper, separately from the data.</p>
+  <h2>How will the sheets be used?</h2>
+  <p>The sheets are scanned and each written word is cut out and transcribed. The images are used for research only,
+  are not sold, and are not used commercially. Results are published as numbers (for example, how often names were
+  read correctly); no sheet image that could identify you is published.</p>
+  <h2>Can I withdraw?</h2>
+  <p>Yes. Taking part is voluntary. You can stop at any time during the session, and you can ask the researcher to
+  delete your sheets until the date the test data are frozen, without giving a reason.</p>
+  <h2>Ethics approval</h2>
+  <p>Ethics committee: <span class="field wide"></span></p>
+  <p>Approval reference and date: <span class="field wide"></span></p>
+</div>
+
+<div class="page">
+  <h1>Consent form</h1>
+  <p>Doctor code (filled in by the researcher): <span class="code">D___</span></p>
+  <p><span class="tick"></span>I have read the information sheet and had the chance to ask questions.</p>
+  <p><span class="tick"></span>I understand that taking part is voluntary and that I may withdraw as described.</p>
+  <p><span class="tick"></span>I agree that my handwriting samples may be scanned, transcribed and used for
+  non-commercial research, and that results may be published without identifying me.</p>
+  <p><span class="tick"></span>I will not write any patient information, my name, signature or registration number on
+  the writing sheets.</p>
+  <p><span class="tick"></span>I agree to take part in this study.</p>
+  <table style="margin-top:8mm">
+    <tr><td style="width:45mm">Name of doctor</td><td></td></tr>
+    <tr><td>Signature</td><td style="height:14mm"></td></tr>
+    <tr><td>Date</td><td></td></tr>
+    <tr><td>Name of researcher</td><td></td></tr>
+    <tr><td>Researcher signature</td><td style="height:14mm"></td></tr>
+  </table>
+  <p class="muted">Keep this form separately from the writing sheets.</p>
+</div>
+
+<div class="page">
+  <p>Sheet code: <span class="code">D___-S__</span> &nbsp; <span class="muted">(written by the researcher)</span></p>
+  <p><b>Please write one medicine per line, exactly as you would on a prescription, at your normal speed.</b>
+  Brand or generic name, strength, form and frequency, for example as you usually abbreviate them. Do not write any
+  name, signature, registration number or patient detail.</p>
+  <table class="lines">
+    <tr><td class="num">1</td><td></td></tr><tr><td class="num">2</td><td></td></tr>
+    <tr><td class="num">3</td><td></td></tr><tr><td class="num">4</td><td></td></tr>
+    <tr><td class="num">5</td><td></td></tr><tr><td class="num">6</td><td></td></tr>
+    <tr><td class="num">7</td><td></td></tr><tr><td class="num">8</td><td></td></tr>
+    <tr><td class="num">9</td><td></td></tr><tr><td class="num">10</td><td></td></tr>
+    <tr><td class="num">11</td><td></td></tr><tr><td class="num">12</td><td></td></tr>
+    <tr><td class="num">13</td><td></td></tr><tr><td class="num">14</td><td></td></tr>
+    <tr><td class="num">15</td><td></td></tr><tr><td class="num">16</td><td></td></tr>
+    <tr><td class="num">17</td><td></td></tr><tr><td class="num">18</td><td></td></tr>
+  </table>
+</div>
+
+<div class="page">
+  <h1>Session log</h1>
+  <p class="muted">One row per doctor. No names here: codes only.</p>
+  <table>
+    <tr><th>Doctor code</th><th>Group</th><th>Date</th><th>Consent filed</th><th>Sheets written</th>
+        <th>Start / end time</th><th>Scanned</th><th>Phone photos</th><th>Identifiers covered</th><th>Notes</th></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td style="height:9mm"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+</div>
+
+</body>
+</html>
