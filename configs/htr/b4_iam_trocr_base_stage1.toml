@@ -1,0 +1,41 @@
+# B4 (ARCH1): TrOCR-base, pre-trained stage-1 weights, fine-tuned on IAM lines, Aachen split.
+# Pretrained track: reported separately from models trained from scratch. Plan: research/04_experiment_registry.md,
+# EXP-B4 and its amendment A1 (settings follow the authors' IAM fine-tuning command in the unilm/trocr README where
+# an 8 GB GPU allows).
+[data]
+iam_root = "data/raw/iam"
+splits_dir = "research/splits"
+train_ids = "iam_aachen_train_lines.txt"
+val_ids = "iam_aachen_validation_lines.txt"
+test_ids = "iam_aachen_test_lines.txt"   # read only by `trocr evaluate --split test --confirm_final`
+label_source = "xml"
+subset_n = 0
+
+[model]
+model_dir = "C:/Users/Yash Srivastava/external/trocr-base-stage1"   # revision 59270604..., safetensors SHA-256 881612ed...
+gradient_checkpointing = true
+max_target_tokens = 128
+max_new_tokens = 128
+
+[train]
+seed = 1
+epochs = 40              # cap (authors: up to 300 with patience 20); confirmed after the pilot timing
+patience = 10            # early stop after 10 epochs without validation improvement (authors: 20)
+batch_size = 64          # effective batch (authors: 8 per GPU x 8 GPUs); here 8 x 8 accumulation
+micro_batch = 8
+eval_batch_size = 16
+lr = 2e-5                # authors
+scheduler = "inverse_sqrt"   # authors (fairseq), linear warm-up from 1e-8
+warmup_updates = 500     # authors
+weight_decay = 1e-4      # authors
+grad_clip = 1.0
+amp = true               # bf16 autocast (authors: fp16)
+augment = true
+eval_every = 1
+
+[augment]                # TrOCR paper: one of {original, rotation, blur, dilation, erosion, downscale, underline}
+kind = "trocr"
+rotate_deg = 10.0        # paper: -10 to 10 degrees
+blur_radius = [0.5, 1.5] # not given in the paper: ours
+downscale = [0.5, 0.8]   # not given in the paper: ours
+underline_width = 2      # not given in the paper: ours

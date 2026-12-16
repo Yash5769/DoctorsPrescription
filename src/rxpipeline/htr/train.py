@@ -117,6 +117,15 @@ def build_data(cfg, device_is_cuda):
 
 def build_model(cfg, vocab_size):
     m = cfg["model"]
+    if m.get("type", "b1") == "b2_convnext":
+        from rxpipeline.htr.model_convnext import B2Config, B2Recognizer
+        return B2Recognizer(B2Config(
+            vocab_size=vocab_size, pretrained=m["pretrained"], width_stride=m["width_stride"],
+            normalise=m["normalise"], lstm_hidden=m["lstm_hidden"], lstm_layers=m["lstm_layers"],
+            dropout=m["dropout"], shortcut=m["shortcut_weight"] > 0,
+        ))
+    if m.get("type", "b1") != "b1":
+        raise SystemExit(f"unknown model type '{m['type']}'")
     return B1Recognizer(B1Config(
         vocab_size=vocab_size, stem_channels=m["stem_channels"],
         stages=tuple(tuple(s) for s in m["stages"]), lstm_hidden=m["lstm_hidden"],
@@ -220,7 +229,13 @@ def main():
                               generator=g, num_workers=0, drop_last=False)
     val_loader = DataLoader(val_ds, batch_size=t["eval_batch_size"], shuffle=False, collate_fn=collate, num_workers=0)
 
-    opt = torch.optim.AdamW(model.parameters(), lr=t["lr"], weight_decay=t["weight_decay"])
+    mult = cfg["model"].get("backbone_lr_mult", 1.0)
+    if hasattr(model, "backbone_parameters") and mult != 1.0:   # B2: pretrained backbone learns more slowly
+        params = [{"params": list(model.backbone_parameters()), "lr": t["lr"] * mult},
+                  {"params": model.head_parameters(), "lr": t["lr"]}]
+    else:
+        params = model.parameters()
+    opt = torch.optim.AdamW(params, lr=t["lr"], weight_decay=t["weight_decay"])
     sched, sched_unit = make_scheduler(opt, t, len(train_loader))
     ctc = torch.nn.CTCLoss(blank=vocab.blank_idx, zero_infinity=True)
     aug_cfg = AugmentConfig(**{k: (tuple(v) if isinstance(v, list) else v) for k, v in cfg.get("augment", {}).items()})
@@ -284,8 +299,10 @@ def main():
         train_time = time.time() - ep_start
 
         rec = {"epoch": epoch, "train_loss": loss_sum / n_batches, "train_ctc_main": main_sum / n_batches,
-               "train_ctc_shortcut": short_sum / n_batches, "lr": opt.param_groups[0]["lr"],
+               "train_ctc_shortcut": short_sum / n_batches, "lr": opt.param_groups[-1]["lr"],
                "train_seconds": round(train_time, 2), "lines_per_second": round(lines_seen / train_time, 1)}
+        if len(opt.param_groups) > 1:
+            rec["lr_backbone"] = opt.param_groups[0]["lr"]          # "lr" is the head's (last group)
         metrics = None
         if epoch % t["eval_every"] == 0 or epoch == t["epochs"]:
             metrics, _ = evaluate(model, val_loader, vocab, device, ctc)
