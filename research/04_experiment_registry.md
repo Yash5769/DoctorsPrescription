@@ -577,7 +577,10 @@ Gains 0.16–0.47 CER points in all six seed cases: **adopted** by the pre-set r
 
 **Leakage check:** the LM is trained on IAM Aachen training transcriptions only; only 3 test lines repeat a training sentence exactly (EXP-A003b).
 
-## EXP-B2: ConvNeXt-Tiny backbone + B1 head (planned 2026-12-16, before running)
+## ARCH1 scope change (2026-12-16): B2 and B4 cancelled by the researcher
+The researcher decided not to train B2 (ConvNeXt backbone) or B4 (TrOCR). Neither was ever run on the GPU; their code, configs, tests and the CPU smoke runs stay in the repository, and their pre-registrations below stay as written, marked cancelled. The architecture comparison is now B1 (CNN–BiLSTM–CTC) against B3 (HTR-VT), under the ARCH1 protocol. Downloaded weights (ConvNeXt ImageNet, TrOCR stage 1) are unused.
+
+## EXP-B2: ConvNeXt-Tiny backbone + B1 head (planned 2026-12-16, before running) — CANCELLED 2026-12-16, never run
 | Item | Setting |
 |---|---|
 | Question | Does an ImageNet-pretrained backbone beat B1's small residual CNN trained from scratch, with everything else equal? (The brief's CNN-BiLSTM-CTC with a modern pretrained CNN; controlled backbone comparison) |
@@ -590,7 +593,7 @@ Gains 0.16–0.47 CER points in all six seed cases: **adopted** by the pre-set r
 | Checks done (2026-12-16) | 19 unit tests (output length formula exact for both strides at widths 32–1,600, padding never reaches valid frames, parameter groups, model dispatch). CPU smoke run with random weights: 2 epochs on 16 lines, resume to epoch 3, all run files written |
 | Weights (downloaded 2026-12-16, researcher approved) | `https://download.pytorch.org/models/convnext_tiny-983f1562.pth` (torchvision `IMAGENET1K_V1`, ImageNet-1k top-1 82.52%), 114,419,221 bytes, SHA-256 `983f1562536e84ff750a1576fb08e54de751dbf2e17c0d8a4a13704341fdcd3d` (prefix matches torchvision's filename check), stored in the torch hub cache `C:\Users\Yash Srivastava\.cache\torch\hub\checkpoints\`. Licence: BSD-3-Clause per torchvision (not re-read on the download page). All 147 backbone tensors of the built B2 model are identical to the file, including the stride-(2, 1) downsample convolution |
 
-## EXP-B4: TrOCR-base, stage-1 weights, fine-tuned (planned 2026-12-16, before running)
+## EXP-B4: TrOCR-base, stage-1 weights, fine-tuned (planned 2026-12-16, before running) — CANCELLED 2026-12-16, never run
 | Item | Setting |
 |---|---|
 | Question | Transformer encoder-decoder with large-scale pretraining (the brief's TrOCR); a separate "pretrained" track, not compared as if trained from scratch |
