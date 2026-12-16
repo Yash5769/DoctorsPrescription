@@ -668,3 +668,6 @@ Paired writer bootstrap: singles to ensemble -0.77 points (p < 0.0001, 152/161 w
 Seeds 2 and 3 cost about 28 of the remaining 37 hours. Rule, applied automatically by `run_b3.py` when seed 1 ends: **seeds 2 and 3 run only if seed 1's best validation CER (EMA model, best checkpoint) is below 3.60%**, i.e. at least 0.11 points below the best B1 single seed (3.71%) and 0.15 below the B1 mean (3.75%). The outcome is written to `runs/EXP-B3-S1/gate_B3-GATE1.txt`.
 - If it passes: ARCH-SEL as registered (3 seeds, ensemble + LM, compare full systems).
 - If it fails: B1 is kept as the Phase 2 model. B3 is reported with one seed: its greedy single-model validation and one test evaluation, compared with B1's single seeds (not with B1's ensemble), stated as a one-seed result. The seed-1 validation output still goes through the confidence analysis.
+
+### EXP-B3 amendment A2 applied (2026-12-16 23:13)
+Seed 1 stopped after iteration 44,100 (last.pt at 44,000, best validation CER 3.86% at 44,000) and resumed at 44,001 with 4 persistent loader processes. Loss continuous (13.6-15.3 per 100 iterations before and after). Speed: 0.41 s per iteration, from 0.60-0.62.

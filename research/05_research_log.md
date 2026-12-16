@@ -235,3 +235,4 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - EXP-DEC1-T (test, once): final B1 system (3-seed ensemble + character 6-gram LM) 4.53% CER, 15.97% WER, from 5.86% / 21.15% single-model; -1.33 points, p < 0.0001, 157/161 writers better.
 - `b3_cache_logprobs.py` written and checked on the pilot run (greedy decode of the cache equals its saved predictions; dropping HTR-VT's unused output columns changed no frame).
 - B3-GATE1 added at the researcher's request: seeds 2-3 of B3 run only if seed 1 ends below 3.60% validation CER; otherwise B1 is kept and B3 reported as one seed. Implemented in run_b3.py and dry-run on current metrics (3.88%, would stop).
+- B3 resumed with 4 loader processes at iteration 44,001: 0.41 s/iteration (from 0.60-0.62). Seed 1 expected about 06:00 on 2026-12-17; if B3-GATE1 passes, seeds 2-3 by about 06:00 on 2026-12-18.
