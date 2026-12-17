@@ -239,3 +239,4 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 
 ## 2026-12-17
 - B3 seed 1 stopped at 03:21 (Windows Update restart) at iteration 76,100; resumed at 14:00 from the 76,000 checkpoint. Best validation CER 3.56% (below the B3-GATE1 bar of 3.60%). New estimates: seed 1 about 17:00 on 2026-12-17, seeds 2-3 about 18:00 on 2026-12-18.
+- B3 seed 1 finished: best validation CER 3.52% at iteration 81,000 (B1 single seeds 3.71-3.78%). B3-GATE1 passed; seed 2 started about 16:55. Seeds 2-3 expected about 18:00 on 2026-12-18.

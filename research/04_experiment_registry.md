@@ -674,3 +674,6 @@ Seed 1 stopped after iteration 44,100 (last.pt at 44,000, best validation CER 3.
 
 ### EXP-B3-S1 interruption (2026-12-17)
 Windows Update restarted the computer at 03:21. Seed 1 had stopped at iteration 76,100; last.pt (iteration 76,000, best validation CER 3.56% at 76,000) was intact. Resumed at 14:00 from iteration 76,001 (resume reshuffles data order, as stated in EXP-B3). About 10.5 h of GPU time lost; no results affected.
+
+### EXP-B3-S1 finished (2026-12-17 ~17:00); B3-GATE1 passed
+Best validation CER 3.52% (WER 14.93%, line accuracy 37.8%) at iteration 81,000 of 100,000; no further improvement in the last 19,000 iterations. 53,486,096 parameters; 57,014 s of training (15.8 h, excluding the 10.5 h stop). Gate: 3.52% < 3.60%, so seeds 2 and 3 started automatically. Validation outputs cached and checked (greedy decode equals predictions_val.tsv).
