@@ -236,3 +236,6 @@ Python 3.14.0, torch 2.14.0+cpu, torchvision 0.29.0+cpu, Pillow 12.3.0, numpy 2.
 - `b3_cache_logprobs.py` written and checked on the pilot run (greedy decode of the cache equals its saved predictions; dropping HTR-VT's unused output columns changed no frame).
 - B3-GATE1 added at the researcher's request: seeds 2-3 of B3 run only if seed 1 ends below 3.60% validation CER; otherwise B1 is kept and B3 reported as one seed. Implemented in run_b3.py and dry-run on current metrics (3.88%, would stop).
 - B3 resumed with 4 loader processes at iteration 44,001: 0.41 s/iteration (from 0.60-0.62). Seed 1 expected about 06:00 on 2026-12-17; if B3-GATE1 passes, seeds 2-3 by about 06:00 on 2026-12-18.
+
+## 2026-12-17
+- B3 seed 1 stopped at 03:21 (Windows Update restart) at iteration 76,100; resumed at 14:00 from the 76,000 checkpoint. Best validation CER 3.56% (below the B3-GATE1 bar of 3.60%). New estimates: seed 1 about 17:00 on 2026-12-17, seeds 2-3 about 18:00 on 2026-12-18.

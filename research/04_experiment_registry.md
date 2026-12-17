@@ -671,3 +671,6 @@ Seeds 2 and 3 cost about 28 of the remaining 37 hours. Rule, applied automatical
 
 ### EXP-B3 amendment A2 applied (2026-12-16 23:13)
 Seed 1 stopped after iteration 44,100 (last.pt at 44,000, best validation CER 3.86% at 44,000) and resumed at 44,001 with 4 persistent loader processes. Loss continuous (13.6-15.3 per 100 iterations before and after). Speed: 0.41 s per iteration, from 0.60-0.62.
+
+### EXP-B3-S1 interruption (2026-12-17)
+Windows Update restarted the computer at 03:21. Seed 1 had stopped at iteration 76,100; last.pt (iteration 76,000, best validation CER 3.56% at 76,000) was intact. Resumed at 14:00 from iteration 76,001 (resume reshuffles data order, as stated in EXP-B3). About 10.5 h of GPU time lost; no results affected.
