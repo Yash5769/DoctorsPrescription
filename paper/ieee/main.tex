@@ -421,7 +421,7 @@ Test & 2,915 & 336 & 161\\
 \end{table}
 
 Fig.~\ref{fig:protocol} shows the protocol. Each experiment was registered with its question, settings and decision
-rule before it ran, and each run wrote its configuration, environment, split checksums, per-epoch metrics and
+rule before it ran, in a version-controlled log whose commit history records the order, and each run wrote its configuration, environment, split checksums, per-epoch metrics and
 predictions to a new directory. All choices were made on validation data, with one exception reported in
 Section~\ref{sec:arch}. The test set can be read only through a guarded command. It was read five times, each time after
 the configuration had been fixed: for the CNN baseline (one seed), the final CNN configuration (three seeds), the final
@@ -849,7 +849,9 @@ We repeated both analyses, unchanged, on the three transformer seeds. Word-level
 3.66\% with W-charmin and 4.11\% with W-prod, against 3.29\% for the CNN), so W-charmin becomes its default word score.
 The calibration findings do not carry over. Raw word probabilities are much closer to calibrated (held-out ECE 5.0\%
 against 9.8\% for the CNN), the fitted word temperature is 1.05--1.08 instead of about 2.1, and temperature scaling lowers
-ECE only to 4.5\%; Platt scaling reaches 2.8\%. At line level the CTC probability is underconfident (mean 0.14 against
+ECE only to 4.5\%; Platt scaling reaches 2.8\%. Our adoption rule required a calibrator to at least halve the raw
+ECE, which Platt scaling missed (2.8\% against a bound of 2.5\%), so formally no calibrator was adopted for the
+transformer; we use Platt scaling as the better of the two and name it as such in the test check below. At line level the CTC probability is underconfident (mean 0.14 against
 0.36 lines exact), and it ranks line errors worse than the per-character minimum (AURC 45.6\% against 40.3\%), the
 reverse of the CNN. With Platt-scaled word probabilities the label-free rule gives 4.17\% realised error (range
 2.9--5.6\%) for a 5\% target at 72.9\% coverage, and 1.83\% for a 2\% target.
