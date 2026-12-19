@@ -677,3 +677,14 @@ Windows Update restarted the computer at 03:21. Seed 1 had stopped at iteration 
 
 ### EXP-B3-S1 finished (2026-12-17 ~17:00); B3-GATE1 passed
 Best validation CER 3.52% (WER 14.93%, line accuracy 37.8%) at iteration 81,000 of 100,000; no further improvement in the last 19,000 iterations. 53,486,096 parameters; 57,014 s of training (15.8 h, excluding the 10.5 h stop). Gate: 3.52% < 3.60%, so seeds 2 and 3 started automatically. Validation outputs cached and checked (greedy decode equals predictions_val.tsv).
+
+### ARCH-SEL decision (2026-12-19, validation only, before any B3 test output)
+B3 seeds 2 and 3 finished: best validation CER 3.51% (iteration 83,000) and 3.64% (73,000); seed 1 3.52%. Decoder selection with the EXP-DEC1-FINAL grid (`research/results/EXP-B3-DEC/decoder.json`):
+| Validation (976 lines) | B1 | B3 |
+|---|---|---|
+| Single seeds, greedy | 3.71, 3.78, 3.75 | 3.52, 3.51, 3.64 |
+| 3-seed ensemble, greedy | 3.19 | 3.52 |
+| Ensemble + LM, full-validation fit | 2.90 (alpha 0.1, beta 0.5) | **2.86** (alpha 0.3, beta 2.0) |
+| Held-out writer halves (fit on the other half) | 2.65 / 3.26 | 2.52 / 3.26 |
+
+**Decision by the pre-registered rule: B1 is kept** (B3 better by 0.044 points, under the 0.10 margin). Observations: averaging B3's seeds gave no gain over its best seed (3.52 vs 3.51), while B1's ensemble gained 0.5 points; the LM gave B3 a much larger gain (3.52 to 2.86). B3's chosen beta (2.0) is at the edge of the grid. The B3 test evaluation (EXP-B3-T) follows as registered and does not change this decision.
