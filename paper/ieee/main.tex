@@ -43,7 +43,8 @@ validation writers and checked once on the test writers. For both recognisers, a
 probabilities alone, without labels from the test writers, kept the error among accepted words close to a 5\% target
 (5.45\% and 4.63\%) while accepting 72\% and 67\% of words. The best line-level confidence score and the calibrator that
 worked differed between the two recognisers, on validation and again on test, so a confidence measure validated for
-one model cannot be reused for another. A systematic search of 1,682 records found no prescription reader that reports
+one model cannot be reused for another. For the full systems, posterior-based confidence was weaker, and the
+label-free threshold held for the CNN system but not for the transformer system at a 2\% target. A systematic search of 1,682 records found no prescription reader that reports
 calibration or risk--coverage. Code, configurations and per-run results are public.
 \end{abstract}
 
@@ -942,6 +943,46 @@ wrong words, with 56.8\% of flagged words actually wrong; the transformer flags 
 precision (47.6\%). In a prescription reader, recall is the share of misreadings that reach a human instead of the
 pharmacy, and the flagged share is the human workload.
 
+
+\subsection{Confidence of the full systems}\label{sec:confsys}
+The results above use single models with greedy decoding. The systems we report and carry forward average three seeds and
+decode with the language model, which changes the hypothesis without changing the recogniser's posteriors. We therefore
+repeated the analysis on the full systems, registered before running: each character of the system's output is aligned
+to frames by CTC Viterbi alignment on the averaged posteriors, the word and line scores of
+Eqs.~\eqref{eq:lscores}--\eqref{eq:wscores} are computed on that alignment, and calibrators are fitted on validation and
+checked once on test (Table~\ref{tab:confsys}).
+
+Posterior-based confidence works worse for the full systems. Raw word probabilities are far from calibrated (test ECE
+10.3\% for the CNN system and 22.1\% for the transformer system, which is underconfident), a temperature does not help for
+either, and only Platt scaling brings ECE down (4.6\% and 2.8\%). At the label-free 5\% threshold the CNN system flags
+38.5\% of words with 30.6\% precision, against 28.3\% and 56.8\% for its single models. The reason is visible in the
+outputs: words that the language model corrected keep the low posteriors of the misread characters, so they are flagged
+although they are now right. The registered check holds for the CNN system (5.55\% realised risk for a 5\% target at
+61.5\% coverage, 2.85\% for a 2\% target) and fails for the transformer system at the 2\% target (3.28\% at 4.4\% coverage;
+6.06\% at 47.0\% coverage for the 5\% target). At line level, L-ctc remains the better score for the CNN system, while
+for the transformer system the two scores are now equal (AURC 42.3\% and 42.1\%). Confidence for a system decoded with a
+language model or lexicon therefore needs the decoder's own score, not only the recogniser's posteriors; this applies
+directly to lexicon decoding of drug names.
+
+\begin{table}[t]
+\caption{Confidence of the full systems (ensemble + LM) on test, calibrated on validation, \%}\label{tab:confsys}
+\centering\footnotesize
+\begin{tabular}{lcc}
+\toprule
+ & CNN system & HTR-VT system\\
+\midrule
+Word error before abstention & 15.17 & 14.04\\
+Word ECE: raw / temperature / Platt & 10.3 / 10.8 / 4.6 & 22.1 / 19.8 / 2.8\\
+Label-free 5\% (Platt): risk, coverage & 5.55, 61.5 & 6.06, 47.0\\
+Label-free 2\% (Platt): risk, coverage & 2.85, 44.8 & 3.28, 4.4\\
+Wrong-word detection at 5\%: precision / recall & 30.6 / 77.5 & 21.1 / 79.7\\
+Words flagged at 5\% & 38.5 & 53.0\\
+Line AURC: L-charmin / L-ctc & 43.6 / 41.2 & 42.1 / 42.3\\
+Registered check (risk $\le1.5\times$ target) & holds & fails at 2\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 % =====================================================================================================
 \section{Comparison with published IAM results}\label{sec:sota}
 Table~\ref{tab:sota} lists line-level IAM test results whose values we checked in each paper's own tables, unless marked.
@@ -1046,8 +1087,8 @@ is seven times larger than the CNN and took 11--16 hours per seed. Only two arch
 pretrained on external images or text was trained, and only one dataset was used, so we cannot say whether the
 model-specific confidence behaviour holds for other architectures or scripts. Validation data selected each run's best
 checkpoint and also served the confidence and calibration studies, although fitting and measuring used disjoint writers
-and the test check confirmed the main results. Confidence was studied for single models with greedy decoding, not for the
-ensemble with the language model. Some IAM labels are wrong, and labels were not corrected. Calibration was fitted on 56
+and the test check confirmed the main results. For the full systems, confidence used only the recogniser's posteriors;
+a score that includes the language model was not tested. Some IAM labels are wrong, and labels were not corrected. Calibration was fitted on 56
 writers of general English; drug names, other scripts and other scanners may need their own fit. The literature search
 had one screener, missed most of Semantic Scholar, and could not open several paywalled papers, including the full text
 of~\cite{ayllon2024calibration}. Latency and memory have not yet been measured.
@@ -1069,8 +1110,10 @@ character language model reaches 4.18\% test CER and 14.58\% WER, against 4.53\%
 seven times smaller; the advantage is confined to longer lines. For both recognisers, a word threshold set from
 calibrated probabilities, without labels from the new writers, kept the error among accepted words near a 5\% target on
 the test writers while accepting about 70\% of words. The two recognisers differed in which confidence score ranked line
-errors best and in which calibrator corrected their word probabilities, on validation and again on test. A prescription
-reader built on either has to re-measure its confidence on prescription data before deciding what to leave unread.
+errors best and in which calibrator corrected their word probabilities, on validation and again on test. Once a language
+model changes the output, the recogniser's posteriors become a weaker confidence signal. A prescription reader built on
+either model has to re-measure its confidence, with its own decoder, on prescription data before deciding what to leave
+unread.
 
 \section*{Data and code availability}
 IAM is licensed for non-commercial research and is not redistributed; the line images in Fig.~\ref{fig:qual} are
