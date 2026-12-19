@@ -1,0 +1,515 @@
+{
+  "lines": 2915,
+  "writers": 161,
+  "overall": {
+    "B1": 0.04529871067222204,
+    "B3": 0.04178832715462091
+  },
+  "per_writer": {
+    "B1": {
+      "q10": 0.011111111111111112,
+      "q25": 0.02060133630289532,
+      "q50": 0.03537414965986395,
+      "q75": 0.05699481865284974,
+      "q90": 0.09798994974874371,
+      "max": 0.3211920529801324,
+      "min": 0.0
+    },
+    "B3": {
+      "q10": 0.009972299168975069,
+      "q25": 0.019943019943019943,
+      "q50": 0.03374777975133215,
+      "q75": 0.057356608478802994,
+      "q90": 0.09037900874635568,
+      "max": 0.3741721854304636,
+      "min": 0.0
+    }
+  },
+  "per_writer_share_of_errors_top10pct": {
+    "B1": 0.40611986239362663,
+    "B3": 0.39509322865554464
+  },
+  "length_cuts": [
+    39,
+    45
+  ],
+  "by_length": {
+    "short": {
+      "lines": 956,
+      "B1": 0.04469668900939742,
+      "B3": 0.04924382768028563,
+      "b3_minus_b1": {
+        "delta": 0.004547138670888208,
+        "ci95": [
+          0.0012605687932359722,
+          0.008219086916012246
+        ],
+        "p": 0.006,
+        "writers_better": 39,
+        "writers": 144
+      }
+    },
+    "medium": {
+      "lines": 873,
+      "B1": 0.03941593750862569,
+      "B3": 0.03676612658367606,
+      "b3_minus_b1": {
+        "delta": -0.002649810924949626,
+        "ci95": [
+          -0.005929263881889063,
+          0.00033095361921422155
+        ],
+        "p": 0.0816,
+        "writers_better": 54,
+        "writers": 130
+      }
+    },
+    "long": {
+      "lines": 1086,
+      "B1": 0.04942327607756312,
+      "B3": 0.041084883762454026,
+      "b3_minus_b1": {
+        "delta": -0.008338392315109095,
+        "ci95": [
+          -0.014209591474245116,
+          -0.003472028815982473
+        ],
+        "p": 0.0,
+        "writers_better": 70,
+        "writers": 124
+      }
+    }
+  },
+  "overall_paired": {
+    "delta": -0.0035103835176011284,
+    "ci95": [
+      -0.006928443420378904,
+      -0.0006225851934591932
+    ],
+    "p": 0.0136,
+    "writers_better": 86,
+    "writers": 161
+  },
+  "by_segmentation": {
+    "ok": {
+      "lines": 2338,
+      "B1": 0.037620099676308895,
+      "B3": 0.034999743102296664
+    },
+    "err": {
+      "lines": 577,
+      "B1": 0.07566337518793938,
+      "B3": 0.06863342679507498
+    }
+  },
+  "edits": {
+    "B1": {
+      "substitutions": 3633,
+      "deletions": 1341,
+      "insertions": 549,
+      "top_substitutions": [
+        [
+          "a",
+          "o",
+          125
+        ],
+        [
+          "o",
+          "a",
+          96
+        ],
+        [
+          "u",
+          "n",
+          61
+        ],
+        [
+          "s",
+          "r",
+          60
+        ],
+        [
+          "t",
+          "l",
+          57
+        ],
+        [
+          "r",
+          "s",
+          55
+        ],
+        [
+          "r",
+          "n",
+          51
+        ],
+        [
+          "m",
+          "n",
+          51
+        ],
+        [
+          "n",
+          "m",
+          49
+        ],
+        [
+          "'",
+          "\"",
+          48
+        ],
+        [
+          "a",
+          "e",
+          40
+        ],
+        [
+          "d",
+          "l",
+          39
+        ],
+        [
+          "s",
+          "n",
+          36
+        ],
+        [
+          "o",
+          "e",
+          34
+        ],
+        [
+          "l",
+          "t",
+          34
+        ]
+      ],
+      "top_deletions": [
+        [
+          " ",
+          169
+        ],
+        [
+          "r",
+          112
+        ],
+        [
+          "e",
+          102
+        ],
+        [
+          "s",
+          100
+        ],
+        [
+          "t",
+          67
+        ],
+        [
+          "'",
+          62
+        ],
+        [
+          ".",
+          60
+        ],
+        [
+          "n",
+          58
+        ]
+      ],
+      "top_insertions": [
+        [
+          " ",
+          118
+        ],
+        [
+          "e",
+          45
+        ],
+        [
+          "t",
+          43
+        ],
+        [
+          "r",
+          40
+        ],
+        [
+          "a",
+          32
+        ],
+        [
+          "i",
+          29
+        ],
+        [
+          "s",
+          28
+        ],
+        [
+          "c",
+          28
+        ]
+      ]
+    },
+    "B3": {
+      "substitutions": 3372,
+      "deletions": 933,
+      "insertions": 790,
+      "top_substitutions": [
+        [
+          "a",
+          "o",
+          124
+        ],
+        [
+          "o",
+          "a",
+          93
+        ],
+        [
+          "s",
+          "r",
+          66
+        ],
+        [
+          "r",
+          "n",
+          64
+        ],
+        [
+          "t",
+          "l",
+          55
+        ],
+        [
+          "u",
+          "n",
+          53
+        ],
+        [
+          "\"",
+          "'",
+          52
+        ],
+        [
+          "n",
+          "m",
+          51
+        ],
+        [
+          "m",
+          "n",
+          49
+        ],
+        [
+          "s",
+          "n",
+          40
+        ],
+        [
+          "a",
+          "e",
+          39
+        ],
+        [
+          "e",
+          "o",
+          38
+        ],
+        [
+          "r",
+          "s",
+          37
+        ],
+        [
+          "d",
+          "l",
+          36
+        ],
+        [
+          "S",
+          "s",
+          33
+        ]
+      ],
+      "top_deletions": [
+        [
+          " ",
+          97
+        ],
+        [
+          "r",
+          76
+        ],
+        [
+          "e",
+          72
+        ],
+        [
+          "s",
+          69
+        ],
+        [
+          "t",
+          44
+        ],
+        [
+          "-",
+          43
+        ],
+        [
+          "o",
+          42
+        ],
+        [
+          "n",
+          39
+        ]
+      ],
+      "top_insertions": [
+        [
+          " ",
+          165
+        ],
+        [
+          "e",
+          66
+        ],
+        [
+          "t",
+          51
+        ],
+        [
+          "r",
+          51
+        ],
+        [
+          "s",
+          44
+        ],
+        [
+          "o",
+          43
+        ],
+        [
+          "c",
+          43
+        ],
+        [
+          "a",
+          40
+        ]
+      ]
+    }
+  },
+  "confusion_chars": [
+    " ",
+    "e",
+    "t",
+    "a",
+    "o",
+    "n",
+    "i",
+    "s",
+    "h",
+    "r",
+    "d",
+    "l",
+    "u",
+    "c",
+    "w",
+    "m",
+    "f",
+    "g",
+    "y",
+    "p"
+  ],
+  "confusion_ref_counts": {
+    " ": 19325,
+    "e": 12029,
+    "t": 8617,
+    "a": 7826,
+    "o": 7389,
+    "n": 6573,
+    "i": 6321,
+    "s": 5988,
+    "h": 5804,
+    "r": 5678,
+    "d": 4090,
+    "l": 3972,
+    "u": 2816,
+    "c": 2327,
+    "w": 2262,
+    "m": 2183,
+    "f": 2124,
+    "g": 2026,
+    "y": 1848,
+    "p": 1632
+  },
+  "qualitative": {
+    "b3_correct_b1_wrong": [
+      {
+        "id": "c04-139-01",
+        "ref": "such as a chair and a motor-car. The idea is to see what happens when",
+        "B1": "such as a chair and a motor-ear. The idea is to see what happens when",
+        "B3": "such as a chair and a motor-car. The idea is to see what happens when",
+        "cer_B1": 0.014492753623188406,
+        "cer_B3": 0.0
+      },
+      {
+        "id": "c04-165-01",
+        "ref": "Guest\" programmes because of an electricians'",
+        "B1": "Guest\" programmes because of an electricians",
+        "B3": "Guest\" programmes because of an electricians'",
+        "cer_B1": 0.022222222222222223,
+        "cer_B3": 0.0
+      },
+      {
+        "id": "c04-165-03",
+        "ref": "of an American T V reporter, Eric Sevareid, and",
+        "B1": "of an American TV reporter, Eric Sevareid, and",
+        "B3": "of an American T V reporter, Eric Sevareid, and",
+        "cer_B1": 0.02127659574468085,
+        "cer_B3": 0.0
+      }
+    ],
+    "median": [
+      {
+        "id": "n02-033-01",
+        "ref": "For the time being Beryl was content to let",
+        "B1": "For the time being Boyl was content to let",
+        "B3": "For the time being Bery) was content to let",
+        "cer_B1": 0.046511627906976744,
+        "cer_B3": 0.023255813953488372
+      }
+    ],
+    "worst": [
+      {
+        "id": "p03-033-00",
+        "ref": "\"Bless you! I hope Luke is suitably grateful, darling.\" \"Oh, well,\"",
+        "B1": "(Bas you! I more luke is suirasus Genreful, salive.\" \"Out, wan,\"",
+        "B3": "'Boas you! I' tore like is suitous Gerretry, smarine. \" 'Ot, war, \"",
+        "cer_B1": 0.3582089552238806,
+        "cer_B3": 0.4626865671641791
+      },
+      {
+        "id": "p02-109-00",
+        "ref": "Sentence Database P02-109",
+        "B1": "sto Dtab por-109",
+        "B3": "a to Dth Pon-10s",
+        "cer_B1": 0.56,
+        "cer_B3": 0.64
+      },
+      {
+        "id": "p02-109-01",
+        "ref": "-----------------------------------------------------",
+        "B1": "even ence a a ase",
+        "B3": "wren ence an as",
+        "cer_B1": 1.0,
+        "cer_B3": 1.0
+      }
+    ]
+  }
+}

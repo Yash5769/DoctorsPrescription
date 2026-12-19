@@ -762,3 +762,9 @@ For both models: single seeds greedy (mean, SD), single seeds + LM (decoder sett
 
 ### EXP-CX1: computational cost (after Phase 2 training frees the GPU)
 Parameters, multiply-accumulates per line at the median test line width, peak GPU memory and latency per line at batch 1 and batch 16 (median of 5 timed passes over 500 test lines after warm-up), for single model, 3-seed ensemble, greedy and beam + LM, on the RTX 3070.
+
+### EXP-C003-T result (2026-12-19)
+Pre-registered check holds for both models: with the paper's calibrator, label-free word thresholds on test realise B1 5.45% (5.36-5.52 over seeds) and 2.32% for 5% and 2% targets; B3 (Platt) 4.63% and 1.93%. Test word error before abstention: B1 19.99%, B3 18.83%. Word ECE on test: B1 raw 12.43% -> temperature 0.88%; B3 raw 6.33% -> temperature 5.10%, Platt 2.45%. Line ranking on test repeats the validation reversal: B1 L-ctc best (AURC 45.8 vs L-charmin 47.9), B3 L-charmin best (45.6 vs L-ctc 48.1). Wrong-word detection at the 5% label-free threshold (EXP-AN2): B1 temperature precision 56.8%, recall 80.4%, F1 66.6%; B3 Platt 47.6 / 83.5 / 60.7. Full tables: `research/results/EXP-C003-T/report.md`.
+
+### EXP-AN1 result (2026-12-19)
+Reproduces 4.53% (B1) and 4.18% (B3). B3 is worse than B1 on the shortest third of lines (< 39 characters: 4.92% vs 4.47%, +0.45 points, 95% CI [+0.13, +0.82]) and better on the longest third (>= 45: 4.11% vs 4.94%, -0.83, [-1.42, -0.35]). The worst 10% of writers produce about 40% of all errors for both systems. Lines flagged as segmentation errors by IAM have about twice the CER (B1 7.57%, B3 6.86%). B3 makes fewer deletions (933 vs 1,341) and more insertions (790 vs 549). The overall paired test here gives p = 0.014 (bootstrap implementation in this script); the paper keeps p = 0.017 from EXP-B3-T. Tables: `research/results/EXP-AN1/report.md`.
