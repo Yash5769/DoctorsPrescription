@@ -738,3 +738,6 @@ IAM-trained B3, greedy, val-A (446 images). CER % (word accuracy %):
 
 ### EXP-P1 pilot and launch (2026-12-19)
 First pilot (300 iterations) collapsed because of the new-unit initialisation; fixed and recorded as amendment P-A1 in `research/11_phase2_protocol.md` (also P-A2: from-scratch runs use max lr 1e-3). Second pilot: val-A CER 57.9% at 150 iterations and 33.7% at 300 (word accuracy 15.7%), so the pipeline works; pilot runs discarded. EXP-P1-S1..S3 then EXP-P1s-S1..S3 started by `external/htrvt_patches/run_p1_all.bat` (restart-safe), about 2.8 h per run.
+
+### EXP-P1-S2 interruption (2026-12-19)
+The computer was restarted from the Start menu at 20:51 while EXP-P1-S2 was at iteration 17,600. Training resumed at 21:12 from the iteration-16,000 checkpoint (best validation CER 12.38% at iteration 11,500 kept); 1,600 iterations were repeated. No results affected.
