@@ -688,3 +688,14 @@ B3 seeds 2 and 3 finished: best validation CER 3.51% (iteration 83,000) and 3.64
 | Held-out writer halves (fit on the other half) | 2.65 / 3.26 | 2.52 / 3.26 |
 
 **Decision by the pre-registered rule: B1 is kept** (B3 better by 0.044 points, under the 0.10 margin). Observations: averaging B3's seeds gave no gain over its best seed (3.52 vs 3.51), while B1's ensemble gained 0.5 points; the LM gave B3 a much larger gain (3.52 to 2.86). B3's chosen beta (2.0) is at the edge of the grid. The B3 test evaluation (EXP-B3-T) follows as registered and does not change this decision.
+
+### EXP-B3-T result (2026-12-19) — run once, after the ARCH-SEL decision was recorded
+Full table: `research/results/EXP-B3-T/report.md`. Test lines for HTR-VT were written to `data/processed/htrvt_iam_test` only for this run.
+| IAM Aachen test (2,915 lines) | B1 | B3 |
+|---|---|---|
+| Single seeds, greedy (CER %) | 5.87, 5.88, 5.83 | 5.35, 5.28, 5.40 |
+| 3-seed ensemble, greedy | 5.09 | 5.15 |
+| Ensemble + LM (CER / WER / line acc. %) | 4.53 / 15.97 / 38.0 | **4.18 / 14.58 / 40.3** (95% CI 3.50-4.92) |
+
+Paired writer bootstrap: B1 singles to B3 singles -0.52 points (p = 0.004, 92/161 writers better); B3 singles to ensemble -0.19 (p < 0.0001); B3 ensemble to + LM -0.97 (p < 0.0001); **B1 final system to B3 final system -0.35 (-0.69 to -0.06, p = 0.017, 86/161 writers better)**.
+Interpretation: on test, B3 is better as a single model and as a full system; validation pointed the same way but by less than the pre-set 0.10 margin (2.86 vs 2.90). The pre-registered decision (B1 kept) stands as recorded; any change to it now would be informed by test data and must be reported as such. B3: 53.5M parameters (B1 7.3M), 4-6 ms per line at batch 8 on the RTX 3070.
