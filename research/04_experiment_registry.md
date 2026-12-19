@@ -741,3 +741,24 @@ First pilot (300 iterations) collapsed because of the new-unit initialisation; f
 
 ### EXP-P1-S2 interruption (2026-12-19)
 The computer was restarted from the Start menu at 20:51 while EXP-P1-S2 was at iteration 17,600. Training resumed at 21:12 from the iteration-16,000 checkpoint (best validation CER 12.38% at iteration 11,500 kept); 1,600 iterations were repeated. No results affected.
+
+## Paper analyses, pre-registered 2026-12-19 (before running; no training, no new model choices)
+Purpose: close the reviewer gaps listed in `research/12_paper_audit_phase1.md`. Nothing here changes a model, decoder or calibrator already chosen.
+
+### EXP-C003-T: confidence and calibration on the test set (one read)
+- Inputs: cached per-line log-probabilities of the six final single models (B1 L1-S1..S3, B3 S1..S3) on validation and test (`runs/EXP-DEC-cache`); greedy decoding, as in EXP-C001/C002. Decoded text must equal the cached greedy test predictions, or the script stops.
+- Fitting: per seed, on all 56 validation writers: word temperature (same 91-value grid) and Platt scaling on W-prod; line temperature and Platt on L-ctc; validation-labelled word thresholds for 2% and 5% risk.
+- Measured once on the 161 test writers: word and line ECE (raw, temperature, Platt); AURC of all five scores; realised risk and coverage of (a) the validation threshold transferred and (b) the label-free threshold on test probabilities; writer-bootstrap 95% intervals (10,000 resamples) for the realised risk of the label-free rule.
+- Decision rule fixed now: the label-free claim holds on test if, for the calibrator named in the paper for each model (B1 temperature, B3 Platt), realised word risk is at most 1.5x the target for every seed. Whatever the outcome, it is reported.
+
+### EXP-AN2: wrong-word detection as classification (same run as EXP-C003-T)
+Positive class = a wrong word. A word is flagged when it is rejected by the label-free 5% threshold. Report precision, recall and F1 of flagging, per model, mean and range over seeds, on test. These are the only places precision, recall and F1 are used.
+
+### EXP-AN1: error breakdowns of the two final systems (saved predictions only)
+From `research/results/EXP-DEC1-T/predictions_test_final_system.tsv` and `EXP-B3-T/predictions_test_b3_ensemble_lm.tsv`: CER per writer (distribution, quartiles), CER by line-length tertile, CER by IAM segmentation flag, character substitution counts from edit alignments (top confusions and a confusion matrix over the most frequent characters), and best, median and worst lines for qualitative figures. Paired writer bootstrap for B3 minus B1 within each length tertile. Descriptive; no decision depends on it.
+
+### EXP-AB1: decoding ablation on validation (cached outputs)
+For both models: single seeds greedy (mean, SD), single seeds + LM (decoder settings as already selected), ensemble greedy, ensemble + LM. Validation only. Numbers already reported elsewhere must be reproduced exactly; any mismatch is reported.
+
+### EXP-CX1: computational cost (after Phase 2 training frees the GPU)
+Parameters, multiply-accumulates per line at the median test line width, peak GPU memory and latency per line at batch 1 and batch 16 (median of 5 timed passes over 500 test lines after warm-up), for single model, 3-seed ensemble, greedy and beam + LM, on the RTX 3070.
