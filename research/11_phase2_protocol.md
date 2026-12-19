@@ -21,7 +21,7 @@ f is chosen from {1.0, 1.5, 2.0, 3.0} by zero-shot validation CER on val-A (EXP-
 
 ## Model changes
 B3's output layer has 80 units (79 IAM characters + blank). `%` (9 RxHandBD labels) gets one new output unit,
-initialised with zero weights and bias −10, so the IAM characters keep their
+initialised as the mean of the non-blank units (amendment P-A1 below), so the IAM characters keep their
 trained weights.
 
 ## Experiments (in order; each decision on val-A only)
@@ -38,3 +38,7 @@ trained weights.
 
 Metrics: CER; word accuracy (exact match, case-sensitive and case-folded); wrong-real-drug rate; coverage and risk.
 Intervals: bootstrap over images (no writer IDs). Three seeds wherever training is involved.
+
+## Amendments
+- **P-A1 (2026-12-19, after a 300-iteration pilot, before any reported run).** The new `%` unit was first initialised with zero weights and bias −10. The pilot collapsed (validation CER 100%, training loss 473). Cause: HTR-VT applies a parameter-free layer norm over all frames × classes after its output layer, so one outlier unit rescales every logit; on an IAM batch the CTC loss of the unchanged model went from 2.5 to 427 although the best path stayed the same. The new unit now starts as the mean of the non-blank units (IAM batch loss 2.45, `%` never the best class). No result was affected; the pilot run is discarded.
+- **P-A2 (2026-12-19, before running).** EXP-P1s (training from random initialisation) uses the authors' from-scratch maximum learning rate 1e-3 instead of the fine-tuning rate 1e-4, so the ablation does not handicap the from-scratch model; everything else as EXP-P1.

@@ -735,3 +735,6 @@ IAM-trained B3, greedy, val-A (446 images). CER % (word accuracy %):
 | S3 | 48.7 (6.3) | 47.6 (4.7) | 49.7 (3.4) | 57.9 (0.9) | 53.0 (2.8) |
 | Mean | 54.3 | **51.8** | 54.4 | 61.3 | 58.7 |
 **f = 1.5 fixed** for all later experiments (lowest mean CER, and lowest for every seed). Predictions are near-misses of the right words ("Indiver" read as "gndivel", "Endurex" as "Endusay"), so the pipeline is sound and the gap is domain shift. Zero-shot reading of medicine names is not usable (2-5% exact).
+
+### EXP-P1 pilot and launch (2026-12-19)
+First pilot (300 iterations) collapsed because of the new-unit initialisation; fixed and recorded as amendment P-A1 in `research/11_phase2_protocol.md` (also P-A2: from-scratch runs use max lr 1e-3). Second pilot: val-A CER 57.9% at 150 iterations and 33.7% at 300 (word accuracy 15.7%), so the pipeline works; pilot runs discarded. EXP-P1-S1..S3 then EXP-P1s-S1..S3 started by `external/htrvt_patches/run_p1_all.bat` (restart-safe), about 2.8 h per run.
