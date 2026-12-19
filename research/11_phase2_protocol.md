@@ -1,0 +1,40 @@
+# Phase 2 protocol: adapting B3 to handwritten prescriptions (pre-registered 2026-12-19, before any Phase 2 run)
+
+Starting model: B3 (HTR-VT, seeds 1-3, IAM best EMA checkpoints), chosen at the end of Phase 1 (registry, ARCH-SEL override).
+Question: how accurately can the IAM-trained transformer read handwritten medicine names after adaptation, and how often
+does it output a wrong but real drug name instead of abstaining?
+
+## Data
+
+| Set | Use | Split |
+|---|---|---|
+| RxHandBD v3 raw (512×512 word crops, CC BY 4.0) | Main training and evaluation set | Official train (4,463) split into **train-A (90%) and val-A (10%)**, random with seed 20261219, near-duplicate groups (difference hash ≤ 2 bits) kept on one side. Official test (1,115) = **test-A**, read once per final configuration. Caveat: an earlier pre-project model (EXP-000) was evaluated on the 128-px copy of this test set, so test-A is reported as "inspected", not confirmatory. No writer IDs exist, so no writer-independent claim is made |
+| Doctor's BD v2 (78 names, closed vocabulary, CC BY 4.0 + research use) | Secondary set, reported separately | Official training / validation / testing; every test name occurs in training, so it measures closed-vocabulary reading only |
+| Fresh Indian collection (protocol 10) | Confirmatory test, when collected | Doctor-disjoint; sealed |
+| Bangladesh medicinal products list (CC BY 4.0) | Lexicon for decoding and for counting wrong-drug outputs | Brand and generic names; the 9 RxHandBD labels with % kept |
+| own_annotations | Never used quantitatively | Local, qualitative only |
+
+## Image preparation (same for every model and experiment)
+Greyscale; crop to the ink bounding box (Otsu threshold, 4 px margin); stretch the width by a factor **f** to undo the
+horizontal squeeze of the 512×512 squares; then HTR-VT's own loader (height 64, aspect kept, padded to 512).
+f is chosen from {1.0, 1.5, 2.0, 3.0} by zero-shot validation CER on val-A (EXP-P0), and then fixed.
+
+## Model changes
+B3's output layer has 80 units (79 IAM characters + blank). `%` (9 RxHandBD labels) gets one new output unit,
+initialised with zero weights and bias −10, so the IAM characters keep their
+trained weights.
+
+## Experiments (in order; each decision on val-A only)
+
+| ID | What | Decision rule |
+|---|---|---|
+| EXP-P0 | Zero-shot: each B3 seed, greedy, on val-A at each f; also Doctor's BD validation | f with the lowest mean val-A CER over 3 seeds |
+| EXP-P1 | Fine-tune each B3 seed on train-A (HTR-VT recipe: SAM, EMA, their augmentation; lr 1e-4, 1,000 warm-up iterations then cosine, 20,000 iterations at batch 32; validation every 500), best checkpoint by val-A CER | Adopted if mean val-A CER is lower than EXP-P0 (paired bootstrap over val-A images) |
+| EXP-P1s | Ablation: the same training from random initialisation (3 seeds) | Measures what IAM pre-training contributes; reported either way |
+| EXP-P1d | Fine-tune on train-A + Doctor's BD training, same settings | Adopted if val-A CER improves by ≥ 0.5 points |
+| EXP-P2 | Decoding: 3-seed ensemble; then lexicon decoding (CTC score of each lexicon entry, beam-pruned) against the Bangladesh list plus train-A labels | Adopted if val-A word accuracy improves |
+| EXP-P3 | Abstention: confidence scores and calibration re-checked on val-A (EXP-C001/C002 analyses). Outputs classed as correct, abstained, wrong non-drug, or **wrong real drug** (a different entry of the lexicon) | Report wrong-real-drug rate at fixed coverage |
+| EXP-P-T | One test-A evaluation of the final configuration, then the Doctor's BD test | — |
+
+Metrics: CER; word accuracy (exact match, case-sensitive and case-folded); wrong-real-drug rate; coverage and risk.
+Intervals: bootstrap over images (no writer IDs). Three seeds wherever training is involved.

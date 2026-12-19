@@ -1,0 +1,23 @@
+{
+ "rxhandbd": {
+  "trainA": 4017,
+  "valA": 446,
+  "testA": 1115,
+  "near_duplicate_groups_in_train": 23,
+  "images_in_those_groups": 46,
+  "valA_labels_unseen_in_trainA": 93,
+  "valA_distinct_labels": 276,
+  "factors": [
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "seed": 20261219
+ },
+ "doctorbd": {
+  "train": 3120,
+  "val": 780,
+  "test": 780
+ }
+}

@@ -719,3 +719,19 @@ Reports: `research/results/EXP-C001-B3/`, `EXP-C002-B3/` (title line of each rep
 | Raw line L-ctc mean P vs exact | 0.63 vs 0.34 (over) | 0.14 vs 0.36 (under) |
 | Label-free threshold, 5% target | 5.05% (temperature) | 4.17% (Platt), 6.61% raw |
 Conclusion: the B1 calibration findings are model-specific; for B3 the defaults are W-charmin and Platt scaling. Phase 2 must re-check confidence on prescription data.
+
+## PHASE 2 starts (2026-12-19): protocol pre-registered in research/11_phase2_protocol.md
+Plan EXP-P0 (zero-shot, choose width factor), EXP-P1 (fine-tune B3 from IAM), EXP-P1s (from scratch, ablation), EXP-P1d (+ Doctor's BD), EXP-P2 (ensemble, lexicon decoding), EXP-P3 (abstention, wrong-real-drug rate), EXP-P-T (one test-A evaluation). All choices on val-A (10% of RxHandBD train).
+
+### EXP-P-DATA (2026-12-19)
+`research/scripts/prepare_rx_b3.py`: RxHandBD train-A 4,017 / val-A 446 / test-A 1,115 (23 near-duplicate groups, 46 images, kept on one side); val-A has 276 distinct labels, 93 images whose label is not in train-A. Doctor's BD 3,120 / 780 / 780. ID lists in `research/splits/rxhandbd_*.txt`. A viewed sample showed some crops keep fragments of neighbouring words, and one label ("Ubi Core") that looks written as "UbiCare".
+
+### EXP-P0 result: zero-shot B3 on prescriptions (2026-12-19)
+IAM-trained B3, greedy, val-A (446 images). CER % (word accuracy %):
+| Seed | f 1.0 | f 1.5 | f 2.0 | f 3.0 | Doctor's BD val |
+|---|---|---|---|---|---|
+| S1 | 57.3 (1.3) | 54.6 (1.8) | 57.0 (0.9) | 63.3 (0.4) | 61.3 (1.0) |
+| S2 | 56.9 (2.5) | 53.3 (2.5) | 56.6 (0.9) | 62.7 (0.2) | 61.8 (1.0) |
+| S3 | 48.7 (6.3) | 47.6 (4.7) | 49.7 (3.4) | 57.9 (0.9) | 53.0 (2.8) |
+| Mean | 54.3 | **51.8** | 54.4 | 61.3 | 58.7 |
+**f = 1.5 fixed** for all later experiments (lowest mean CER, and lowest for every seed). Predictions are near-misses of the right words ("Indiver" read as "gndivel", "Endurex" as "Endusay"), so the pipeline is sound and the gap is domain shift. Zero-shot reading of medicine names is not usable (2-5% exact).
