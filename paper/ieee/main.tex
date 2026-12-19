@@ -63,22 +63,37 @@ Handwritten text recognition (HTR) has improved a great deal since CTC training 
 unsegmented line transcriptions~\cite{graves2006ctc}. Convolutional and recurrent layers can be trained jointly as one
 network~\cite{shi2017crnn}, convolutional front ends with one-dimensional recurrent layers match multidimensional LSTMs
 at lower cost~\cite{puigcerver2017}, and a compact CNN--BiLSTM--CTC recipe
-reaches 4.62\% test CER on IAM lines without extra data~\cite{retsinas2024best}. Most of this work reports average
-error. Rejection of uncertain outputs was studied extensively for HMM recognisers~\cite{bertolami2006rejection,
-zimmermann2004sentence,koerich2004rejection,pitrelli2003confidence}, and calibration of modern sequence recognisers
-has been examined for scene text~\cite{slossberg2023calibration,huang2021casls} and for HTR~\cite{ayllon2024calibration,
-zhu2019calibration}.
+reaches 4.62\% test CER on IAM lines without extra data~\cite{retsinas2024best}. Transformer recognisers have since
+reached similar or lower error: TrOCR with large-scale pretraining~\cite{li2021trocr}, and HTR-VT, a vision transformer
+trained on the target data alone, which reports 4.7\% test CER on IAM lines~\cite{li2024htrvt}. Most of this work
+reports average error. Rejection of uncertain outputs was studied extensively for HMM
+recognisers~\cite{bertolami2006rejection,zimmermann2004sentence,koerich2004rejection,pitrelli2003confidence}, and
+calibration of modern sequence recognisers has been examined for scene
+text~\cite{slossberg2023calibration,huang2021casls} and for HTR~\cite{ayllon2024calibration,zhu2019calibration}.
 
-This paper builds the confidence layer that a prescription reader would need and tests it where large, writer-labelled
-data exist: IAM~\cite{marti2002iam}. Our contributions are:
+This paper builds the recognition and confidence layers that a prescription reader would need and tests them where
+large, writer-labelled data exist, on IAM~\cite{marti2002iam}, before any prescription data are used. We develop a
+7.3\,M-parameter CNN--BiLSTM--CTC recogniser, train the 53.5\,M-parameter HTR-VT under the same protocol, decode three
+seeds of each with a frame-level ensemble and a character language model, and carry the more accurate system forward to
+the prescription stage. The transformer system reaches 4.18\% CER and 14.58\% WER on the writer-independent test set,
+0.35 points below the CNN system ($p=0.017$); we chose it after the test results were known and report the choice as
+such. For both recognisers, abstaining on about a fifth of the words lowers word error among the accepted words to
+about 5\%. Their probabilities behave differently, though. The CNN's word probabilities are overconfident and one
+temperature corrects them, while the transformer's are close to calibrated, gain little from a temperature, and reverse
+the CNN's ranking of line-level confidence scores.
+
+Our contributions are:
 \begin{enumerate}
-  \item A reproducible, writer-independent CTC baseline in which every experiment was registered with its decision
-        rule before it ran, with three seeds per configuration and paired writer-level bootstrap tests, including a
-        null result for four preprocessing operations.
-  \item A comparison of five confidence scores for a CTC recogniser at line and word level under risk--coverage
-        evaluation.
-  \item A held-out-writer calibration study with temperature and Platt scaling, and a label-free rule that sets an
-        abstention threshold for unseen writers from calibrated probabilities alone.
+  \item A reproducible, writer-independent protocol in which every experiment was registered with its decision rule
+        before it ran, with three seeds per configuration and paired writer-level bootstrap tests, including a null
+        result for four preprocessing operations.
+  \item A controlled comparison of a CNN--BiLSTM--CTC recogniser and a vision-transformer recogniser with the same
+        data, seeds, ensemble and language model, in which the transformer system reaches 4.18\% test CER.
+  \item A comparison of five confidence scores at line and word level under risk--coverage evaluation, for both
+        recognisers.
+  \item A held-out-writer calibration study with temperature and Platt scaling and a label-free rule that sets an
+        abstention threshold for unseen writers, showing that the calibration findings for one recogniser do not
+        carry over to the other.
   \item A systematic search of the literature on prescription reading and on confidence in text recognition, with
         its queries, screening decisions and extracted data public.
 \end{enumerate}
@@ -553,19 +568,36 @@ Jayaraman~\cite{jayaraman2026ondevice} & 15 synthetic & Unsafe outputs; rule bac
 \end{tabular}
 \end{table}
 
-\section{Discussion and limitations}
-The confidence layer studied here transfers directly to word-level prescription reading: a calibrated word probability,
-a threshold set without labels from a new doctor, and abstention in place of a dictionary guess. Our next experiment
-compares, on the public Bangladeshi word sets~\cite{islam2026rxhandbd,rahim2026doctorbd}, how often plain, nearest-neighbour
-and calibrated-abstention correction turn an unreadable word into a different valid drug at equal coverage, for
+\section{Discussion and limitations}\label{sec:discussion}
+The transformer system is the one we adapt to prescription handwriting. The word-level parts of this study carry over
+to that task: a calibrated word probability, a threshold set without labels from a new doctor, and abstention in place
+of a dictionary guess. The comparison of the two recognisers adds a condition. Neither the best line score nor the
+right calibrator stayed the same between two models trained on the same lines, so the confidence layer has to be
+refitted on prescription validation data, with the adapted model, before any threshold is trusted. The prescription
+stage measures, on the public Bangladeshi word sets~\cite{islam2026rxhandbd,rahim2026doctorbd}, how often plain,
+lexicon-constrained and abstaining decoders turn an unreadable word into a different valid drug at equal coverage, for
 medication names seen and unseen in training.
 
-The study has limits. Our test CER is 1.24 points above a comparable published model, and the cause is not
-established. Validation data selected each run's best epoch and also served the confidence and calibration studies,
-although fitting and measuring used disjoint writers. Some IAM labels are wrong, and labels were not corrected. Calibration
-was fitted on 28 writers of general English; drug names, other scripts and other scanners may need their own fit. The
-literature search had one screener, missed most of Semantic Scholar, and could not open several paywalled papers,
-including the full text of~\cite{ayllon2024calibration}. Only one recogniser architecture is evaluated here.
+The study has limits. The CNN's single-model test CER is 1.24 points above a comparable published
+model~\cite{retsinas2024best}, and our transformer seeds are 0.58--0.70 points above the published HTR-VT
+figure~\cite{li2024htrvt}; the quarter sample budget fits the second gap but was not tested as its cause. The
+transformer was chosen after the test results were known, against our pre-set margin, so its 4.18\% is not an untouched
+estimate. It is also seven times larger than the CNN and took about 16 hours per seed. Only two architectures were
+compared, and no model pretrained on external text images was trained. Validation data selected each run's best
+checkpoint and also served the confidence and calibration studies, although fitting and measuring used disjoint
+writers. Some IAM labels are wrong, and labels were not corrected. Calibration was fitted on 28 writers of general
+English; drug names, other scripts and other scanners may need their own fit. The literature search had one screener,
+missed most of Semantic Scholar, and could not open several paywalled papers, including the full text
+of~\cite{ayllon2024calibration}.
+
+\section{Conclusion}
+Under one writer-independent protocol on IAM, a vision-transformer recogniser decoded with a three-seed ensemble and a
+character language model reaches 4.18\% test CER and 14.58\% WER, against 4.53\% and 15.97\% for a CNN--BiLSTM--CTC
+system seven times smaller. For both, abstaining on about a fifth of the words lowers word error among the accepted words
+to about 5\%. The two recognisers differed in which confidence score ranked line errors best and in which calibrator
+corrected their word probabilities, so confidence measured on one model should not be reused for another. A
+prescription reader built on either has to re-measure its confidence on prescription data before deciding what to leave
+unread. The transformer system, with that re-measurement, is the starting point for our prescription study.
 
 \section*{Data and code availability}
 IAM is licensed for non-commercial research and is not redistributed. Configurations, code, split lists, run records,
