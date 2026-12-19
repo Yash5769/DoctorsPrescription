@@ -28,13 +28,18 @@ prescription data are used. A 7.3\,M-parameter CNN--BiLSTM--CTC line recogniser,
 experiments, three seeds per configuration and paired writer-level significance tests, reaches 5.86\% character error
 rate (CER) on the writer-independent test set, 0.77 points below our baseline ($p<0.0001$). Averaging the frame
 probabilities of the three seeds and decoding with a character 6-gram language model, both fixed on validation, lowers
-test CER to 4.53\% and word error rate to 15.97\% ($p<0.0001$, 157 of 161 writers improve). Four image preprocessing
+test CER to 4.53\% and word error rate to 15.97\% ($p<0.0001$, 157 of 161 writers improve). Under the same protocol a
+53.5\,M-parameter vision-transformer recogniser (HTR-VT), trained with a quarter of its published sample budget,
+reaches 5.28--5.40\% as a single model and 4.18\% CER and 14.58\% WER with the same ensemble and language model, 0.35
+points below the CNN system ($p=0.017$); we carry it forward, a choice made after seeing the test results. Four image preprocessing
 steps had no detectable effect. We then compare five confidence scores. At word level, abstaining on the least
 confident 21\% of words lowers the error among accepted words from 14.8\% to 5\%. At line level, the CTC probability of
 the decoded string ranks errors far better than the common average of per-frame maxima. The raw probabilities are
 overconfident; one temperature fitted on half of the validation writers lowers word-level expected calibration error
 on the other half from 9.8\% to 1.4\%, and with calibrated probabilities a threshold chosen without any labels from the
-new writers keeps realised word error at 5.05\% for a 5\% target. A systematic search of 1,682 records shows that
+new writers keeps realised word error at 5.05\% for a 5\% target. On the transformer the word probabilities are much
+less overconfident, temperature scaling is not needed, and the line-level ranking reverses, so confidence measures have
+to be re-checked for each recogniser. A systematic search of 1,682 records shows that
 published prescription readers rarely report abstention or calibration, while recent work has begun to count
 wrong-drug substitutions. Code, configurations and per-run results are public.
 \end{abstract}
@@ -154,9 +159,10 @@ Test & 2,915 & 336 & 161\\
 
 Each experiment was registered with its question, settings and decision rule before it ran, and each run wrote its
 configuration, environment, split checksums, per-epoch metrics and predictions to a new directory. All choices were
-made on validation data. The test set can be read only through a guarded command and was read three times: once for
-the baseline (one seed), once for the final configuration (three seeds) and once for the final decoder
-(Section~\ref{sec:decoding}), each time after the configuration had been fixed. Before training, the pipeline passed four
+made on validation data, with one exception reported in Section~\ref{sec:arch}. The test set can be read only through a
+guarded command and was read four times: for the CNN baseline (one seed), the final CNN configuration (three seeds) and
+the final CNN decoder (Section~\ref{sec:decoding}), and once for the transformer (Section~\ref{sec:arch}), each time
+after the configuration had been fixed. Before training, the pipeline passed four
 gates: memorising 100 lines (CER 0.02\%), bit-identical repeated runs (CTC loss computed on the CPU, because the GPU
 CTC backward pass is not deterministic), identical results after stop and resume, and a pilot on the full training set.
 
@@ -202,6 +208,17 @@ For a line $x$ with label $y$ and frame posteriors $P(\cdot\mid x)_t$, $t=1,\dot
 where $\mathcal{B}$ removes repeated symbols and then blanks~\cite{graves2006ctc}. Training uses AdamW~\cite{loshchilov2019adamw}
 (learning rate $10^{-3}$, weight decay $5\cdot10^{-5}$, batch 16, gradient clipping at 5) with tenfold learning-rate
 drops at 50\% and 75\% of training, and keeps the epoch with the lowest validation CER.
+
+\subsection{Transformer recogniser}\label{sec:htrvt}
+For comparison we trained HTR-VT~\cite{li2024htrvt} with the authors' code (commit \texttt{649ce7fe}) on the same
+lines and labels. It resizes each line to $512\times64$, embeds it with a small CNN, and passes the sequence through a
+vision transformer with span masking during training; it is optimised with AdamW and sharpness-aware minimisation, and
+the exponential moving average of the weights is evaluated every 1,000 iterations. We kept the authors' IAM settings
+except for three changes stated before training: batch 32 instead of 128 (the larger batch does not fit in 8\,GB),
+bfloat16 mixed precision, and an unchanged learning rate, so 100,000 iterations see a quarter of the authors' training
+samples. The model has 53,486,096 parameters, seven times as many as the CNN. One seed took about 16 hours on an
+RTX~3070. Its posteriors go through the same ensemble and language model as the CNN (Section~\ref{sec:decoding}), with
+$\alpha$ and $\beta$ searched on the same grid.
 
 \subsection{Seed ensemble and language model}\label{sec:decoding}
 The three seeds share the architecture and therefore the frame grid, so their posteriors can be averaged frame by frame,
@@ -324,10 +341,14 @@ Evaluating single unpadded lines instead of padded batches raised validation CER
 \toprule
 Model & CER & WER & Line acc.\\
 \midrule
-Baseline (seed 1) & 6.63 & 23.83 & 25.0\\
-Final, 3 seeds & 5.86 $\pm$ 0.03 & 21.15 $\pm$ 0.12 & 27.9 $\pm$ 0.1\\
-3-seed ensemble, greedy & 5.09 & 18.81 & 32.4\\
-3-seed ensemble + char.\ LM & \textbf{4.53} & \textbf{15.97} & \textbf{38.0}\\
+CNN baseline (seed 1) & 6.63 & 23.83 & 25.0\\
+CNN final, 3 seeds & 5.86 $\pm$ 0.03 & 21.15 $\pm$ 0.12 & 27.9 $\pm$ 0.1\\
+CNN 3-seed ensemble, greedy & 5.09 & 18.81 & 32.4\\
+CNN ensemble + char.\ LM & 4.53 & 15.97 & 38.0\\
+\midrule
+HTR-VT, ours, 3 seeds & 5.34 $\pm$ 0.06 & 19.81 $\pm$ 0.20 & 30.0 $\pm$ 0.7\\
+HTR-VT, 3-seed ensemble, greedy & 5.15 & 19.23 & 30.9\\
+HTR-VT, ensemble + char.\ LM & \textbf{4.18} & \textbf{14.58} & \textbf{40.3}\\
 \midrule
 Retsinas et al.~\cite{retsinas2024best} & 4.62 & 15.89 & --\\
 HTR-VT~\cite{li2024htrvt} & 4.7 & 14.9 & --\\
@@ -351,8 +372,27 @@ CER (95\% CI $[-1.53,-1.14]$), and 157 of the 161 test writers improve. The publ
 Table~\ref{tab:test} are single models decoded without a language model, so they compare with our 5.86\%; the 4.53\%
 costs three forward passes and a beam search per line.
 
+\subsection{CNN against transformer}\label{sec:arch}
+HTR-VT seeds reached 3.52\%, 3.51\% and 3.64\% validation CER, against 3.71--3.78\% for the CNN. Before testing we had
+set the rule that the transformer would replace the CNN only if its full system (ensemble and language model) was at
+least 0.10 points better on validation, because the CNN is seven times smaller and cheaper to adapt to prescription
+data. It was 0.04 points better (2.86\% against 2.90\%; on held-out writer halves 2.52\% and 3.26\% against 2.65\% and
+3.26\%), so the rule kept the CNN, and both systems were then tested once. On test the transformer is better as a single
+model ($-0.52$ points against the pooled CNN seeds, 95\% CI $[-0.94,-0.16]$, $p=0.004$) and as a full system (4.18\%
+against 4.53\%, $-0.35$ points, 95\% CI $[-0.69,-0.06]$, $p=0.017$), although only 86 of 161 writers improve. Two
+differences from the CNN stand out. Averaging seeds gave the transformer no gain on validation (3.52\% against a best
+seed of 3.51\%) and 0.19 points on test, against 0.5 and 0.77 points for the CNN. The language model gave it about one
+point on both sets, with a larger weight ($\alpha=0.3$, $\beta=2.0$; $\beta$ at the edge of the grid). Our transformer
+is below the published 4.7\% only with the language model; as single models our seeds (5.28--5.40\%) are above it, which
+fits their quarter of the published training samples.
+
+We carry the transformer system into the prescription phase. This choice departs from the pre-set rule and was made
+after the test results were known, so the 4.18\% is the test result of a system chosen with the test set in view; the
+validation evidence favoured the same system, by less than our margin. The prescription test data play no part in this
+choice.
+
 \subsection{Confidence and abstention}
-All confidence results use the three final seeds on validation; the decoded text matches each run's saved predictions
+All confidence results use the three final CNN seeds on validation; the decoded text matches each run's saved predictions
 exactly. Without abstention, 14.8\% of predicted words and 66.0\% of lines contain an error. Table~\ref{tab:conf} and
 Fig.~\ref{fig:riskcov} show that abstaining on the 21\% least confident words lowers word error among accepted words to
 5\%, and abstaining on 46\% lowers it to 2\%. The two word scores perform almost identically. At line level the choice of
@@ -469,6 +509,19 @@ Platt & Label-free & 2.40 (1.9--2.9), 59.1 & 4.93 (4.3--5.6), 78.6\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Confidence and calibration of the transformer}\label{sec:conf-vt}
+We repeated both analyses, unchanged, on the three transformer seeds (validation only). Word-level abstention behaves
+much as before: at 5\% word risk the transformer keeps 79.7\% $\pm$ 0.9 of its words (CNN 79.0\%). Its word ranking is
+slightly worse (AURC 3.66\% with W-charmin and 4.11\% with W-prod, against 3.29\% for the CNN), so W-charmin becomes its
+default word score. The calibration findings do not carry over. Raw word probabilities are much closer to calibrated
+(held-out ECE 5.0\% against 9.8\% for the CNN), the fitted word temperature is 1.05--1.08 instead of about 2.1, and
+temperature scaling lowers ECE only to 4.5\%, so by our rule no calibrator is adopted; Platt scaling reaches 2.8\%. At
+line level the CTC probability is underconfident (mean 0.14 against 0.36 lines exact), and it ranks line errors worse than
+the per-character minimum (AURC 45.6\% against 40.3\%), the reverse of the CNN. With Platt-scaled word probabilities the
+label-free rule gives 4.17\% realised error (range 2.9--5.6\%) for a 5\% target at 72.9\% coverage, and 1.83\% for a 2\%
+target. Which confidence score to trust, and whether temperature scaling is enough, therefore depends on the recogniser,
+and has to be checked again for each model rather than assumed.
 
 \section{Systematic literature search}\label{sec:search}
 We searched OpenAlex, PubMed and arXiv on 16 December 2026 with six concept queries covering prescription

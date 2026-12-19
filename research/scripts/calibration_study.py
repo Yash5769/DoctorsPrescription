@@ -25,8 +25,7 @@ TEMPS = [math.exp(math.log(0.5) + k * (math.log(5.0) - math.log(0.5)) / 90) for 
 RISKS = (0.02, 0.05)
 
 
-@torch.no_grad()
-def collect(run_dir, device):
+def model_outputs(run_dir, device):
     ck = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     cfg, d = ck["config"], ck["config"]["data"]
     vocab = CTCVocab(ck["idx2char"][1:])
@@ -38,18 +37,34 @@ def collect(run_dir, device):
     model = build_model(cfg, vocab.size).to(device)
     model.load_state_dict(ck["model_state_dict"])
     model.eval()
+    items = []
+    with torch.no_grad():
+        for batch in loader:
+            out = model(to_model_input(batch["images"].to(device)), batch["widths"])
+            lp, lens = out["log_probs"].float().cpu(), out["lengths"].cpu().tolist()
+            for b, (lid, ref) in enumerate(zip(batch["ids"], batch["texts"])):
+                items.append((lid, ref, lp[: lens[b], b, :].clone()))
+    return items, vocab.idx2char
+
+
+def cache_outputs(rid):
+    """B3 (HTR-VT) and any other run: per-line validation log-probs from runs/EXP-DEC-cache/<run>.pt."""
+    c = torch.load(Path("runs/EXP-DEC-cache") / f"{rid}.pt", weights_only=False)
+    return [(i, r, x.float()) for i, r, x in zip(c["ids"], c["refs"], c["log_probs"])], c["idx2char"]
+
+
+def collect(run_dir, device, from_cache=False):
+    items, idx2char = cache_outputs(run_dir.name) if from_cache else model_outputs(run_dir, device)
+    char2idx = {ch: i for i, ch in enumerate(idx2char)}
     lines = []
-    for batch in loader:
-        out = model(to_model_input(batch["images"].to(device)), batch["widths"])
-        lp, lens = out["log_probs"].float().cpu(), out["lengths"].cpu().tolist()
-        for b, (lid, ref) in enumerate(zip(batch["ids"], batch["texts"])):
-            x = lp[: lens[b], b, :].clone()
+    for lid, ref, x in items:
+        if True:
             ids_ = x.argmax(-1).tolist()
             runs, chars, prev = [], [], None          # frame indices of each emitted character
             for t, i in enumerate(ids_):
                 if i != prev and i != 0:
                     runs.append([t])
-                    chars.append(vocab.idx2char[i])
+                    chars.append(idx2char[i])
                 elif i == prev and i != 0:
                     runs[-1].append(t)
                 prev = i
@@ -66,7 +81,7 @@ def collect(run_dir, device):
                 words.append(cur)
             ok = C.hyp_word_correct(ref.split(), ["".join(chars[k] for k in w) for w in words])
             lines.append({"id": lid, "lp": x, "runs": runs, "words": words, "word_ok": ok, "hyp": hyp,
-                          "exact": hyp == ref, "target": [vocab.char2idx[c] for c in hyp]})
+                          "exact": hyp == ref, "target": [char2idx[c] for c in hyp]})
     return lines
 
 
@@ -151,6 +166,7 @@ def main():
     ap.add_argument("--runs_dir", default="runs")
     ap.add_argument("--forms", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--from_cache", action="store_true", help="read runs/EXP-DEC-cache/<run>.pt (B3)")
     a = ap.parse_args()
     out = Path(a.out)
     if out.exists():
@@ -165,7 +181,7 @@ def main():
 
     per_run = {}
     for rid in a.runs:
-        lines = collect(Path(a.runs_dir) / rid, device)
+        lines = collect(Path(a.runs_dir) / rid, device, a.from_cache)
         saved = {r.split("\t")[0]: r.split("\t")[2] for r in
                  (Path(a.runs_dir) / rid / "predictions_val.tsv").read_text(encoding="utf-8").splitlines()[1:]}
         if any(saved[l["id"]] != l["hyp"] for l in lines):

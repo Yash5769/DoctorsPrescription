@@ -30,6 +30,20 @@ LINE_SCORES = ("L-frame", "L-charmin", "L-ctc")
 WORD_SCORES = ("W-charmin", "W-prod")
 
 
+def collect_cache(rid):
+    """B3 (HTR-VT) and any other run: per-line validation log-probs from runs/EXP-DEC-cache/<run>.pt."""
+    c = torch.load(Path("runs/EXP-DEC-cache") / f"{rid}.pt", weights_only=False)
+    idx2char = c["idx2char"]
+    char2idx = {ch: i for i, ch in enumerate(idx2char)}
+    lines = []
+    for lid, ref, x in zip(c["ids"], c["refs"], c["log_probs"]):
+        x = x.float()
+        text, confs, geo = C.greedy_with_confidence(x, idx2char)
+        seq_lp = C.ctc_sequence_logprob(x, [char2idx[ch] for ch in text])
+        lines.append({"id": lid, "ref": ref, "hyp": text, "confs": confs, "geo": geo, "seq_lp": seq_lp})
+    return lines, "cache"
+
+
 @torch.no_grad()
 def collect(run_dir: Path, device):
     ck = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
@@ -149,6 +163,7 @@ def main():
     ap.add_argument("--runs_dir", default="runs")
     ap.add_argument("--forms", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--from_cache", action="store_true", help="read runs/EXP-DEC-cache/<run>.pt (B3)")
     a = ap.parse_args()
     out = Path(a.out)
     if out.exists():
@@ -164,7 +179,7 @@ def main():
     per_run, dumps = {}, {}
     for rid in a.runs:
         run_dir = Path(a.runs_dir) / rid
-        lines, epoch = collect(run_dir, device)
+        lines, epoch = collect_cache(rid) if a.from_cache else collect(run_dir, device)
         saved = {r.split("\t")[0]: r.split("\t")[2] if r.count("\t") >= 2 else ""
                  for r in (run_dir / "predictions_val.tsv").read_text(encoding="utf-8").splitlines()[1:]}
         mism = sum(saved.get(l["id"]) != l["hyp"] for l in lines)

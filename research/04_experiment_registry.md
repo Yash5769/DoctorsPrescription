@@ -702,3 +702,20 @@ Interpretation: on test, B3 is better as a single model and as a full system; va
 
 ### ARCH-SEL override (2026-12-19): researcher chose B3 after seeing EXP-B3-T
 The researcher chose B3 (HTR-VT, 3 seeds, ensemble + character LM, alpha 0.3, beta 2.0) as the model carried into Phase 2, replacing the pre-registered decision (B1). Options offered: carry both into Phase 2 and choose on prescription validation data; keep B1; switch to B3. The choice was made with the IAM test results in view, so: (1) the paper states this; (2) B3's IAM test numbers are reported as the test result of the chosen model with that caveat, and B1's numbers are reported alongside; (3) validation also favoured B3 (2.86 vs 2.90%, held-out halves 2.52/3.26 vs 2.65/3.26), by less than the pre-set margin. Phase 2 test data remain untouched and independent of this choice.
+
+## EXP-C001-B3 and EXP-C002-B3: confidence and calibration of B3 (planned 2026-12-19, before running)
+As registered under ARCH-SEL ('also reported'): the EXP-C001 and EXP-C002 analyses, unchanged, on B3 seeds 1-3, validation only. Input: each seed's cached validation log-probs (`runs/EXP-DEC-cache`, greedy decode checked equal to predictions_val.tsv). Code: `--from_cache` option added to both scripts; the calibration script after this change reproduces EXP-C002 byte for byte on B1. Same scores, metrics, writer halves and thresholds as for B1.
+
+### EXP-C001-B3 and EXP-C002-B3 results (2026-12-19)
+Reports: `research/results/EXP-C001-B3/`, `EXP-C002-B3/` (title line of each report.md corrected from the script's fixed "final B1" text). All seeds' greedy decodes matched predictions_val.tsv.
+| Validation, mean of 3 seeds | B1 | B3 |
+|---|---|---|
+| Word AURC, best score | 3.29% (W-prod) | 3.66% (W-charmin) |
+| Word coverage at 5% risk | 79.0% | 79.7% (W-charmin) |
+| Raw word ECE (held-out halves) | 9.77% | 5.02% |
+| Word temperature | 2.10-2.15 | 1.05-1.08 |
+| Adopted calibrator (must halve ECE) | temperature (1.43%) | none (temperature 4.54%, Platt 2.76%) |
+| Line L-ctc vs L-charmin AURC | 41.3 vs 43.3 (L-ctc best) | 45.6 vs 40.3 (L-charmin best) |
+| Raw line L-ctc mean P vs exact | 0.63 vs 0.34 (over) | 0.14 vs 0.36 (under) |
+| Label-free threshold, 5% target | 5.05% (temperature) | 4.17% (Platt), 6.61% raw |
+Conclusion: the B1 calibration findings are model-specific; for B3 the defaults are W-charmin and Platt scaling. Phase 2 must re-check confidence on prescription data.
