@@ -31,21 +31,20 @@ CNN--Transformer Study on IAM toward Safer Prescription Reading}
 
 \begin{abstract}
 Reading handwritten prescriptions safely requires a recogniser that withholds outputs it is likely to get wrong.
-Before using any prescription data, we study this requirement on the IAM database under one writer-independent
-protocol: every experiment was registered with its decision rule before it ran, each configuration was trained with
-three seeds, and differences were tested with a paired bootstrap over writers. We compare a 7.3\,M-parameter
-CNN--BiLSTM--CTC recogniser with a 53.5\,M-parameter vision transformer (HTR-VT), each decoded with a three-seed
-posterior ensemble and a character 6-gram language model trained only on training transcriptions. On the 2,915-line
-test set the transformer system reaches 4.18\% character error rate (CER) and 14.58\% word error rate, against 4.53\%
-and 15.97\% for the CNN system (paired difference $-0.35$ points, 95\% CI $[-0.69,-0.06]$); it was chosen after the
-test results were seen, which we report. We then compare five confidence scores and two calibrators, fitted on
-validation writers and checked once on the test writers. For both recognisers, a word threshold set from calibrated
-probabilities alone, without labels from the test writers, kept the error among accepted words close to a 5\% target
-(5.45\% and 4.63\%) while accepting 72\% and 67\% of words. The best line-level confidence score and the calibrator that
-worked differed between the two recognisers, on validation and again on test, so a confidence measure validated for
-one model cannot be reused for another. For the full systems, posterior-based confidence was weaker, and the
-label-free threshold held for the CNN system but not for the transformer system at a 2\% target. A systematic search of 1,682 records found no prescription reader that reports
-calibration or risk--coverage. Code, configurations and per-run results are public.
+Before using prescription data, we study this requirement on the IAM database under one writer-independent protocol:
+every experiment was registered with its decision rule before it ran, each configuration was trained with three seeds,
+and differences were tested with a paired bootstrap over writers. We compare a 7.3\,M-parameter CNN--BiLSTM--CTC
+recogniser with a 53.5\,M-parameter vision transformer (HTR-VT), each decoded with a three-seed ensemble and a character
+6-gram language model. On the 2,915-line test set the transformer system reaches 4.18\% character error rate and
+14.58\% word error rate, against 4.53\% and 15.97\% for the CNN system (difference $-0.35$ points, 95\% CI
+$[-0.69,-0.06]$); the transformer was chosen after the test results were seen. We then compare five confidence scores
+and two calibrators, fitted on validation writers and checked once on test writers. For both recognisers, a word
+threshold set from calibrated probabilities alone, without test labels, kept the error among accepted words near a 5\%
+target (5.45\% and 4.63\%) while accepting 72\% and 67\% of words. The best line-level score and the best calibrator
+differed between the two recognisers, so a confidence measure validated for one model cannot be reused for another.
+With language-model decoding, posterior-based confidence was weaker, and the label-free threshold held for the CNN
+system but not for the transformer system at a 2\% target. A systematic search of 1,682 records found no prescription
+reader that reports calibration or risk--coverage.
 \end{abstract}
 
 \begin{IEEEkeywords}
