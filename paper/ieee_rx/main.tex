@@ -8,36 +8,37 @@
 \usepackage{textcomp}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
 \newcommand{\cer}{\mathrm{CER}}
 
 \begin{document}
 
-\title{Reading Handwritten Medicine Names with an IAM-Pretrained Vision Transformer: Sequence-Level Ensembling,
-Lexicon Decoding and the Wrong-Drug Problem}
+\title{Unseen Drug Names and Wrong-Drug Outputs: What Validation Hides in Handwritten Prescription Recognition}
 
 \author{Yash~Srivastava%
 \thanks{Y. Srivastava, e-mail: yashsri4321@gmail.com.}}
 
-\markboth{Manuscript draft, December 2026}{Srivastava: Reading Handwritten Medicine Names}
+\markboth{Manuscript draft, December 2026}{Srivastava: Unseen Drug Names and Wrong-Drug Outputs}
 
 \maketitle
 
 \begin{abstract}
-A machine reader of handwritten prescriptions is useful only if it reads medicine names exactly and, when it cannot,
-says so instead of writing another real drug. We adapt HTR-VT, a vision transformer for handwritten text recognition,
-to the RxHandBD word images of Bangladeshi prescriptions in two stages under a protocol registered before each run:
-training on IAM English handwriting, then fine-tuning on 4,017 prescription words. On validation, IAM pre-training
-lowered character error from 14.39\% (same training from scratch) to 12.21\%. Averaging three seeds frame by frame
-deleted characters because independently fine-tuned seeds place their CTC peaks up to a frame apart; averaging
-sequence likelihoods fixed this. Decoding against a national drug list with a likelihood margin raised validation exact
-reads from 60.3\% to 67.3\%. On the 1,115-word official test set, read once with every setting fixed, the system read
-39.6\% of names exactly (60.5\% ignoring case) at 26.3\% character error, and 29.8\% of its outputs were a different
-real drug, against 16.8\% without the lexicon. Half the test names never occur in training, against a fifth of the
-validation names; on names seen in training, case-insensitive accuracy was 78.0\% on test and 77.6\% on validation.
-Calibration fitted on validation did not transfer (calibration error 13.6\% on test), and abstaining on 30\% of words
-left 29.4\% of accepted words wrong. Lexicon decoding raised accuracy on both test sets and raised the wrong-drug rate on
-both; on this evidence neither the reader nor its confidence is safe for unsupervised use.
+Handwritten prescription readers are usually evaluated on a random split of one dataset and reported by accuracy.
+We show that this hides two things that matter for patient safety. We fine-tune an IAM-pretrained vision transformer
+(HTR-VT) on 4,017 RxHandBD prescription words, fix every choice on a 446-word validation split under a registered
+protocol, and read the official test set once. On validation the system read 67.3\% of medicine names exactly; on the
+1,115-word test set, 39.6\% (60.5\% ignoring case). Half the test names never occur in training against a fifth of the
+validation names, and reweighting the validation results to the test set's mix of seen and unseen names predicts test
+case-insensitive accuracy (59.1\%, 95\% CI $[54.2,64.7]$, observed 60.4\%) and the rate of outputs that are a different
+real drug (28.4\% $[22.7,33.5]$, observed 29.8\%). Second, decoding against a national drug list raised accuracy on both
+test sets and raised that wrong-real-drug rate on both: from 16.8\% to 29.8\% on RxHandBD and from 2.2\% to 23.5\% on
+Doctor's BD. Calibrated abstention did not remove the confident wrong drugs. Along the way, IAM pre-training lowered
+validation character error by 2.2 points against training from scratch, and combining independently fine-tuned seeds
+required averaging sequence likelihoods because their CTC peaks are not aligned. We recommend that prescription readers
+report the unseen-name share of their test data, accuracy separately for seen and unseen names, and the wrong-real-drug
+rate.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -61,12 +62,25 @@ which modern recognisers are trained. And the usual fix for a near-miss reading,
 drug dictionary~\cite{roy2026yolotrocr,deng2026lexicon}, turns some unreadable words into confident wrong drugs, which
 Deng notes is the dangerous case~\cite{deng2026lexicon}.
 
-This paper follows a two-stage plan. We first train and evaluate recognisers on the IAM database of English
-handwriting~\cite{marti2002iam}, where writer-independent splits and large training data exist, and choose the HTR-VT
-vision transformer~\cite{li2024htrvt}. We then adapt it to RxHandBD prescription words and ask four questions, each
-answered on validation data under a decision rule fixed before the run: how much the IAM stage helps; how three
-independently fine-tuned seeds are best combined; how much a drug lexicon helps and how many wrong real drugs it
-creates; and whether the model's own confidence can withhold those wrong drugs.
+This paper adapts a handwriting recogniser to prescription words and evaluates it the way a deployment would meet it:
+choices fixed on validation, then one read of a held-out test set, with the wrong-real-drug rate reported beside
+accuracy. The recogniser is the HTR-VT vision transformer~\cite{li2024htrvt}, trained first on the IAM database of
+English handwriting~\cite{marti2002iam} and then fine-tuned on RxHandBD. Our contributions are:
+\begin{enumerate}
+\item \emph{The unseen-name effect.} A validation split drawn from the training data overstated exact accuracy on the
+official test set by 28 points. We show that the share of names unseen in training accounts for most of the gap:
+validation results reweighted to the test mix predict test case-insensitive accuracy and wrong-drug rate within their
+confidence intervals.
+\item \emph{The lexicon trade-off.} We measure the wrong-real-drug rate before and after lexicon decoding on two test
+sets. A likelihood margin rule recovers most of the accuracy gain of forced lexicon decoding at a lower wrong-drug
+rate, but every lexicon variant raises that rate.
+\item \emph{Abstention and its limit.} Among four confidence scores, the per-character sequence likelihood and seed
+agreement rank errors best; calibration fitted on validation did not transfer to test, and the confident wrong drugs
+survive abstention.
+\item \emph{Transfer and ensembling.} Under an equal from-scratch control, IAM pre-training lowered validation
+character error by 2.2 points, and seeds fine-tuned from different IAM models need sequence-level, not frame-level,
+ensembling.
+\end{enumerate}
 
 % =====================================================================================================
 \section{Related work}\label{sec:related}
@@ -239,9 +253,9 @@ Confidence & per-character likelihood, Platt on val-A\\
 
 % =====================================================================================================
 \section{Results}\label{sec:results}
-All numbers in this section are on val-A (446 images).
+Sections~\ref{sec:res-zero} to~\ref{sec:res-conf} report val-A (446 images); Section~\ref{sec:test} reports the single test read.
 
-\subsection{Zero-shot reading and the IAM stage}
+\subsection{Zero-shot reading and the IAM stage}\label{sec:res-zero}
 Without prescription training the IAM model read medicine names as near-misses (``Indiver'' as ``gndivel'') and
 reached 51.8\% CER and 3.0\% exact reads at the chosen width factor $f=1.5$, which gave the lowest CER for every
 seed. Table~\ref{tab:transfer} compares fine-tuning from IAM with training from scratch. Fine-tuning from IAM lowered
@@ -301,7 +315,7 @@ rises to a plateau while WRD keeps rising, from 11.4\% with no lexicon to 17.3\%
 added accuracy and most of the added wrong drugs come from the same step: an image whose free reading is a near-miss is
 moved to the nearest drug name, which is right more often than not, and otherwise is a different medicine.
 
-\subsection{Confidence and abstention}
+\subsection{Confidence and abstention}\label{sec:res-conf}
 Table~\ref{tab:conf} compares the four confidence scores. The candidate posterior, the score registered first, ranked
 errors poorly (AURC 24.5\%); a likely reason, not tested, is that the lexicon search often returns one dominant
 candidate even when it is wrong. The
@@ -364,13 +378,54 @@ Forced lexicon & 19.27 & 51.67 & 70.38 & 29.62\\
 \end{tabular}
 \end{table}
 
-Accuracy on RxHandBD test is far below validation (39.6\% against 67.3\% exact). The main reason is the split: val-A
-was drawn from the official training set, where names repeat, and 21\% of its images carry a name absent from train-A;
-in the official test set the share is 52\%. On the 531 test images whose name occurs in training, the adopted system
-read 56.3\% exactly and 78.0\% ignoring case, close to its 77.6\% case-folded validation accuracy; on the 584 unseen
-names it read 24.3\% and 44.5\%. Case is a second cause: test labels are title case more often than training labels
-(82.8\% against 70.3\%), and 203 free readings (18\%) were wrong only in case.
+Accuracy on RxHandBD test is far below validation (39.6\% against 67.3\% exact). Val-A was drawn from the official
+training set, where names repeat: 21\% of its images carry a name absent from train-A, against 52\% of test images.
+Table~\ref{tab:gap} splits both sets by whether the name occurs in train-A and reweights the validation strata to the
+test mix (47.6\% seen). The reweighted validation estimate matches the test result for case-insensitive accuracy and
+for the wrong-real-drug rate. Exact accuracy remains 9 points below the reweighted estimate, which is consistent with a
+shift in case: test labels are title case more often than training labels (82.8\% against 70.3\%), and 203 free
+readings (18\%) were wrong only in case. Within strata the two sets differ in opposite directions, seen names being
+read worse on test (78.0\% against 89.8\% case-insensitive) and unseen names better (44.5\% against 31.2\%, from only 93
+validation images), so part of the overall match is these shifts cancelling. RxHandBD has no writer identifiers, so a
+writer shift cannot be tested.
 
+\begin{table}[t]
+\caption{Seen and unseen names: val-A reweighted to the test-A mix (adopted decoder; stratified bootstrap CI)}\label{tab:gap}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Case-insensitive \% & Exact \% & WRD \%\\
+\midrule
+val-A, seen (353) & 89.8 & 79.3 & 9.9\\
+val-A, unseen (93) & 31.2 & 21.5 & 45.2\\
+val-A, as split & 77.6 & 67.3 & 17.3\\
+val-A, reweighted & 59.1 [54.2, 64.7] & 49.0 [44.3, 54.0] & 28.4 [22.7, 33.5]\\
+\midrule
+test-A, seen (531) & 78.0 & 56.3 & 15.1\\
+test-A, unseen (584) & 44.5 & 24.3 & 43.2\\
+test-A, all & 60.4 & 39.6 & 29.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.72\columnwidth,xlabel={Wrong real drug, \% of outputs},
+  ylabel={Exact reads, \%},xmin=0,xmax=47,ymin=10,ymax=72,legend pos=south east,legend style={font=\scriptsize},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},grid=major,grid style={gray!20}]
+\addplot[mark=*,mark size=1.4pt,blue!70!black] table[x=wrd,y=exact]{figures/trade_val.dat};
+\addplot[mark=square*,mark size=1.4pt,red!70!black] table[x=wrd,y=exact]{figures/trade_testA.dat};
+\addplot[mark=triangle*,mark size=1.8pt,green!45!black] table[x=wrd,y=exact]{figures/trade_dbd.dat};
+\legend{RxHandBD val-A,RxHandBD test-A,Doctor's BD test}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact reads against the wrong-real-drug rate for each decoder: free reading (leftmost point of each curve),
+hybrid lexicon decoding with $\delta=0,1,2,4,8,16$, and forced lexicon decoding (rightmost). Data from the saved
+predictions of each run.}\label{fig:trade}
+\end{figure}
+
+Fig.~\ref{fig:trade} plots exact accuracy against the wrong-real-drug rate for every decoder on the three sets.
 Lexicon decoding with the margin added 4.1 exact points on RxHandBD test (95\% CI $[+2.5,+5.7]$) and 30.1 on Doctor's
 BD, whose every name is in the lexicon; on both sets it also raised WRD, to 29.8\% and 23.5\%. Calibration fitted on
 val-A did not transfer: the expected calibration error of the confidence was 13.6\% on RxHandBD test against 3.7\% on
@@ -433,14 +488,13 @@ a test collected with doctor identifiers are the next steps. A doctor-disjoint t
 the same protocol, is planned.
 
 \section{Conclusion}
-Training a vision-transformer recogniser on general English handwriting before prescription words lowered character
-error against the same training from scratch, and combining independently fine-tuned seeds required scoring whole
-strings because their CTC peaks are not aligned. On the official RxHandBD test set, read once, the adopted system read
-39.6\% of medicine names exactly and 60.5\% ignoring case; on names seen in training it matched validation, and on the
-half of test names never seen in training it read 24\% exactly. A drug lexicon raised accuracy on both test sets and
-raised the share of outputs that are a different real drug, to 29.8\% on RxHandBD. Confidence calibrated on validation
-did not transfer, and abstention left about a quarter of accepted outputs wrong. A prescription reader should report its
-wrong-drug rate beside its accuracy, and should be validated on names it has not seen.
+A random validation split of a prescription dataset shares most of its names with training, and it overstated exact
+accuracy on the official test set by 28 points; reweighted to the test set's share of unseen names, the same validation
+results predicted test case-insensitive accuracy and wrong-drug rate. Lexicon decoding raised accuracy on two test sets
+and raised the share of outputs that name a different real drug on both, to 29.8\% and 23.5\%, and calibrated abstention
+did not remove these confident errors. IAM pre-training and sequence-level ensembling improved the recogniser, but the
+evaluation, not the recogniser, decided what we could claim. Prescription readers should report the unseen-name share
+of their test data, accuracy for seen and unseen names separately, and the wrong-real-drug rate.
 
 \section*{Data and code availability}
 RxHandBD, Doctor's BD and the Bangladesh medicinal products list are public under CC BY 4.0; IAM is licensed for
