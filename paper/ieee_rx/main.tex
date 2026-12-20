@@ -26,18 +26,18 @@ Lexicon Decoding and the Wrong-Drug Problem}
 \begin{abstract}
 A machine reader of handwritten prescriptions is useful only if it reads medicine names exactly and, when it cannot,
 says so instead of writing another real drug. We adapt HTR-VT, a vision transformer for handwritten text recognition,
-to the RxHandBD word images of Bangladeshi prescriptions in two stages under a protocol registered before each run.
-The recogniser is first trained on IAM English handwriting (4.18\% test character error rate with a three-seed ensemble
-and language model) and then fine-tuned on 4,017 prescription words. On 446 validation words, IAM pre-training lowered
-character error from 14.39\% (same training from random initialisation) to 12.21\% (difference $-2.18$ points, 95\% CI
-$[-3.23,-1.14]$); without fine-tuning the IAM model read 3\% of names exactly. Averaging the three seeds frame by frame
-deleted characters, because independently fine-tuned seeds place their CTC peaks up to a frame apart; averaging each
-seed's sequence likelihood instead raised exact reads from about 58\% for single seeds to 60.3\%. Decoding against a
-national drug list plus the training labels, with a likelihood margin that keeps the free reading when no entry fits,
-raised exact reads to 67.3\% (77.6\% ignoring case) and lowered character error to 10.5\%. The same step raised the
-share of outputs that were a different real drug from 11.4\% to 17.3\%. The best confidence score, the per-character
-sequence likelihood, cut error from 22.4\% to 13.8\% at 70\% coverage, but confidently wrong real-drug names kept the
-error above 13\% at any coverage. Test-set results are pending the single registered test read.
+to the RxHandBD word images of Bangladeshi prescriptions in two stages under a protocol registered before each run:
+training on IAM English handwriting, then fine-tuning on 4,017 prescription words. On validation, IAM pre-training
+lowered character error from 14.39\% (same training from scratch) to 12.21\%. Averaging three seeds frame by frame
+deleted characters because independently fine-tuned seeds place their CTC peaks up to a frame apart; averaging
+sequence likelihoods fixed this. Decoding against a national drug list with a likelihood margin raised validation exact
+reads from 60.3\% to 67.3\%. On the 1,115-word official test set, read once with every setting fixed, the system read
+39.6\% of names exactly (60.5\% ignoring case) at 26.3\% character error, and 29.8\% of its outputs were a different
+real drug, against 16.8\% without the lexicon. Half the test names never occur in training, against a fifth of the
+validation names; on names seen in training, case-insensitive accuracy was 78.0\% on test and 77.6\% on validation.
+Calibration fitted on validation did not transfer (calibration error 13.6\% on test), and abstaining on 30\% of words
+left 29.4\% of accepted words wrong. Lexicon decoding raised accuracy on both test sets and raised the wrong-drug rate on
+both; on this evidence neither the reader nor its confidence is safe for unsupervised use.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -264,7 +264,8 @@ Fine-tuned from IAM & \textbf{12.21} & \textbf{58.00} & \textbf{68.61} & \textbf
 \end{tabular}
 \end{table}
 
-% EXP-P1d (adding Doctor's BD training images) is running; its result and adoption decision are added here.
+Adding the 3,120 Doctor's BD training images to fine-tuning (three seeds) gave a mean validation CER of 12.39\%
+against 12.21\%, short of the registered 0.5-point improvement, so the RxHandBD-only seeds were kept.
 
 \subsection{Combining seeds and lexicon decoding}\label{sec:res-dec}
 Averaging frame posteriors of the three fine-tuned seeds gave 53.4\% exact reads, below every single seed
@@ -339,11 +340,44 @@ label-free threshold, which held near its target on IAM, consequently accepts no
 10\%; it reports that the target cannot be met instead of meeting it falsely.
 
 \subsection{Test evaluation}\label{sec:test}
-The test read is pending. It applies the fixed configuration (three fine-tuned seeds, or the Doctor's BD variant if
-EXP-P1d is adopted; sequence-level ensemble; lexicon decoding with $\delta=8$; per-character likelihood with the
-val-A Platt fit) once to the 1,115 test-A images, and then to the 780 Doctor's BD test images, reporting CER, exact
-and case-folded accuracy, accuracy on unseen names, WRD, risk and WRD at 100, 90, 80 and 70\% coverage, and the
-label-free thresholds, with image-bootstrap intervals.
+The fixed configuration was applied once to the 1,115 RxHandBD test images and once to the 780 Doctor's BD test images
+(Table~\ref{tab:test}); no Doctor's BD image was used in training.
+
+\begin{table}[t]
+\caption{Single test read with all settings fixed on val-A}\label{tab:test}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Decoder & CER \% & Exact \% & Case-fold. \% & WRD \%\\
+\midrule
+\multicolumn{5}{l}{RxHandBD test-A (1,115; 52\% unseen names)}\\
+Single seeds (mean) & 28.09 & 34.08 & 51.42 & --\\
+Sequence ensemble, free & 27.24 & 35.43 & 53.63 & 16.77\\
+Hybrid $\delta=8$ (adopted) & \textbf{26.25} & \textbf{39.55} & \textbf{60.45} & 29.78\\
+Forced lexicon & 27.82 & 36.41 & 56.41 & 43.59\\
+\midrule
+\multicolumn{5}{l}{Doctor's BD test (780; all names in the lexicon)}\\
+Sequence ensemble, free & 29.29 & 17.69 & 26.03 & 2.18\\
+Hybrid $\delta=8$ (adopted) & 20.73 & 47.82 & 65.51 & 23.46\\
+Forced lexicon & 19.27 & 51.67 & 70.38 & 29.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy on RxHandBD test is far below validation (39.6\% against 67.3\% exact). The main reason is the split: val-A
+was drawn from the official training set, where names repeat, and 21\% of its images carry a name absent from train-A;
+in the official test set the share is 52\%. On the 531 test images whose name occurs in training, the adopted system
+read 56.3\% exactly and 78.0\% ignoring case, close to its 77.6\% case-folded validation accuracy; on the 584 unseen
+names it read 24.3\% and 44.5\%. Case is a second cause: test labels are title case more often than training labels
+(82.8\% against 70.3\%), and 203 free readings (18\%) were wrong only in case.
+
+Lexicon decoding with the margin added 4.1 exact points on RxHandBD test (95\% CI $[+2.5,+5.7]$) and 30.1 on Doctor's
+BD, whose every name is in the lexicon; on both sets it also raised WRD, to 29.8\% and 23.5\%. Calibration fitted on
+val-A did not transfer: the expected calibration error of the confidence was 13.6\% on RxHandBD test against 3.7\% on
+val-A. Risk fell from 39.6\% at full coverage to 29.4\% at 70\% coverage, with different real drugs making up 22.6\% of
+accepted words, and seed agreement ranked test errors better than the per-character likelihood chosen on validation
+(AURC 28.8\% against 32.0\%). On Doctor's BD the same confidence lowered WRD among accepted words from 23.5\% to 8.8\%
+at 70\% coverage and 5.6\% at 50\%. The label-free threshold accepted no word at a 5\% target on either set.
 
 % =====================================================================================================
 \section{Comparison with existing work}\label{sec:compare}
@@ -352,8 +386,9 @@ possible: the studies use different data, crop sizes, label sets and splits, and
 test-A split of RxHandBD. The closest setting is the look-alike drug-name release~\cite{ocrlasa2026}, which also uses
 RxHandBD and Doctor's BD and measures a wrong-drug rate; it changes training to separate confusable names, while we
 leave training unchanged and measure how decoding and abstention move the same quantity. Roy et al.\ report a gain of
-1.6 points from dictionary refinement~\cite{roy2026yolotrocr}; on our data the comparable step, forced lexicon
-decoding, gained 6.1 points of exact reads but raised WRD by 12.1 points, a cost that accuracy alone does not show.
+1.6 points from dictionary refinement~\cite{roy2026yolotrocr}; on our validation data the comparable step, forced
+lexicon decoding, gained 6.1 points of exact reads and raised WRD by 12.1 points, and on RxHandBD test it gained 1.0
+point and raised WRD by 26.8 points, a cost that accuracy alone does not show.
 
 \begin{table}[t]
 \caption{What prescription-reading studies measure}\label{tab:lit}
@@ -384,11 +419,12 @@ latency has not been measured.
 
 \section{Limitations}\label{sec:limits}
 RxHandBD has no writer or doctor identifiers, so the split is not writer-independent and test-A may share writers with
-training data. Test-A was inspected by an earlier model of ours before this protocol. Val-A has 446 images, so
-differences of one or two points in exact accuracy are not resolved, and the decoder, $\delta$ and confidence score were
-all chosen on it; two of those choices were added after a validation result. Labels follow the writers' spellings and
+training data. Test-A was inspected by an earlier model of ours before this protocol. Val-A was drawn from the official training set and shares most of its names with train-A, so it overstated test
+accuracy and the calibration fitted on it did not transfer; a validation set with the test set's share of unseen names
+would have been the right design. Val-A has 446 images, and the decoder, $\delta$ and confidence score were all chosen
+on it; two of those choices were added after a validation result. Labels follow the writers' spellings and
 sometimes include dosage-form prefixes, which no lexicon covers. The lexicon is national; Indian prescriptions would need
-another list. Only one architecture was adapted. The test read is pending.
+another list. Only one architecture was adapted.
 
 \section{Future work}\label{sec:future}
 The wrong-real-drug outputs that survive abstention are the main obstacle. Scores that use the second-best lexicon
@@ -397,13 +433,14 @@ a test collected with doctor identifiers are the next steps. A doctor-disjoint t
 the same protocol, is planned.
 
 \section{Conclusion}
-On RxHandBD validation data, training a vision-transformer recogniser on general English handwriting before
-prescription words lowered character error by 2.2 points against the same training from scratch. Combining
-independently fine-tuned seeds required scoring whole strings, because their CTC peaks are not aligned. A drug lexicon
-with a likelihood margin raised exact reads from 60.3\% to 67.3\%, and also raised the share of outputs that are a
-different real drug from 11.4\% to 17.3\%. Calibrated abstention removed part of the remaining errors but not the
-confident wrong drugs. Accuracy alone overstates what a lexicon contributes to safety; a prescription reader should
-report both.
+Training a vision-transformer recogniser on general English handwriting before prescription words lowered character
+error against the same training from scratch, and combining independently fine-tuned seeds required scoring whole
+strings because their CTC peaks are not aligned. On the official RxHandBD test set, read once, the adopted system read
+39.6\% of medicine names exactly and 60.5\% ignoring case; on names seen in training it matched validation, and on the
+half of test names never seen in training it read 24\% exactly. A drug lexicon raised accuracy on both test sets and
+raised the share of outputs that are a different real drug, to 29.8\% on RxHandBD. Confidence calibrated on validation
+did not transfer, and abstention left about a quarter of accepted outputs wrong. A prescription reader should report its
+wrong-drug rate beside its accuracy, and should be validated on names it has not seen.
 
 \section*{Data and code availability}
 RxHandBD, Doctor's BD and the Bangladesh medicinal products list are public under CC BY 4.0; IAM is licensed for
