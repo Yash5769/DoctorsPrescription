@@ -1,0 +1,71 @@
+{
+  "aurc_per_char_likelihood": {
+    "val": 0.1326862029775886,
+    "testA": 0.32009912453849365,
+    "dbd": 0.22450445519357987
+  },
+  "examples": {
+    "correct": [
+      {
+        "id": "P0694",
+        "reference": "Dexter",
+        "free": "Dexter",
+        "output": "Dexter"
+      },
+      {
+        "id": "P0731",
+        "reference": "vigorex",
+        "free": "vigorex",
+        "output": "vigorex"
+      }
+    ],
+    "lexicon_fixed": [
+      {
+        "id": "P0155",
+        "reference": "Follison",
+        "free": "Follisou",
+        "output": "Follison"
+      },
+      {
+        "id": "P0599",
+        "reference": "Anfree",
+        "free": "Anfnee",
+        "output": "Anfree"
+      }
+    ],
+    "wrong_real_drug": [
+      {
+        "id": "P0900",
+        "reference": "gascon",
+        "free": "Gaoron",
+        "output": "Garcon"
+      },
+      {
+        "id": "P0846",
+        "reference": "demelon",
+        "free": "Derolon",
+        "output": "Derolon"
+      }
+    ],
+    "case_only": [
+      {
+        "id": "P0458",
+        "reference": "xyflo",
+        "free": "Xyflo",
+        "output": "Xyflo"
+      },
+      {
+        "id": "P0930",
+        "reference": "Fenix-v",
+        "free": "Fenix-v",
+        "output": "Fenix-V"
+      }
+    ]
+  },
+  "test_class_counts": {
+    "correct": 374,
+    "lexicon_fixed": 67,
+    "wrong_real_drug": 332,
+    "case_only": 233
+  }
+}
