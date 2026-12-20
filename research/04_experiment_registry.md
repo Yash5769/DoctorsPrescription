@@ -832,3 +832,21 @@ CVL test, 8,847 lines, 283 writers, no CVL training. Float16 tie lines (A2) in t
 - EXP-P2 (frame-averaged ensemble): ensemble greedy word accuracy 53.36% (below each single seed; diagnosis in protocol P-A5); best hybrid (delta 8) 66.82%.
 - EXP-P2-SEQ (sequence-level ensemble): greedy 60.31%, CER 11.78%; lexicon-forced 66.37%; hybrid delta 8 **67.26%** (case-folded 77.58%, CER 10.53%, unseen names 21.51%), +6.95 points over sequence-ensemble greedy [+4.48, +9.64]. Adopted. Wrong-real-drug outputs: 11.43% (greedy) -> 17.26% (adopted) -> 23.54% (forced).
 - EXP-P3: AURC (case-folded errors) S1 candidate posterior 24.49%, S2 seed agreement 15.52%, S3 mean log-likelihood per character 13.27%, S4 margin 24.23%; oracle 2.75%. S3 adopted, Platt-calibrated on val-A (ECE 3.72%). Risk 22.42% at full coverage, 15.97% at 80%, 13.78% at 70%, 13.45% at 50%; wrong real drug among accepted stays near 12%. Label-free thresholds give 0% coverage at the 5% target and 6.95% at 10% (two-fold val-A: similar), i.e. the rule abstains rather than meet a target it cannot reach.
+
+### EXP-P1d result (2026-12-20, val-A, references whitespace-normalised per P-A3)
+Three seeds fine-tuned from IAM B3 on train-A + Doctor's BD train (7,137 images). Best val-A CER 12.37 / 12.63 / 12.17% (iterations 9,000 / 15,500 / 9,500), mean 12.39%, exact-word accuracy 58.00%. EXP-P1: 12.21%, 58.00%. Rule (adopt if val-A CER improves by >= 0.5 points): **not adopted**; P1 seeds remain the final recognisers. Adding Doctor's BD did not help RxHandBD reading.
+
+### EXP-P-T: the single test read, started 2026-12-20 after all choices were fixed
+Configuration fixed on val-A: EXP-P1 seeds 1-3; sequence-level ensemble; hybrid lexicon decoding, delta 8 (`research/results/EXP-P2-SEQ/settings.json`); confidence = per-character likelihood with the val-A Platt fit (`research/results/EXP-P3/fit.json`). Applied once to RxHandBD test-A (1,115 images) and once to the Doctor's BD test set (780 images), with references whitespace-normalised. Nothing is chosen on these results.
+
+### EXP-P-T results (2026-12-20; `research/results/EXP-P-T`)
+**RxHandBD test-A (1,115 images; 584 = 52% with a label absent from train-A, against 21% in val-A; 76.0% of references are lexicon entries, case-folded, against 85.0% in val-A).**
+- Single seeds, greedy: CER 27.84 / 28.42 / 28.01%, exact 34.53 / 33.81 / 33.90% (val-A: 12.21% / 58.00%).
+- Sequence-ensemble free reading: CER 27.24%, exact 35.43%, case-folded 53.63%, WRD 16.77%.
+- Adopted (hybrid, delta 8): CER 26.25%, exact **39.55%**, case-folded **60.45%**, unseen names 24.32%, **WRD 29.78%**; +4.13 exact points over the free reading [+2.51, +5.74]. Forced lexicon: exact 36.41%, WRD 43.59%.
+- Seen vs unseen names (adopted): seen (531) exact 56.3%, case-folded 78.0% (val-A 77.58%); unseen (584) exact 24.3%, case-folded 44.5%. Case-only errors (free reading): 203 images; test-A labels are Title case more often than train-A (82.8% vs 70.3%).
+- Confidence (val-A choice, per-character likelihood + val-A Platt): ECE 13.64% (val-A 3.72%); risk 39.55% at full coverage, 32.96% at 80%, 29.36% at 70%; WRD among accepted 22.56% at 70%. AURC: seed agreement 28.81% < per-character likelihood 32.01% < margin 43.53% ~ candidate posterior 43.47% (the val-A ranking of the first two is reversed). Label-free thresholds accept 0% (5% target) and 1.5% (10% target).
+**Doctor's BD test (780 images; no Doctor's BD training, P1d not adopted; every reference is a lexicon entry).**
+- Free reading: CER 29.29%, exact 17.69%, WRD 2.18%. Adopted: CER 20.73%, exact 47.82%, case-folded 65.51%, WRD 23.46% (+30.13 exact points [+26.92, +33.46]). Forced lexicon: exact 51.67%, WRD 29.62%.
+- Confidence: ECE 14.64%; risk 34.49% -> 24.54% at 70% coverage -> 23.33% at 50%; WRD among accepted 23.46% -> 8.79% at 70% -> 5.64% at 50%; per-character likelihood has the lowest AURC (22.45%).
+**Reading.** Val-A, drawn from the official training set, shares most of its names with train-A and overstates accuracy on the official test set, which is half unseen names. On names seen in training, case-folded accuracy on test matches val-A. Lexicon decoding helps accuracy on both test sets and raises the wrong-real-drug rate on both; validation calibration does not transfer to test-A.

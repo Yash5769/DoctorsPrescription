@@ -1,0 +1,1116 @@
+id	reference	greedy	chosen	confidence
+P0001	Nexcital	Nexcital	Nexcital	0.8176
+P0002	Inderen	Inderer	Indever	0.0715
+P0003	Indever	Indever	Indever	0.9982
+P0004	Losita	Losita	Losita	0.9950
+P0005	Rivotril	Rivotril	Rivotril	0.9954
+P0006	Asynta	Asynta	Asynta	0.9946
+P0007	Napa	Napa	Napa	0.9964
+P0008	Econate	econate	econate	0.5030
+P0009	Exeptim	Exeptimo	Exephin	0.0015
+P0010	Napa	Napa	Napa	0.9396
+P0011	Kacin	Kacin	Kacin	0.9397
+P0012	Lubilay	lutilax	lutilax	0.9868
+P0013	T-Cef	T-cef	T-Cef	0.0332
+P0014	Algin	Algin	Algin	0.9995
+P0015	Dexter	Dexter	Dexter	0.9999
+P0016	Escilex	Eslilex	Eslilex	0.9992
+P0017	Traxy 500	Traxylboo	Traxylboo	1.0000
+P0018	Setra	Setra	Setra	0.9989
+P0019	HPR DS	hox Ds	hpr ds	0.0295
+P0020	palpitation	palpiration	palpiration	1.0000
+P0021	Napa	galoctorhia	galoctorhia	1.0000
+P0022	Kacin	prolactin	prolactin	1.0000
+P0023	Zimax	Xinc B	Xinc B	0.9181
+P0024	Dexter	zimax	zimax	0.9914
+P0025	Panied	Flamex	Flamex	0.9975
+P0026	Nimens	Paaieel	Paaieel	0.9999
+P0027	Elija	Niomens	Normens	0.0004
+P0028	Comet	elisa	elisa	0.7628
+P0029	bengel	Comet	Comet	0.5161
+P0030	Relvis	bergel	Sergel	0.1783
+P0031	Medroxy	Relvis	Relvis	0.5258
+P0032	myosit	Medraxc	Medroxy	0.0939
+P0033	Furocef	Myosit	Myosit	0.5104
+P0034	Torat	Furocef	Furocef	0.9998
+P0035	Dextal	torat	torax	0.0011
+P0036	Thyrox	dextac	dextac	0.6764
+P0037	Voligel	reven	reufen	0.0004
+P0038	Sandin	rm	pm	0.1687
+P0039	Paloxi	Sandin	Sardin	0.1459
+P0040	Domin	Paloxi	Paloxi	0.9959
+P0041	Sergel	Domin	Domin	0.9768
+P0042	HPR DS	Ecryd	Ecryd	1.0000
+P0043	Nitrofur	Colica	Colicon	0.0182
+P0044	Doxycap	Nilrofur	Nitrofur	0.0241
+P0045	???	Doxycap	Doxycap	1.0000
+P0046	Omep	Xpa	Xpa	0.9533
+P0047	Doxycap	Omep	Omep	0.9794
+P0048	Robac	Dorycap	Doxycap	0.0017
+P0049	Omep	Rolac	Rolac	0.8587
+P0050	CORTAN	Omep	Omep	0.9619
+P0051	VASCO	Cortan	Cortan	0.6487
+P0052	Losectil	vasco	vasco	0.9973
+P0053	Paloxi	losectl	losectil	0.0361
+P0054	Precabil	Monaclav	Moxaclav	0.0101
+P0055	Fougest	precohil	Precodil	0.0193
+P0056	Omep	Frugust	Frugust	1.0000
+P0057	RUPIN	Sultrlin	Sultolin	0.0028
+P0058	FEXO	Rupin	Rupin	0.9093
+P0059	Omep	Fexo	Fexo	0.5769
+P0060	Maxpro	viscotatox	viscotatox	1.0000
+P0061	Sergel	Nexpro	Napro	0.0183
+P0062	Disopan	Sertaxos	Sertaxos	1.0000
+P0063	Indever	Dsopan	Disopan	0.1438
+P0064	N-MAX SO	Indevel 10	Indevel 10	1.0000
+P0065	Sergel	Nemax so	Nemax so	1.0000
+P0066	Domin	Seelizo	Seclo	0.3597
+P0067	Profenid Gel	Dicaltel	Dicaltrol	0.0033
+P0068	Rudi 120	Profend Sl	Profend Sl	1.0000
+P0069	Sergel	Reditil z0	Reditil z0	1.0000
+P0070	Indever 10	Seselro	Seselro	1.0000
+P0071	Etorix	Inderer P10	Inderer P10	1.0000
+P0072	Traxyl	nexcital 1	nexcital 1	0.9998
+P0073	Apeelo	Traxyl	Traxyl	0.9991
+P0074	myolax	Cinouam plus	Cinouam plus	1.0000
+P0075	Tenocab	Menauil 16	Menaril	0.0532
+P0076	Mixit	tenocab	tenocab	0.9840
+P0077	Radifil	Bicofyplu	Bicofyplu	0.9999
+P0078	Nervion	decalD	decal	0.0211
+P0079	Povital	remo 0	remo 0	1.0000
+P0080	Napa	naplas	naplas	1.0000
+P0081	Voligel	voligel	voligel	0.6091
+P0082	Apeelo	Apeclo	Apeclo	0.9515
+P0083	Radifil	Raditil	Raditil	0.9761
+P0084	Vonocab	vonocab	vonocab	0.7612
+P0085	Thyrox	Thyrox	Thyrox	0.9999
+P0086	Voligel	Voligel	Voligel	0.5049
+P0087	Etorix	etorix	etorix	0.9960
+P0088	Apeelo	Apeclo	Apeclo	0.9959
+P0089	myolax	Myolax	Myolax	0.9030
+P0090	Nervion	nervion	nervion	0.9854
+P0091	Esahil	Esotil	Esotil	0.9793
+P0092	Kinate	Kinate	Kinate	1.0000
+P0093	Frulae	Frulac	Frulac	0.9981
+P0094	Mixit	mixit	mixit	0.7693
+P0095	Radifil	Raditil	Raditil	0.6043
+P0096	Nervion	neprion	nerrion	0.1030
+P0097	Povital	povital	povital	0.7417
+P0098	Fylox	fylox	fylox	0.6557
+P0099	Vonocab	vonocab	vonocab	0.8293
+P0100	Etorix	etorix	etorix	0.8447
+P0101	Telmacal	Telmacal	Telmacal	0.7557
+P0102	Rosu	Rosu	Rosu	0.8797
+P0103	Apeelo	Apeclo	Apeclo	0.9997
+P0104	Myolax	Fyolax	Myolax	0.1644
+P0105	Cora DX	Cora Dx	Cora-Dx	0.0005
+P0106	Vonocab	Dexnaaf	Dexnaof	0.0069
+P0107	Duloxen	duloxen	duloxen	0.8805
+P0108	Fixocard	fixocard	fixocard	0.9791
+P0109	Pregan	pregan	pregan	0.9134
+P0110	Emep	Emep	Emep	0.9562
+P0111	myotax	myotax	myolax	0.3727
+P0112	Napronex	Napronex	Napronex	0.9946
+P0113	Avloclav	Avloclav	Avloclav	0.9927
+P0114	Klobid	Klabid	Klabid	0.9711
+P0115	Montelon	Montelon	Montelon	0.9661
+P0116	Vonocab	vonocab	vonocab	0.9735
+P0117	Napa	Napa	Napa	0.7658
+P0118	Esohil	Esohil	Esohil	0.8002
+P0119	Vonocab	vonocab	vonocab	0.8286
+P0120	Kinate	Kinate	Kinate	1.0000
+P0121	Ulfix	Ulfix	Ulfix	1.0000
+P0122	Montelon	montelon	montelon	0.5590
+P0123	Ezylife	Enylite	Ezylife	0.1430
+P0124	TRD Couture	Anstal olts	Anstal olts	1.0000
+P0125	Turboclav	Turboclav	Turboclav	0.9932
+P0126	Esotid	Esotid	Esotid	0.9980
+P0127	Nortum	Norium	Norium	0.9906
+P0128	Rupa	Rupa	Rupa	0.9366
+P0129	Montelon	Monteln	Montelon	0.1133
+P0130	Napa one	napa one	napa one	0.9699
+P0131	Apeelo	Apeclo	Apeclo	0.9978
+P0132	Prestal	prestal	prestal	0.9998
+P0133	Cidex	Cidex	Cidex	0.9999
+P0134	Etorix	etorix	etorix	0.8058
+P0135	Esohil	esohil	esohil	0.5527
+P0136	Napa one	Reserix-SR	Reserix-SR	0.9999
+P0137	Nexe	Nexe	Nexe	0.8024
+P0138	Montelon	Baumax 1omg	Baumax 1omg	1.0000
+P0139	Scluprud	soluprud	soluprud	0.8231
+P0140	Synogen	Synogen	Synogen	1.0000
+P0141	Indever	Indevcr	Indever	0.3355
+P0142	Xyflo	Xyflo	Xyflo	0.9682
+P0143	Bilaxe	bilaxe	bilaxe	0.9904
+P0144	Dexnaaf	Dexnaof	Dexnaof	0.9978
+P0145	Xiva	Xiva	Xiva	0.5214
+P0146	Tuspel	Tuspel	Tuspel	0.9931
+P0147	Clavutil	Clavutil	Clavutil	0.9818
+P0148	TRD Couture	TroCoutine	TroCoutine	1.0000
+P0149	Merthomol	Metaomol	Metaomol	1.0000
+P0150	Synogen	Cotalcal	Cotalcal	0.9998
+P0151	Neurou	Neurou	Neural	0.0007
+P0152	Trypt	Tryptin	Tryptin	0.9982
+P0153	Tuspel	Zo-mups	Zo-mups	0.9994
+P0154	Methox	Methox	Methox	0.8298
+P0155	Follison	Follisou	Follison	0.0512
+P0156	Bilaxe	Pulfilro	Pulfibro	0.0015
+P0157	Trilock 10	Trilock 0	Trilock	0.0006
+P0158	Rifagut	Bexibol Bociap	Bexibol Bociap	1.0000
+P0159	Costan	Cortan	Cortan	0.9185
+P0160	Levox	Tevox	Levox	0.0344
+P0161	Cortan	nexe mups	nexe mups	0.7041
+P0162	Limbix	limbix	limbix	0.5027
+P0163	Indever	Indava6o	Indevex	0.0003
+P0164	Xyflo	Zo-mups	Zo-mups	0.9993
+P0165	Bilaxe	mervan	mervan	0.5749
+P0166	Beklo	Beklo	Beklo	0.9962
+P0167	Coragen-D	Coragen-D	Coragen-D	0.9999
+P0168	TRD Coutine	TRD Cutine	TRD Cutine	1.0000
+P0169	prelics CR	prelicn cR	prelicn cR	1.0000
+P0170	Cortan	Cortan	Cortan	0.9658
+P0171	Trilock 10	Trilock 0	Trilock 0	1.0000
+P0172	Brezofil	Brezotil	Brezofil	0.3211
+P0173	Dinovo	Nexe mups	Nexe mups	0.9675
+P0174	Nexemig	Supra Votalin	Supra Votalin	1.0000
+P0175	Elodep 5	Elodep 5	Elodep 5	1.0000
+P0176	Rifagut	Rifagut	Rifagut	0.9992
+P0177	Itoklav 50	ftokine 50	Itokine 50	0.1731
+P0178	Coragen-D	Ursodil 150	Ursodil 150	1.0000
+P0179	Clavutil	Nexe mupro	Nexe mupro	1.0000
+P0180	ALOS	Acos	Acos	0.8491
+P0181	Cortan	Cootan	Cortan	0.0116
+P0182	Bilax	Bilau	Bilan	0.0017
+P0183	Trilock	TrilocR	Trilock	0.5377
+P0184	Nexum Mups 20	nexe mups 2	nexe mups 2	1.0000
+P0185	ocof	ocof	ocof	0.7907
+P0186	Dinovo	Dinovo	Dinovo	0.9774
+P0187	Nexemig	Neumig	Neumig	1.0000
+P0188	Coragen-D	Coragu-D	Coragu-D	1.0000
+P0189	Neuroxen	Neuroxen	Neuroxen	0.9992
+P0190	Rosuva 5	Zomeps 20	Zomeps 20	1.0000
+P0191	Termitan	TintrlM2sl	TintrlM2sl	1.0000
+P0192	Limtab	Dnobou 5/gs	Dnobou 5/gs	1.0000
+P0193	Nexum Mups 20	Lildip 5	Cildip 5	0.3548
+P0194	Limbix	limbix	limbix	0.6312
+P0195	Indever 20	Indevulo 20	Indevulo 20	1.0000
+P0196	Zo.mups 20	Zo-mups 2	Zo-mups	0.0042
+P0197	Mervax	mervan	mervan	0.8006
+P0198	Beklo	Beklo	Beklo	0.9951
+P0199	Coragen-D	Coragu-D	Coragu-D	1.0000
+P0200	Clavutil	Clavtil	Clavutil	0.0470
+P0201	Trilock 10	Trilock0	Trilock	0.0799
+P0202	Brezofil 200	Brezotil 20	Brezotil 20	1.0000
+P0203	Beklo	Beklo	Beklo	0.9964
+P0204	Rifagut	Rifagut	Rifagut	0.9994
+P0205	Zo.mups 20	Zomups	Zo-mups	0.0132
+P0206	Ecosprin Plus	Eaosprin Plus	Ecosprin Plus	0.4502
+P0207	Rosuva 5	Rosuva 5	roswva 5	0.0037
+P0208	Termitan	telmitan	telmitan	0.8222
+P0209	Limtab	dimtab	linatab	0.0003
+P0210	Nexum Mups 20	Nexe mups	Nexe mups	0.8447
+P0211	Clavutil	Clavutil	Clavutil	0.8656
+P0212	Zolfin	Zolfin	Zolfin	0.9908
+P0213	Beklo	Beklo	Beklo	0.9980
+P0214	Zo.mups 20	Zo-mups	Zo-mups	0.9996
+P0215	Neuroxen	Neuroxen	Neuroxen	0.9994
+P0216	TRD Coutine	TroCoutine	TroCoutine	1.0000
+P0217	Methomol	metaomol	metaomol	1.0000
+P0218	Neuroxen	Neuroxen	Neuroxen	0.9991
+P0219	Cor algen-D	Coragen-D	Coragu-D	0.0146
+P0220	DDR 30	DDR 30	DDR 30	1.0000
+P0221	Elodep 5	Elodep 5	Elodep 5	1.0000
+P0222	Itokine	Itokine	Itokine	1.0000
+P0223	Neuming	Neumig	Neumig	1.0000
+P0224	Rivotril	Rivotril	Rivotril	0.8942
+P0225	Duoblock	duoblock	duoblock	0.6693
+P0226	Nexum Mups 20	Nexe mups	Nexe mups	0.9594
+P0227	Clavutil	Clavutil	Clavutil	0.7964
+P0228	Itokine	Itokine	Itokine	0.9999
+P0229	Cinaron	Cinaroy	Cinaron	0.0049
+P0230	Zo.mups 20	Zo-mups	Zo-mups	0.9422
+P0231	Atoz	Ato-premine	Ato-premine	1.0000
+P0232	Sup. Apelz	Sup. Apetiz	Sup. Apetiz	1.0000
+P0233	TRD Coutine	TRDCoutine	TRDCoutine	1.0000
+P0234	Beklo	Beklo	Beklo	0.9170
+P0235	Coralgue D	Coragu-D	Coragu-D	1.0000
+P0236	Zo.mups 20	Zo-mups 20	Zo-mups 20	1.0000
+P0237	Ancor 5	Ancor 5	Ancor 5	1.0000
+P0238	Itolcive 80	Itoline 50	Itokine 50	0.0068
+P0239	Zolfin	zolfin	zolfin	0.9047
+P0240	Coralgue D	Coralgeu-D	Coralgeu-D	0.9994
+P0241	Trilock 10	Triloaco	Triloaco	0.9995
+P0242	Zo.mups 20	Zomups 20	Zomups 20	1.0000
+P0243	Levox	Levox	Levox	0.6717
+P0244	Bilan	Bilau	Bilan	0.0062
+P0245	Trilock	trilock	trilock	0.7517
+P0246	Ambrox	Ambrox	Ambrox	0.9540
+P0247	Nexum Mups 20	Nexe mups 20	Nexe mups	0.0025
+P0248	Texit	texit	texit	0.9869
+P0249	Esomand	esomax	Esomax	0.1415
+P0250	Rolac	Rolac	Rolac	0.9802
+P0251	Max dol	Maxdol	Maxdol	0.5509
+P0252	Bromen	Blomen	blomen	0.2849
+P0253	Nexum Mups 20	nexe mups	nexe mups	0.6533
+P0254	Macrobac	macrobac	macrobac	0.7205
+P0255	Periodontitis	Perextontin	Perextontin	1.0000
+P0256	clavutil	Clavutil	Clavutil	0.9780
+P0257	Esover	esomer	esover	0.1482
+P0258	Rolac	mets1	metsa	0.0577
+P0259	Lestarin	Lestarin	Lestarin	1.0000
+P0260	clavutil	Clavutil	Clavutil	0.9919
+P0261	Esmax	Esmax	Esmax	0.7319
+P0262	Renova	renovil	renovit	0.0161
+P0263	Maxsulin	Taxit zom	Taxit zom	1.0000
+P0264	Brezofil	Brezofil	Brezofil	0.9983
+P0265	Adovas	adoras	adoras	0.9998
+P0266	Monfast	moniast	monfast	0.3536
+P0267	Texit	texit	texit	0.9817
+P0268	Esover	Esovet	esover	0.1857
+P0269	Fixcef Plus	Fixcef plus	Fixcef Plus	0.0086
+P0270	Nexum Mups 20	nexe mup	nexe mups	0.0268
+P0271	Texit	texit	texit	0.9979
+P0272	Alfix	alafix	alafix	1.0000
+P0273	Monfast	monfast	monfast	0.9992
+P0274	Neopenem	Neopenem	Neopenem	0.9954
+P0275	Dexter	Dexter	Dexter	0.9990
+P0276	Emprelina	Empalina	Empalina	0.9760
+P0277	Maxsulin	Mexulin	Mexulin	1.0000
+P0278	Rolip	Rolp	Rolip	0.0008
+P0279	Clonapex	clonupex	clonapex	0.3222
+P0280	Denvar	Denvar	Denvar	0.9635
+P0281	Nexe	nexe	nexe	0.6878
+P0282	Flux	Flux	Flux	0.9325
+P0283	Filmet	filmet	filmet	0.9828
+P0284	??r??	torax	torax	0.7908
+P0285	??r??	torax	torax	0.8768
+P0286	Fixgut	fixgut	fixgut	0.9907
+P0287	Clonapex	clonapex	clonapex	0.9716
+P0288	Ceevit	ceevit	ceevit	0.9613
+P0289	Rafino Forte	Ratinol Forte	Ratinol Forte	0.7008
+P0290	Voltalin	voltalin	voltalin	0.9633
+P0291	BONID	Boaid	Bonaid	0.0053
+P0292	Avolac	Fenisol	renisol	0.0003
+P0293	Xinc B	xincb	xinc b	0.0035
+P0294	Nexum Mups 20	nexe us	nexe mups	0.2321
+P0295	Texit	texit	texit	0.7910
+P0296	Fixgut	Cevinor	Cevinor	1.0000
+P0297	Nexe	nexe	nexe	0.9694
+P0298	Alc	Alc	Alc	0.9996
+P0299	Indo	Indo	Indo	0.9869
+P0300	Nexe	nexe	nexe	0.9486
+P0301	Seko	Seko	Seko	0.9997
+P0302	Nexe	Naxe	Nexe	0.0167
+P0303	Zolivox	Zalivox	Zolivox	0.0108
+P0304	Renova	Renova	Renova	0.9511
+P0305	Fixgut	Fixgut	Fixgut	0.8544
+P0306	Alcet	Alcet	Alcet	0.9067
+P0307	Spilac	Spilac	Spilac	0.9997
+P0308	Avolac	Avolac	Avolac	0.9930
+P0309	Abicon	Abicon	Abicon	0.9615
+P0310	Xyflo	xyflo	xyflo	0.8138
+P0311	Kindial-D	Kindial D	Kindical-D	0.0172
+P0312	Hemofir FZ	Hemofir F2	Hemofix FZ	0.0290
+P0313	Brodin	Brodi	Brodil	0.0238
+P0314	Gestrenol	Grestrenol	Gestrenol	0.4034
+P0315	Feup	feup	feup	1.0000
+P0316	Ossica	ossica	ossica	1.0000
+P0317	Esohil	esotil	Esotil	0.3384
+P0318	Bilaxe	bilaxe	bilaxe	0.9830
+P0319	mixit	mixit	mixit	0.9303
+P0320	Vonocab	vonocab	vonocab	0.7725
+P0321	Itogut	itogut	stogut	0.0013
+P0322	Syrup	Cpruap	Syrup	0.0551
+P0323	Etorix	Etorix	Etorix	0.7176
+P0324	Ezytake	Seytate	Seytate	1.0000
+P0325	Bilaxe	bilaxe	bilaxe	0.9809
+P0326	Palonron	Paloron	Paloron	0.9937
+P0327	Vonocab	vonocab	vonocab	0.9440
+P0328	kinate	Kinate	Kinate	1.0000
+P0329	Gintabac	gentabac	gentabac	0.7298
+P0330	Tuspel	Tuspel	Tuspel	0.9959
+P0331	Telmocal	telmacal	telmacal	0.9500
+P0332	mixit	mixit	mixit	0.9742
+P0333	Rodiflex	Radiflex	Radiflex	0.9799
+P0334	Napxon	napxon	napxon	0.6335
+P0335	Dexnaaf	dexnaaf	dexnaaf	0.9824
+P0336	Bilaxe	bilaxe	bilaxe	0.5447
+P0337	Esohil	Esotil	Esotil	0.9720
+P0338	Vonocab	vonocab	vonocab	0.6989
+P0339	Ruchigold	Ruchigold	Ruchigold	1.0000
+P0340	Ciponaal	Cipronaof	Cipronaaf	0.0007
+P0341	Azibact	azibact	azibact	1.0000
+P0342	Vonocab	vonocab	vonocab	0.9069
+P0343	Eylox	Eylox	Fylox	0.0010
+P0344	Montelon	Montelon	Montelon	0.8537
+P0345	Napa	Napa	Napa	0.7097
+P0346	Neopem	Neopem	Neopem	0.9999
+P0347	Napxon	Napxon	Napxon	0.7424
+P0348	Xiva	Xiva	Xiva	0.8556
+P0349	xyflo	Xyflo	Xyflo	0.8088
+P0350	Esohil	esotil	esohil	0.2447
+P0351	Kinate	Kinate	Kinate	1.0000
+P0352	Alben	alben	alben	0.9775
+P0353	Bilaxe	bilaxe	bilaxe	0.9972
+P0354	Vonocab	vonocab	vonocab	0.8811
+P0355	Sponocid	Spinocid	Spinocid	1.0000
+P0356	Texit	texit	texit	0.9645
+P0357	Katomor	Ketoman	Ketomar	0.0790
+P0358	Purtisol	purisal	purisal	0.9984
+P0359	Monas	Monas	Monas	0.9863
+P0360	Normant	normanol	Normanal	0.2411
+P0361	Loxodol	loxodol	loxodol	0.6649
+P0362	Nexe	nexe	nexe	0.8042
+P0363	Vonocab	Erzu enal	Erzu enal	1.0000
+P0364	Avolac	Avolac	Avolac	0.9869
+P0365	Apeclo	Unodin solutn	Unodin solutn	1.0000
+P0366	Prestel	prestel	prestel	1.0000
+P0367	Cinamycin	Cinamycin	Cinamycin	0.9992
+P0368	Flamex	flamex	flamex	0.6979
+P0369	Nexpro	Nexpro	Mexpro	0.0015
+P0370	Ezytake	Enytale	Enytale	1.0000
+P0371	Anustat	anustat	anustat	0.9412
+P0372	Telmacal	telmacal	telmacal	0.8073
+P0373	Coralcal	coralcal	coral cal	0.0005
+P0374	Apeclo	Apeclo	Apeclo	0.9988
+P0375	Myolax	Myolax	Myolax	0.9658
+P0376	Dexnaaf	Dexnaaf	dexnaaf	0.3261
+P0377	Raditil	Raditil	Raditil	0.9046
+P0378	Apeclo	Apeclo	Apeclo	0.9970
+P0379	Myolax	omyolax	myolax	0.2530
+P0380	Decoral	Decoral	Decoral	1.0000
+P0381	Vonocab	vonocab	vonocab	0.9539
+P0382	Fylox	Fylox	Fylox	0.9239
+P0383	Montelon	montelon	montelon	0.5087
+P0384	Bilaxe	bilaxe	bilaxe	0.9967
+P0385	Dexila	dexila	dexila	0.7207
+P0386	Dexnaaf	dexnaaf	dexnaaf	0.9998
+P0387	Napxon	Napxon	Napxon	0.9115
+P0388	Apeclo	Apeclo	Apeclo	0.9981
+P0389	Nexpro	Nexpro	Mexpro	0.0006
+P0390	Bilaxe	bilaxe	bilaxe	0.9953
+P0391	Rostil	Rostil	Rostil	0.9841
+P0392	Bionic	bionic	bionic	0.8276
+P0393	Napa	Napa	Napa	0.8068
+P0394	Prestel	prestel	prestel	1.0000
+P0395	Tajenta	tajenta	tajenta	0.9990
+P0396	Ecosprin	Ecosprin	Ecosprin	0.9866
+P0397	Mixit	mixit	mixit	0.8032
+P0398	Medragust	medrggust	medrogest	0.0007
+P0399	Dexnaat	dexnaaf	dexnaaf	0.9994
+P0400	Tojenta	tajenta	tajenta	0.9995
+P0401	Diaryl	diaxyl	diaryl	0.0160
+P0402	Tarlica	tarlica	tarlica	1.0000
+P0403	Raditil	Raditil	Raditil	0.9962
+P0404	Fylox	Eylox	Fylox	0.0895
+P0405	Bilaxe	bilaxe	bilaxe	0.9925
+P0406	Dexnaaf	Dexnaal	dexnaaf	0.1519
+P0407	myolax	Myolax	Myolax	0.9647
+P0408	Raditil	Roditil	Raditil	0.2765
+P0409	Montelon	Montelon	Montelon	0.8857
+P0410	Dexnaaf	dexnaaf	dexnaaf	0.9998
+P0411	Apeclo	Apeclo	Apeclo	0.9670
+P0412	Nebanol	nebanol	nebanol	0.7106
+P0413	Prestel	prostel	prostol	0.0003
+P0414	Gestirenol	Gestrenol	Gestrenol	0.8627
+P0415	Coraleal	coralcal	coralcal	0.9997
+P0416	Orofer	Orofer	Orofer	0.9885
+P0417	Dexnaaf	Dexnaaf	dexnaaf	0.3602
+P0418	Xyflo	Xyflo	Xyflo	0.7394
+P0419	Bilaxe	bilaxe	bilaxe	0.9979
+P0420	Utifos	Ctifos	Utifos	0.0161
+P0421	Elodep	Elodep	Elodep	0.9992
+P0422	Tryptin	Troptin	Tryptin	0.0016
+P0423	Itokine	itokin	tolin	0.0007
+P0424	Atoz	ATtol Pramin	ATtol Pramin	0.9997
+P0425	Nexum Mups 20	nexe mups	nexe mups	0.8790
+P0426	Clavutil	Clavutil	Clavutil	0.9600
+P0427	Bilau	Bilau	Bilan	0.0216
+P0428	Trilock	triloca	trilock	0.7073
+P0429	ocof	Ocaf	Ocof	0.0475
+P0430	Cortan	Cortau	Cortan	0.3962
+P0431	Ecosprin	Ecospte	Ecospte	1.0000
+P0432	Rosuva	Rosuva	Rosuva	0.9457
+P0433	Telmidip	Temidip	Telmidip	0.0613
+P0434	Zo.mups 20	Zo-mups	Zo-mups	0.9969
+P0435	Levox	levox	levox	0.8972
+P0436	Bilau	Bilac	Bilan	0.0021
+P0437	Trilock	trilocx	trilock	0.1171
+P0438	Brezofil	Boezofil	Brezofil	0.3596
+P0439	Ambrox	Ambrox	Ambrox	0.5447
+P0440	Telmidip	Telmidip	Telmidip	0.9963
+P0441	Nexe	Nexe	Nexe	0.8555
+P0442	Bilau	Hactix	Hactix	1.0000
+P0443	Itokine	itolin	tolin	0.0868
+P0444	Nexum Mups 20	nexe mups	nexe mups	0.6954
+P0445	Brodil	Brodil	Brodil	0.9980
+P0446	Bilaxe	Bilaxe	Bilaxe	0.9913
+P0447	pantonix	Pantonix	Pantonix	0.9947
+P0448	Bilaxe	Ocas-D	Ocas-D	1.0000
+P0449	Tigover	Tigover	Tigover	0.9585
+P0450	Raditril	Raditril	Raditil	0.0008
+P0451	melpred	melpred	melpred	0.6220
+P0452	Esohil	esohil	esohil	0.9954
+P0453	Apeelo	Apeclo	Apeclo	0.8260
+P0454	Telmiaip	telmidip	telmidip	0.5936
+P0455	Rivo	Ardance	Ardance	1.0000
+P0456	Bilaxe	bilaxe	bilaxe	0.9954
+P0457	Napa	Napa	Napa	0.8999
+P0458	xyflo	Xyflo	Xyflo	0.9571
+P0459	Tuspel	Tuspel	Tuspel	0.9957
+P0460	Esohil	Esotil	Esotil	0.8736
+P0461	Rivo	rivo	rivo	0.5326
+P0462	Adora	Adora	Adora	0.8982
+P0463	Nexe	nexe	nexe	0.9423
+P0464	Ligazid	Lgazid	Ligazid	0.0360
+P0465	Telmiva	telmiva	telmivas	0.0119
+P0466	Furotil	Furotil	Furotil	0.9852
+P0467	Alatol	Alatol	Alatrol	0.0432
+P0468	Coralcal	Combied	Combat	0.0007
+P0469	Nexe	nexe	nexe	0.8849
+P0470	Itokine	itolcine	itolcine	0.9997
+P0471	Tryptin	Troptin	Tryptin	0.2973
+P0472	Nexe mups	nexe mups	nexe mups	0.9271
+P0473	Duoblock	Duoblock	Duoblock	0.7478
+P0474	Inderal	Indevab	Indevab	1.0000
+P0475	Coralcal	Coralcal	Coralcal	0.9998
+P0476	Bilaxe	bilaxe	bilaxe	0.9228
+P0477	Vonocab	vonocab	vonocab	0.8850
+P0478	Gavinaaf	Gavinaaf	Gavinaaf	1.0000
+P0479	Rhinomist	Rhinomist	Rhinomist	0.5927
+P0480	Nopxon	Napxon	Napxon	0.9934
+P0481	Carticare	Carticare	Carticare	0.9918
+P0482	Vonocab	vonocab	vonocab	0.9697
+P0483	Bilaxe	bilaxe	bilaxe	0.9947
+P0484	Raditil	Raditil	Raditil	0.7120
+P0485	Ralee	Falce	Falce	0.9998
+P0486	Prestel	prestel	prestel	1.0000
+P0487	Rofixim	Rofixim	Rofixim	0.9851
+P0488	Nexpro	Nexpro	Mexpro	0.0004
+P0489	Vonorab	vonocab	vonocab	0.9711
+P0490	kinate	Kinate	Kinate	1.0000
+P0491	Algin	Algin	Algin	0.9947
+P0492	ucrafate	Verafate	Ucrafate	0.0081
+P0493	Gavinaaf	Gavinaaf	Gavinaaf	1.0000
+P0494	Duracef	duracef	duracef	0.6623
+P0495	Nexe	Nexe	Nexe	0.5140
+P0496	Fixgul	Fixgut	Fixgut	0.9757
+P0497	Rolac	Rolac	Rolac	0.8969
+P0498	Napa	Napa	Napa	0.9598
+P0499	Alcet	Alcet	Alcet	0.9839
+P0500	Arlin	Arlin	Arlin	0.9962
+P0501	Spilac	Spilac	Spilac	0.9998
+P0502	Lactu	Lactu	Lactu	0.9129
+P0503	Nexe mups	Nexemups	Nexe mups	0.1375
+P0504	Algin	Algin	Algin	0.9990
+P0505	Nexpro	Nexpro	Mexpro	0.0010
+P0506	Kinate	Kinate	Kinate	1.0000
+P0507	Amilin	amilin	amilin	0.5499
+P0508	Utromeg	Utromeg	Utromeg	0.9989
+P0509	Apeelo	Apeclo	Apeclo	0.9003
+P0510	Prestel	prestel	prestel	1.0000
+P0511	Fylox	Eylox	Fylox	0.0958
+P0512	Avloclav	Avloclav	Avloclav	0.9943
+P0513	Klabid	Klabid	Klabid	0.9919
+P0514	Dexila	Dexila	Dexila	0.9988
+P0515	Atozen	atozen	atozin	0.0025
+P0516	Napa	Napa	Napa	0.7648
+P0517	Mixit	mixit	mixit	0.8936
+P0518	Normens	Normens	Normens	0.8291
+P0519	Raditil	raditil	raditil	0.8289
+P0520	Vonocab	vonocab	vonocab	0.9158
+P0521	Furotil Plus	Furotileplus	Furotil Plus	0.0007
+P0522	Algin	Algin	Algin	0.9858
+P0523	hemofix	Hemofr	Hemofer	0.0364
+P0524	kindical D	Kindical-D	Kindical-D	0.9730
+P0525	Gestrenol	Gestrenol	Gestrenol	0.9960
+P0526	Feup	feup	feup	1.0000
+P0527	Cidex	cidex	cidex	0.9995
+P0528	Nexpro	Nexpro	Mexpro	0.0006
+P0529	Bilaxe	bilaxe	bilaxe	0.9956
+P0530	Airmont	Airmont	Airmont	1.0000
+P0531	Sardopa	Sardopa	Sardopa	0.9986
+P0532	Adovas	adovas	adovas	1.0000
+P0533	Normens	Normens	Normens	0.8551
+P0534	Loxodol	loxadol	loxodol	0.0058
+P0535	Nexe	nexe	nexe	0.6071
+P0536	Seko	Seko	Seko	0.9999
+P0537	Nexe	nexe	nexe	0.9468
+P0538	Indo	Indo	Indo	0.9823
+P0539	Seko	Seto	Seton	0.0117
+P0540	Nexe	nexe	nexe	0.6467
+P0541	Texit	texit	texit	0.7243
+P0542	Finix	finix	finix	0.9904
+P0543	Nexe	nexe	nexe	0.9273
+P0544	Seko	Seko	Seko	1.0000
+P0545	Seko	Scko	Seton	0.0019
+P0546	Esonix	esomix	esomix	0.8129
+P0547	K-flex	K-flan	K-flam	0.2653
+P0548	herpex	Gavipex	Gavipex	0.9689
+P0549	Indo	Indo	Indo	0.7805
+P0550	Nexe	nexe	nexe	0.9028
+P0551	Seko	SeKo	Seton	0.0020
+P0552	Seko	Seto	Seton	0.0111
+P0553	Nexe	nexe	nexe	0.9951
+P0554	Nexe	nexe	nexe	0.9975
+P0555	Seko	Seko	Seko	1.0000
+P0556	Indo	Indo	Indo	0.9824
+P0557	Nexe	nexe	nexe	0.8385
+P0558	Arlin	Arlin	Arlin	0.9692
+P0559	Ceevit	coevit	ceevit	0.1316
+P0560	Dexnaaf	Dexnaaf	dexnaaf	0.1781
+P0561	Bilaxe	bilaxe	bilaxe	0.9989
+P0562	Ezytake	i2ytale	i2ytale	0.9999
+P0563	viodin	viodin	viodin	0.9570
+P0564	Anustat	anustat	anustat	0.7934
+P0565	Tryptin	Tryptin	Tryptin	0.9842
+P0566	Montelon	Montelm	Montelm	0.8812
+P0567	Lyric	Lyric	Lyric	0.9882
+P0568	Dextac	Dextac	Dextac	0.9982
+P0569	Flexi	Flexi	Flexi	0.9451
+P0570	Beklo	Bek10	Beklo	0.0089
+P0571	Xiva	Xiva	Xiva	0.8363
+P0572	Xyflo	Xyflo	Xyflo	0.9722
+P0573	Bilaxe	bilaxe	bilaxe	0.9823
+P0574	Dexnaaf	dexnaaf	dexnaaf	0.9997
+P0575	Frenxit	Frenxit	Frenxit	0.7117
+P0576	Bexitrol	Bexitrol	Bexitrol	0.9999
+P0577	Methicap	metricap	methicap	0.2905
+P0578	Cefotil	cefotil	cefotil	0.9930
+P0579	Nexe	nexe	nexe	0.9987
+P0580	HPR DS	hpr-ds	hpr-ds	0.9259
+P0581	Fixocard	fixocard	fixocard	0.6054
+P0582	Telmacal	telmacal	telmacal	0.8104
+P0583	Tajenta	Tajenta	tajenta	0.4340
+P0584	Diaryl	diaxyl	diaryl	0.0038
+P0585	mixit	mixit	mixit	0.7479
+P0586	Dexnaaf	Dexnaaf	dexnaaf	0.3807
+P0587	Povital	Povital	Povital	0.7117
+P0588	Flamyd	flamyd	flamyd	0.7487
+P0589	Delanix	Delanix	Delanix	0.5180
+P0590	Torax	torax	torax	0.9987
+P0591	Fixgut	fixgut	fixgut	0.9298
+P0592	Ratinol	ratinol	ratinol	0.9901
+P0593	Lactomore	lactomore	lactomore	0.9841
+P0594	Novotril	Novotrif	Novotrif	0.6558
+P0595	Voltalin	voltalin	voltalin	0.9926
+P0596	Telmivas	telmivas	telmivas	0.7430
+P0597	Pantonix	Pantonix	Pantonix	0.9992
+P0598	fusid	Fusid	Fusid	0.6150
+P0599	Anfree	Anfnee	Anfree	0.0747
+P0600	Disopan	Disopan	Disopan	0.5699
+P0601	Amlocal	Amdrocaf	Amlrocaf	0.2670
+P0602	escilex	Eslilex 5	Eslilex 5	0.9936
+P0603	Estes 300	Estes 3ro	Estes 3ro	1.0000
+P0604	escilex	ltilax	latilax	0.3023
+P0605	Analac	Audac	Auolac	0.0145
+P0606	Zimax	Aimax	Zimax	0.2981
+P0607	Dexter	Dexter	Dexter	0.9999
+P0608	Xinc	xinc	xinc	0.9693
+P0609	Ben A	Don A	Don A	0.9961
+P0610	Dexter	Dexter	Dexter	1.0000
+P0611	Vorinox	vorinox	vorinox	0.9332
+P0612	Xyril	xyril	xyril	0.9984
+P0613	Fenadin	Fenaliv	Fenadin	0.0077
+P0614	Bilan	Bilan	Bilan	0.9997
+P0615	Dexter	Dexter	Dexter	1.0000
+P0616	Deflacort	Deffacf	Detfacf	0.0538
+P0617	Estes 300	Canfilid	Canficid	0.3763
+P0618	clavusef	clavusef	clavusef	0.9111
+P0619	DON A	Don A	Don A	0.9999
+P0620	Panaseng	Pama Serg	Pama Serg	1.0000
+P0621	xinc B	xinc B	xinc B	0.8010
+P0622	M-Kast	m-lucas	m-lucas	0.9999
+P0623	Bexter	Bext	Bexen	0.0034
+P0624	cildip	Cildip	Cildip	0.9916
+P0625	Dexter	Dexter	Dexter	0.9999
+P0626	vorinox	vorinox	vorinox	0.9827
+P0627	Xyril	xyril	xyril	0.9981
+P0628	Fenadin	Fenaliv	Fenadin	0.0065
+P0629	Bilan	Bilan	Bilan	0.9991
+P0630	Dexter	Dexter	Dexter	0.9999
+P0631	Phenocid	Pherocid	Pherocid	1.0000
+P0632	viglimet	Deffacf	Detfacf	0.3280
+P0633	Glymed	vigfimf	vigfimef	0.0802
+P0634	Dexter	Glymfa	Glymfa	0.9992
+P0635	ropitor	Dexter	Dexter	1.0000
+P0636	Neuroxen	Ropitor	Ropitor	0.9999
+P0637	methomol	Nearoxen	Neuroxen	0.0031
+P0638	Relaxo	melhomof	melhomof	1.0000
+P0639	Dexter	Relaxo	Relaxo	0.9917
+P0640	Dexter	Dexter	Dexter	0.9999
+P0641	Emlidus	Emlidus	Emlidus	1.0000
+P0642	lanolin	Neurolin	Neurolin	0.9991
+P0643	m-lucas 10	m-lucas 10	m-lucas 10	1.0000
+P0644	DON A	Don A	Don A	0.9999
+P0645	Xinc	xinc	xinc	0.9095
+P0646	norium	Norium	Norium	0.9947
+P0647	Nameton	Nameton	Nameton	0.9917
+P0648	voligel	vofigel	voligel	0.0033
+P0649	Gel	Def	Sefr	0.0093
+P0650	Combicid	Cewticid	Cowficid	0.0245
+P0651	cildip	Cra	Cra	0.9994
+P0652	Naproxen	Nepoxen	Napoxen	0.0012
+P0653	Salost	Salost	Salost	0.9126
+P0654	Dexter	Dexter	Dexter	1.0000
+P0655	m-lucas 10	m-lucas 10	m-lucas 10	1.0000
+P0656	propenta	Priframf	Priframf	1.0000
+P0657	Ecosprin	Ecosprin	Ecosprin	0.9940
+P0658	Dexter	Dexter	Dexter	0.9999
+P0659	Dexter	Devixil	Devixil	0.7456
+P0660	Gefapix	Cefapix	Cefapix	1.0000
+P0661	Monas 10	monas10	monas10	1.0000
+P0662	fexo	Fexo	Fexo	0.9812
+P0663	Dexter	Dexter 6	Dexter 60	0.0119
+P0664	Neuroxen	Natumef	Natumef	0.9213
+P0665	m-lucas 10	Argi	Arth	0.4831
+P0666	Naproxen	Neevoxen	Neuroxen	0.1692
+P0667	radiflex	Raliflex	Rasiflex	0.0767
+P0668	DON A	halconl Dx	halconl Dx	0.9995
+P0669	Dexter 60	Dexter 60	Dexter 60	0.9994
+P0670	Denixil	Devixil	Devixil	0.9981
+P0671	moxilin	moxilin	moxilin	0.7503
+P0672	Montene	montene	montene	0.9994
+P0673	Fenadin	Fenafiv	Fenafir	0.0621
+P0674	Napa	Nepa	Napa	0.4569
+P0675	Dexter	Dexterr	Dexter	0.0186
+P0676	probio	Protio	Protio	0.9999
+P0677	DON A	Don A	Don A	0.9998
+P0678	denixil	Devixil	Devixil	0.9727
+P0679	Neuroxen	Neuroxen	Neuroxen	0.9993
+P0680	Asynta	Asynta	Asynta	0.9998
+P0681	Dexter	Dexter	Dexter	0.9999
+P0682	Bislol	Complefe	Complefe	1.0000
+P0683	rosu	Ded	Deon	0.0022
+P0684	Dexter	nest	Zest	0.0163
+P0685	Alfane	B. sotorte	B. sotorte	1.0000
+P0686	DON A	Don A	Don A	0.9994
+P0687	Dexter	Dexter	Dexter	0.9999
+P0688	Avolac	Auolac	Auolac	0.9917
+P0689	Toramax	Toramex	Toramex	1.0000
+P0690	Relentus	relenten	Relenten	0.5092
+P0691	arth	irth	Arth	0.7645
+P0692	Neuroxen	Neuroxew	Neuroxen	0.1515
+P0693	Calbon	Calborl	Calboral	0.1732
+P0694	Dexter	Dexter	Dexter	0.9999
+P0695	Flamfix	Flemtix	Flemtix	1.0000
+P0696	arth	Arih	Arth	0.1174
+P0697	Neuroxen	Neuroxen	Neuroxen	0.9988
+P0698	m-lucas 10	m-lucas 10	m-lucas 10	1.0000
+P0699	m-lucas	m-lucas	m-lucas	0.9953
+P0700	Fenadin	Fevsiv	Fensiv	0.0656
+P0701	Terbikill	Terbilil	Terbikill	0.0147
+P0702	Xyril	xyril	xyril	0.9940
+P0703	Biscor	Bislor	Bislor	0.6234
+P0704	Dexter	Dexter	Dexter	0.9999
+P0705	Combicid	Cafrlid	Caficid	0.0152
+P0706	Gintex	Gintex	Gintex	1.0000
+P0707	Estes	Estes	Estes	1.0000
+P0708	Setra	Sefra	Sefra	0.6163
+P0709	Escilex	Eslilex	Eslilex	0.9998
+P0710	vigorex	vigorex	vigorex	0.9995
+P0711	Dexter	Dexter	Dexter	0.9999
+P0712	E-vit	E-vit	E-vit	0.9998
+P0713	m-lucas 10	m-lucas 10	m-lucas 10	1.0000
+P0714	Ecosprin Plus	Ecosprin Plus	Ecosprin Plus	1.0000
+P0715	Rivarox	Rivrox	Rivarox	0.0292
+P0716	Bislol	Biscor	Biscor	0.9552
+P0717	rosu	Rosu	Rosu	0.9972
+P0718	Dexter	Dexter	Dexter	0.9999
+P0719	Alfane	Alfae	Alfane	0.0233
+P0720	Neuroxen	Neuroxen	Neuroxen	0.9927
+P0721	m-lucas 10	m-lucas 10	m-lucas 10	1.0000
+P0722	Dexter	Dexter	Dexter	1.0000
+P0723	Calboral dx	CalboraDx	CalboraDx	1.0000
+P0724	deviry	Dexil	Deixil	0.3739
+P0725	Bislol	Sperm	Sperm	1.0000
+P0726	rosu	Case	Care	0.1173
+P0727	vbi care	wbicore	wbicore	0.9996
+P0728	ENQ	Eme	Ema	0.1493
+P0729	Setra	Setra	Setra	0.9369
+P0730	Gintex	Gintex	Gintex	1.0000
+P0731	vigorex	vigorex	vigorex	0.9989
+P0732	Dexter	Dexter	Dexter	0.9999
+P0733	clacef	clacef	clacef	0.6950
+P0734	m-lucas 10	m-lucas	m-lucas	0.9999
+P0735	acliz plus	Doxhylline	Dophyllinc	0.0037
+P0736	Dexter	Dexhcaf	Dexfacar	0.0064
+P0737	Amlip	Dexter	Dexter	0.9999
+P0738	Cildip	Cildip	Cildip	0.9994
+P0739	denixil	Devixil	Devixil	0.9965
+P0740	folzin	polzin	Folzin	0.0568
+P0741	Calboral	Calboral	Calboral	0.7963
+P0742	esprazo	Espraizo	Esprazo	0.0195
+P0743	Neuro	Neuro	Neuro	0.9999
+P0744	acliz plus	Acliz-plus	acliz plus	0.0010
+P0745	geolan	Gerton	Gerfon	0.0276
+P0746	naprox	Naprox	Naprox	0.9991
+P0747	esprazo	Esprazo	Esprazo	0.9969
+P0748	Napa	Napa	Napa	0.9977
+P0749	Zimax	Zimax	Zimax	0.9947
+P0750	montene	Montene	Montene	0.9998
+P0751	Neuro B	Neuro-B	Neuro-B	1.0000
+P0752	Calboral	Calborae	Calboral	0.0836
+P0753	Amlip	Anifip	Anitip	0.2960
+P0754	Calboral	Calboral	Calboral	0.9923
+P0755	folzin	Folzin	Folzin	0.9892
+P0756	Esprazo	Esprazo	Esprazo	0.9949
+P0757	viset	viset	viset	0.9996
+P0758	Neuro-B	Neuro-B	Neuro-B	1.0000
+P0759	Napa	Gerton	Geston	0.0376
+P0760	Cap. Foldin	cap. Folzin	cap. Folzin	0.9939
+P0761	Calboral	Calboral	Calboral	0.9744
+P0762	Nexum	Nexum	Nexum	0.9994
+P0763	Neuro	Neuro	Neuro	0.9999
+P0764	Napa	Napa	Napa	0.9978
+P0765	lecor	Montenelog	Montenelog	1.0000
+P0766	Revarol	revatol	revatol	1.0000
+P0767	Gerhinal	Geotrenol	Geotrenol	0.9789
+P0768	folzin	Folzin	Folzin	0.9844
+P0769	Nexum	Nexum	Nexum	0.9997
+P0770	Neuro B	Neuro-B	Neuro-B	1.0000
+P0771	Napa	Napa	Napa	0.9938
+P0772	Calboral	Zimex	Zimax	0.0225
+P0773	Montene	Montene	Montene	0.9962
+P0774	calboral	Allygent	Allygest	0.2229
+P0775	Folzin	Naprosyn	Naprosyn	0.9837
+P0776	Plus	plus	plus	1.0000
+P0777	Dekalin	Dekalin	Dekalin	0.9993
+P0778	Zimax	Esprazo	Esprazo	0.9847
+P0779	Neuro	Neuro	Neuro	0.9998
+P0780	Calboral	Calboral	Calboral	0.9237
+P0781	Flugal	Flugal	Flugal	0.9977
+P0782	lecor	Lecor	Lecor	0.9938
+P0783	A-fun	A-fun	Afun	0.0005
+P0784	Neuro	Epitru	Epitra	0.4569
+P0785	Amlip	Amitip	Amitip	0.8500
+P0786	calboral	calboral	calboral	0.5256
+P0787	Folzin	Folzin	Folzin	0.9986
+P0788	Nexum	Esprazo	Esprazo	0.9914
+P0789	visel	visel	viset	0.0111
+P0790	Neuro	Neuro	Neuro	0.9999
+P0791	Calboral	Gerton	Gerfon	0.2651
+P0792	Folzin	Folzin	Folzin	0.9980
+P0793	epitra	Nexum Mups	Nexum Mups	0.9851
+P0794	Neuro	Neuro	Neuro	0.9999
+P0795	Calboral	cimex	Zinex	0.0430
+P0796	Montene	Montene	Montene	0.9994
+P0797	Neuro	Georon	Geoton	0.0075
+P0798	Ambroy	Ambrox	Ambrox	0.9799
+P0799	Desolon	Desolon	Desolon	0.9456
+P0800	pel. Desolan	Pel. Desolon	Peli. Derolon	0.0031
+P0801	Barbit	Naproxsor	Naproxsor	1.0000
+P0802	Flugal	plugal	Flugal	0.3073
+P0803	Naprox	Esprazo	Esprazo	0.9987
+P0804	Neuro	Neuro	Neuro	0.9999
+P0805	calboral	Calboral	Calboral	0.7497
+P0806	Arnitip	Amifip	Amitip	0.1118
+P0807	epitra	Epita	Epitra	0.1278
+P0808	Folzin	Folzin	Folzin	0.9877
+P0809	Calboral	Calboraal	Calboral	0.2113
+P0810	Nexum	Nexum	Nexum	0.9987
+P0811	Neuro	Neuro	Neuro	0.9999
+P0812	Linax	Zimax	Zimax	0.9940
+P0813	Montene	Montene	Montene	0.9989
+P0814	Microgest	Microgert	Microgest	0.0055
+P0815	Revatol	Revatol	Revatol	1.0000
+P0816	Calboral	calboral	calboral	0.6682
+P0817	Folzin	Folzin	Folzin	0.9900
+P0818	Norium	Nexuum	Nexum	0.0313
+P0819	viset	viset	viset	0.9994
+P0820	Neuro	Neuro	Neuro	0.9999
+P0821	Barbit	Barbit	Barbit	0.9920
+P0822	geolan	Geoton	Geoton	0.9990
+P0823	Novelon lite	NovelonLite	Novelon Lite	0.4300
+P0824	Seclo	Seclo	Seclo	0.9981
+P0825	Neuro	Neuro	Neuro	0.9999
+P0826	Calbo	Calbo	Calbo	0.9856
+P0827	Naprox	Naprox	Naprox	0.9975
+P0828	Flugal	Flugal	Flugal	0.9689
+P0829	Lecor	Lecor	Lecor	0.9985
+P0830	Amitip	Amitip	Amitip	0.7216
+P0831	epitra	epitra	epitra	0.7503
+P0832	Folzin	Folzin	Folzin	0.9939
+P0833	Calboral	Calboral	Calboral	0.6208
+P0834	Nexum	Nexum	Nexum	0.9793
+P0835	Neuro	Neuro	Neuro	0.9999
+P0836	Acliz Plus	Aclizplus	acliz plus	0.0011
+P0837	geolan	Gerton	Geston	0.0720
+P0838	Fenix-v	Fenix-V	Fenix-V	0.9746
+P0839	Calboral-DX	Calboral-Dx	Calboral-Dx	0.7998
+P0840	Nexum	Nexum	Nexum	0.9954
+P0841	Neuro	Neuro	Neuro	0.9997
+P0842	Combicid	Combicid	Combicid	0.9933
+P0843	Ointment	ointment	ointment	1.0000
+P0844	Rupa	rupa	rupa	0.5801
+P0845	Fungidal	Furgidal	Fungidal	0.1442
+P0846	demelon	Derolon	Derolon	0.5396
+P0847	Nexum	Nexum	Nexum	0.9900
+P0848	Flugal	Fugal	Flugal	0.0013
+P0849	Dekalin	Dekalin	Dekalin	0.9999
+P0850	Lecor	Lelor	Lelox	0.0535
+P0851	Amitip	Amitip	Amitip	0.9903
+P0852	Neuro	Neuro	Neuro	0.9999
+P0853	calcor	Calcor	Calcor	0.9997
+P0854	Calboral	Calboral	Calboral	0.9693
+P0855	Folzin	Folzin	Folzin	0.9895
+P0856	Esprazo	Esprazo	Esprazo	0.9977
+P0857	Algin	Algin	Algin	0.9995
+P0858	Neuro	Neuro	Neuro	0.9999
+P0859	Algin Plus	Aclizplus	Acliz Plus	0.0026
+P0860	Gestrenol	Geotrenol	Geotrenol	0.9990
+P0861	Calboral	Calboral	Calboral	0.9985
+P0862	Folzin	Folzin	Folzin	0.9998
+P0863	Nexum	Nexum	Nexum	0.9963
+P0864	Algin	Algin	Algin	0.9995
+P0865	zimax	Zimex	Zimax	0.0344
+P0866	Montene	Montene	Montene	0.9992
+P0867	Neuro	Neuro	Neuro	0.9999
+P0868	Gestrenol	Gestrenol	Gestrenol	0.9407
+P0869	Flugal	Flugal	Flugal	0.9744
+P0870	Dekalin	Defalin	Defalin	0.5735
+P0871	Naprox	Naprox	Naprox	0.9985
+P0872	Lecor	Lecor	Lecor	0.9976
+P0873	Seclo	Beclo	Seclo	0.2245
+P0874	Neuro	Neuro	Neuro	0.9999
+P0875	Calboral	Calboral	Calboral	0.6254
+P0876	Amitip	Amitip	Amitip	0.9531
+P0877	fenix-v	Ferix-v	Ferix-v	0.5478
+P0878	Calboral-DX	Calboral-Dx	Calboral-Dx	0.9980
+P0879	Nexum	Nerum	Nexum	0.1938
+P0880	Mups	nups	nups	0.9999
+P0881	Neuro B	Neuro-B	Neuro-B	1.0000
+P0882	zimax	Zimax	Zimax	0.9986
+P0883	Montene	Montrae	Montene	0.0486
+P0884	Gestrenol	Genrenol	Gestrenol	0.0040
+P0885	gascon	Garon	Garcon	0.0429
+P0886	demelon	Desolon	Desolon	0.9458
+P0887	Naprox	Naprox	Naprox	0.9943
+P0888	Esprazo	Esprazo	Esprazo	0.9945
+P0889	Neuro	Neuro	Neuro	0.9999
+P0890	Calboral	Calboral	Calboral	0.9626
+P0891	Amitip	Anitip	Anitip	0.7959
+P0892	epitra	Epitra	Epitra	0.7624
+P0893	D Cap	D-cap	d-cap	0.1295
+P0894	Calboral	Calboral	Calboral	0.9987
+P0895	Folzin	Folzin	Folzin	0.9961
+P0896	Nexe mups	Nexum Mups	Nexum Mups	0.9232
+P0897	Algin	Algin	Algin	0.9988
+P0898	Neuro B	Neuro-B	Neuro-B	1.0000
+P0899	Barbit	Barbit	Barbit	0.9942
+P0900	gascon	Gaoron	Garcon	0.0015
+P0901	Gestrenol	Geotrenol	Geotrenol	0.9553
+P0902	Normen	Normeno	Normens	0.3299
+P0903	AC PR	Acpr	Acpr	0.9998
+P0904	Seclo	Seclo	Seclo	0.9923
+P0905	Neuro B	Neuro-B	Neuro-B	1.0000
+P0906	Calboral	Calboral	Calboral	0.9347
+P0907	Amitip	Amitip	Amitip	0.9970
+P0908	epitra	epitoa	epitra	0.0012
+P0909	Folzin	Folin	Folzin	0.4921
+P0910	Calboral	Calboral	Calboral	0.9920
+P0911	Esprazo	Esprazo	Esprazo	0.9890
+P0912	Algin	Algin	Algin	0.9995
+P0913	Neuro B	Neuro-B	Neuro-B	1.0000
+P0914	Gestrenol	Geotrenol	Geotrenol	0.9998
+P0915	Desolon	Derolon	Derolon	0.8143
+P0916	Seclo	Seclo	Seclo	0.9946
+P0917	Naprox	Naprox	Naprox	0.9991
+P0918	Neuro	Neuro	Neuro	0.9999
+P0919	Calboral	Calboral	Calboral	0.7834
+P0920	Amitip	Amitip	Amitip	0.9965
+P0921	Epitra	epitra	epitra	0.7212
+P0922	Flugal	Flugal	Flugal	0.9986
+P0923	Lecor	Lecor	Lecor	0.9989
+P0924	Folzin	Folzin	Folzin	0.9954
+P0925	Calboral	calboral	calboral	0.7710
+P0926	Nexum	Nexum	Nexum	0.9976
+P0927	Algin	Algin	Algin	0.9990
+P0928	Neuro	Neuro	Neuro	0.9999
+P0929	Gestrenol	Geotrnol	Geotrenol	0.3617
+P0930	Fenix-v	Fenix-v	Fenix-V	0.2602
+P0931	Calboral DX	Calboral-Dx	Calboral-Dx	0.9298
+P0932	Nexum	Nexum	Nexum	0.9979
+P0933	Neuro B	Neuro-B	Neuro-B	1.0000
+P0934	Bukof	Barlort	Barlort	1.0000
+P0935	Microgest	Microgest	Microgest	0.9940
+P0936	Folzin	Folzin	Folzin	0.9993
+P0937	calboral	Calboral	Calboral	0.9828
+P0938	Nexum	Nexum	Nexum	0.9995
+P0939	Algin	Algin	Algin	0.9991
+P0940	Neuro	Neuero	Neuero	1.0000
+P0941	Acliz Plus	Aclizplus	Aclizplus	0.9998
+P0942	geolan	Georon	Geoton	0.2963
+P0943	demelon	Desocon	Desolon	0.0054
+P0944	Flugal	Flugal	Flugal	0.9393
+P0945	Nexum	Nexum	Nexum	0.9993
+P0946	Naprox	Naprox	Naprox	0.9993
+P0947	Neuro B	NeuroB	Neuro-B	0.0800
+P0948	calboral	Calboral	Calboral	0.9969
+P0949	Epitra	Epitra	Epitra	0.5355
+P0950	Amitip	Amitip	Amitip	0.7169
+P0951	Fenix	Ferix	Ferix	0.9995
+P0952	Calboral-DX	Calboral-Dx	Calboral-Dx	0.9984
+P0953	Esprazo	Esprazo	Esprazo	0.9972
+P0954	Algin	Algin	Algin	0.9997
+P0955	Neuro-B	Neuro-B	Neuro-B	1.0000
+P0956	?icrogent	Microgen	Microgen	1.0000
+P0957	Nystat	Nystat	Nystat	0.9958
+P0958	ESCilex	Sefra	Sefra	0.9517
+P0959	Escilex	Eslilex	Eslilex	0.9984
+P0960	Tryptin	Tryptin	Tryptin	0.9475
+P0961	Nexum	Nexum	Nexum	0.9959
+P0962	Xyril	xyril	xyril	0.9865
+P0963	Cantilid	Caficid	Caficid	0.9832
+P0964	calboral	Lulizof cren	Lulizof cren	1.0000
+P0965	Farofew	Farofen	faropen	0.1809
+P0966	Malucan	m-lucas	m-lucas	0.9998
+P0967	Esprazo	Propramof	Propramof	0.9999
+P0968	reelife	Reelife	Reelife	0.8967
+P0969	lufilox	lutilox	lutilax	0.3109
+P0970	Avolac	Avolac	Avolac	0.8917
+P0971	Dexter	Dexter	Dexter	1.0000
+P0972	Deuxil	Devixil	Devixil	0.9973
+P0973	Nystat	Nystat	Nystat	0.9971
+P0974	Setra	Sefra	Sefra	0.9203
+P0975	Escilex	Eslilex	Eslilex	0.9975
+P0976	Tryptin	Tryptin	Tryptin	0.9106
+P0977	Nexum	Nexum	Nexum	0.9925
+P0978	Don A	Don A	Don A	1.0000
+P0979	Xinc	xinc	xinc	0.9596
+P0980	Zovia	Zonsa	Zonsa	0.9993
+P0981	Zymet Pro	ZymefPro	Zymef Pro	0.0264
+P0982	algin	Algin	Algin	0.9927
+P0983	Paloxi	Palox	Paloxi	0.1717
+P0984	finix	finix	finix	0.7348
+P0985	cefotil	Cefotil	Cefotil	0.9172
+P0986	FLAMEX	Flamex	Flamex	0.9996
+P0987	Bilon	Bilon	Bilan	0.0875
+P0988	sergel	Scrgel	Sergel	0.4785
+P0989	Bartrocin	Bactrocin	Bactrocin	0.8737
+P0990	ointment	ointment	ointment	1.0000
+P0991	viodin	viodin	viodin	0.9779
+P0992	mouthwash	Monthwosh	Monthwosh	1.0000
+P0993	Bislol	Biscor	Biscor	0.9977
+P0994	Ecosprin	Ecosfrin	Ecosprin	0.2123
+P0995	zithrox	Zilhrox	Zithrox	0.0258
+P0996	m-lucas	m-lucas	m-lucas	0.9998
+P0997	Dophylin	Dophylline	Dophyllinc	0.3212
+P0998	Neuroxen	Neuroxew	Neuroxen	0.0440
+P0999	sergel	Pregat	Pregan	0.0003
+P1000	celebrex	Calboral Dx	Calboral Dx	0.9999
+P1001	Fusid	Fuisid	Fusid	0.0145
+P1002	Vildamet	vildamef	vildamef	0.9169
+P1003	Emazid	Emazid	Emazid	0.9992
+P1004	Dexter	Dexter	Dexter	0.9999
+P1005	algin	Bucit	Barbit	0.0103
+P1006	gaviflux	Gantle	Gantle	1.0000
+P1007	uliv	uliv	uliv	0.9997
+P1008	prolix	Protio	Protio	0.9997
+P1009	Zymet	Zymef	Zymef	0.9993
+P1010	Dexter	Dexter	Dexter	0.9999
+P1011	Denixil	Deixil	Deixil	0.7172
+P1012	gaviflux	Gavitfax	Gavitfep	0.0064
+P1013	Bislol 5	Biscor 5	Biscor 5	0.9970
+P1014	M-lucas	m-lucas	m-lucas	0.9999
+P1015	ginoba	Ginoba	Ginoba	1.0000
+P1016	moxilin	moxilin	moxilin	0.9998
+P1017	vergon	vergon	vergon	0.9934
+P1018	Denixil	Devixil	Devixil	0.9735
+P1019	m-lucas	Alodic	Alodic	0.9998
+P1020	viglimet	vigfimef	vigfimef	0.9466
+P1021	Emlidus	Emlidus	Emlidus	1.0000
+P1022	nutrifil	Nufrifil	Nufrifil	1.0000
+P1023	Dexter	Dexter	Dexter	1.0000
+P1024	Escolex	Eslilex	Eslilex	0.6298
+P1025	Revocit	Revocit	Revocit	1.0000
+P1026	Coralcal	conalcal	coral cal	0.0616
+P1027	maxpro	Maxpro	Maxpro	0.8158
+P1028	Neuroxen	Neuroaen	Neuroxen	0.0232
+P1029	drise	Drise	Drise	0.9998
+P1030	m-lucas	m-lucas	m-lucas	0.9997
+P1031	doxoven	Doxoven	Doxoven	0.9999
+P1032	don A	Don A	Don A	0.9994
+P1033	Xinc	Xinc	Xinc	0.5909
+P1034	Xyril	xyril	xyril	0.9976
+P1035	Dexter	Dexter	Dexter	1.0000
+P1036	Revocit	Revocit	Revocit	1.0000
+P1037	ostocal	ostocal	ostocal	0.9978
+P1038	maxpro	MaexPro	Mexpro	0.3458
+P1039	Algin	Algn	Algin	0.4248
+P1040	uliv	ucliv	uliv	0.4248
+P1041	prolix	Problet	Probet	0.6707
+P1042	Zymet	Zymef	Zymef	0.9994
+P1043	Dexter	Dexter	Dexter	0.9999
+P1044	Denixil	Devixil	Devixil	0.7800
+P1045	gaviflux	Gavitfax	Gavitfax	0.9999
+P1046	nameton	Namefon	Namefon	0.9876
+P1047	don A	Ralitlex	Rasiflex	0.0727
+P1048	neuroxen	Neuraxen	Neuroxen	0.3019
+P1049	doxoven	Kalcal	Kalcal	0.9999
+P1050	Bislol	Biscor	Biscor	0.9609
+P1051	Dexter	Dexter	Dexter	1.0000
+P1052	Escilex	Eslilex	Eslilex	0.9995
+P1053	Denixil	Devixil	Devixil	0.9604
+P1054	Folita 5	Folita 5	Folita 5	1.0000
+P1055	Barbit	Barlort	Barlort	1.0000
+P1056	Pregmos	pregmo	pregmo	1.0000
+P1057	progest	prosest	prosesf	0.0040
+P1058	algin	Algin	Algin	0.9933
+P1059	nexum	Monlare	Monlare	0.9998
+P1060	algin	Algin	Algin	0.9997
+P1061	Asynta	Asynta	Asynta	0.9997
+P1062	napro	Nafro	Napro	0.1232
+P1063	neuroxen	Neuroxew	Neuroxen	0.1361
+P1064	mig	mig	mig	0.9862
+P1065	arth	Arh	Arth	0.0667
+P1066	Denixil	Devixil	Devixil	0.9417
+P1067	zithrox	Zithrox	Zithrox	0.9996
+P1068	m-lucas	m-lucas	m-lucas	0.9998
+P1069	Cortan	Cortan	Cortan	0.9992
+P1070	Fenadin	fenasw	fenasw	1.0000
+P1071	combicid	Comficid	Comficid	0.9747
+P1072	nexum	Nexl	Nexe	0.2678
+P1073	Fusid	Fusid	Fusid	0.9891
+P1074	neuroxen	Neuroxen	Neuroxen	0.9987
+P1075	Calboral	Calboral	Calboral	0.9983
+P1076	mig	mig	mig	0.9864
+P1077	methomol	melhomof	melhomof	1.0000
+P1078	Neugalin	Neupalin	Neupalin	0.9998
+P1079	Dexter	Dexter	Dexter	0.9998
+P1080	Flexi	Flexi	Flexi	0.9948
+P1081	m-lucas	Relenten	Relenten	0.7254
+P1082	arth	Arth	Arth	0.9991
+P1083	neuroxen	Neuroxen	Neuroxen	0.9981
+P1084	nabumet	Natumef	Natumef	0.9990
+P1085	Dexter	Dexter	Dexter	1.0000
+P1086	Denixil	Devixil	Devixil	0.9958
+P1087	Dexter	Omsote	Omsote	1.0000
+P1088	folive	Folive	Folive	1.0000
+P1089	nystat	Nystat	Nystat	0.9960
+P1090	Zymef	Zymef Pro	Zymef Pro	0.9956
+P1091	Dexter	Dexter	Dexter	0.9999
+P1092	Escilex	Esllex	Eslilex	0.0441
+P1093	Asynta	Asymta	Asynta	0.1035
+P1094	Beklo	Bec1o	eclo	0.0695
+P1095	neuroxen	Neuroxen	Neuroxen	0.9996
+P1096	Napa	lalloml Dx	Kallonl Dx	0.1134
+P1097	Zimax	Relenten	Relenten	0.9587
+P1098	Dexter	Dexterr	Dexter	0.0736
+P1099	Denixil	Devixil	Devixil	0.9892
+P1100	mig	mig	mig	0.9869
+P1101	Folzin	cap. Folzin	cap. Folzin	0.9970
+P1102	Calboral	Calboral	Calboral	0.9987
+P1103	Nexe Mups	Nexum Mups	Nexum Mups	0.9951
+P1104	Neuro B	Neuro-B	Neuro-B	1.0000
+P1105	Napa	Napa	Napa	0.9950
+P1106	Zimax	Zimaxo	Zimax	0.1028
+P1107	Montelon	Montenelog	Montenelog	1.0000
+P1108	Revital	Revatol	Revatol	1.0000
+P1109	gestrenol	Geotrenol	Geotrenol	0.9930
+P1110	maxrin	Maxrin 0.4	Maxrin 0.4	1.0000
+P1111	Bislol 5	Biscor 5	Biscor 5	0.9996
+P1112	neurolin	Neurolin 50	Neurolin 10	0.0225
+P1113	neuroxen	Neuroxen	Neuroxen	0.9990
+P1114	Denixil	Devixil 0.5	Devixil 0.5	1.0000
+P1115	Lubilax	lutilax 24	Lutilax 24	0.1986
