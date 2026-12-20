@@ -1,0 +1,153 @@
+{
+  "images": 446,
+  "unseen": 93,
+  "lexicon_names": 15101,
+  "lexicon_casefolded_keys": 15806,
+  "label_coverage_casefold": 0.8497757847533632,
+  "variants": {
+    "greedy": {
+      "cer": 0.11776251226692837,
+      "word_acc": 0.6031390134529148,
+      "word_acc_casefold": 0.7017937219730942,
+      "unseen_word_acc": 0.1935483870967742,
+      "wrong_real_drug": 0.11434977578475336
+    },
+    "lexicon": {
+      "cer": 0.12365063788027478,
+      "word_acc": 0.6636771300448431,
+      "word_acc_casefold": 0.7645739910313901,
+      "unseen_word_acc": 0.16129032258064516,
+      "wrong_real_drug": 0.23542600896860988
+    },
+    "hybrid delta=0.0": {
+      "cer": 0.11678115799803729,
+      "word_acc": 0.6076233183856502,
+      "word_acc_casefold": 0.7062780269058296,
+      "unseen_word_acc": 0.1935483870967742,
+      "wrong_real_drug": 0.11883408071748879
+    },
+    "hybrid delta=1.0": {
+      "cer": 0.11350997710173373,
+      "word_acc": 0.6210762331838565,
+      "word_acc_casefold": 0.7242152466367713,
+      "unseen_word_acc": 0.22580645161290322,
+      "wrong_real_drug": 0.12331838565022421
+    },
+    "hybrid delta=2.0": {
+      "cer": 0.11122015047432122,
+      "word_acc": 0.6322869955156951,
+      "word_acc_casefold": 0.7376681614349776,
+      "unseen_word_acc": 0.22580645161290322,
+      "wrong_real_drug": 0.13004484304932734
+    },
+    "hybrid delta=4.0": {
+      "cer": 0.10860320575727837,
+      "word_acc": 0.6502242152466368,
+      "word_acc_casefold": 0.7533632286995515,
+      "unseen_word_acc": 0.23655913978494625,
+      "wrong_real_drug": 0.14798206278026907
+    },
+    "hybrid delta=8.0": {
+      "cer": 0.10533202486097482,
+      "word_acc": 0.672645739910314,
+      "word_acc_casefold": 0.7757847533632287,
+      "unseen_word_acc": 0.21505376344086022,
+      "wrong_real_drug": 0.1726457399103139
+    },
+    "hybrid delta=16.0": {
+      "cer": 0.11252862283284265,
+      "word_acc": 0.6704035874439462,
+      "word_acc_casefold": 0.773542600896861,
+      "unseen_word_acc": 0.1935483870967742,
+      "wrong_real_drug": 0.21076233183856502
+    },
+    "hybrid delta=inf": {
+      "cer": 0.12365063788027478,
+      "word_acc": 0.6636771300448431,
+      "word_acc_casefold": 0.7645739910313901,
+      "unseen_word_acc": 0.16129032258064516,
+      "wrong_real_drug": 0.23542600896860988
+    }
+  },
+  "chosen": "hybrid delta=8.0",
+  "chosen_minus_greedy_word_acc": {
+    "diff": 0.06950672645739919,
+    "ci95": [
+      0.04484304932735426,
+      0.09641255605381166
+    ],
+    "p": 0.0
+  },
+  "abstention_chosen": {
+    "1.0": {
+      "risk": 0.2242152466367713,
+      "wrong_real_drug_rate_all_images": 0.1726457399103139,
+      "wrong_real_drug_among_accepted": 0.1726457399103139
+    },
+    "0.9": {
+      "risk": 0.19451371571072318,
+      "wrong_real_drug_rate_all_images": 0.12331838565022421,
+      "wrong_real_drug_among_accepted": 0.1371571072319202
+    },
+    "0.8": {
+      "risk": 0.19047619047619047,
+      "wrong_real_drug_rate_all_images": 0.10089686098654709,
+      "wrong_real_drug_among_accepted": 0.12605042016806722
+    },
+    "0.7": {
+      "risk": 0.20192307692307693,
+      "wrong_real_drug_rate_all_images": 0.08968609865470852,
+      "wrong_real_drug_among_accepted": 0.1282051282051282
+    },
+    "aurc": 0.24494973774666093,
+    "oracle_aurc": 0.027510023540361198,
+    "label_free@0.05": {
+      "tau": 0.5136279579537542,
+      "coverage": 0.8430493273542601,
+      "risk": 0.18617021276595744,
+      "wrong_real_drug_among_accepted": 0.125
+    },
+    "label_free@0.1": {
+      "tau": 0.07564353959773827,
+      "coverage": 0.9103139013452914,
+      "risk": 0.19950738916256158,
+      "wrong_real_drug_among_accepted": 0.14285714285714285
+    }
+  },
+  "abstention_greedy": {
+    "1.0": {
+      "risk": 0.2982062780269058,
+      "wrong_real_drug_rate_all_images": 0.11434977578475336,
+      "wrong_real_drug_among_accepted": 0.11434977578475336
+    },
+    "0.9": {
+      "risk": 0.28428927680798005,
+      "wrong_real_drug_rate_all_images": 0.10538116591928251,
+      "wrong_real_drug_among_accepted": 0.1172069825436409
+    },
+    "0.8": {
+      "risk": 0.27170868347338933,
+      "wrong_real_drug_rate_all_images": 0.09641255605381166,
+      "wrong_real_drug_among_accepted": 0.12044817927170869
+    },
+    "0.7": {
+      "risk": 0.266025641025641,
+      "wrong_real_drug_rate_all_images": 0.08071748878923767,
+      "wrong_real_drug_among_accepted": 0.11538461538461539
+    },
+    "aurc": 0.2867755231241169,
+    "oracle_aurc": 0.050024068795297444,
+    "label_free@0.05": {
+      "tau": 0.5481714849505198,
+      "coverage": 0.9618834080717489,
+      "risk": 0.28438228438228436,
+      "wrong_real_drug_among_accepted": 0.11421911421911422
+    },
+    "label_free@0.1": {
+      "tau": 0.16656744058140122,
+      "coverage": 1.0,
+      "risk": 0.2982062780269058,
+      "wrong_real_drug_among_accepted": 0.11434977578475336
+    }
+  }
+}

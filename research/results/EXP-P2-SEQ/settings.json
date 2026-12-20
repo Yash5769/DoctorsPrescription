@@ -1,0 +1,10 @@
+{
+  "chosen": "hybrid delta=8.0",
+  "ensemble": "seq",
+  "topk": 200,
+  "caches": [
+    "runs/EXP-P2-cache/EXP-P1-S1_valA.pt",
+    "runs/EXP-P2-cache/EXP-P1-S2_valA.pt",
+    "runs/EXP-P2-cache/EXP-P1-S3_valA.pt"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "score": "S3_mean_loglik_per_char",
+  "platt": [
+    0.8593607088328622,
+    0.5405065775459929
+  ],
+  "settings": "research/results/EXP-P2-SEQ/settings.json"
+}
