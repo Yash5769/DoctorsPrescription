@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LINES = ROOT / "data/processed/rx_b3/rxhandbd_f1.5/lines"
+NORM = False
 SETS = {"P0": [ROOT / f"research/results/EXP-P0/valA_S{s}_f1.5.tsv" for s in (1, 2, 3)],
         "P1": [ROOT / f"runs/EXP-P1-S{s}/predictions_val.tsv" for s in (1, 2, 3)],
         "P1s": [ROOT / f"runs/EXP-P1s-S{s}/predictions_val.tsv" for s in (1, 2, 3)]}
@@ -31,17 +32,22 @@ def lev(a, b):
 
 def read(p):
     rows = [l.split("\t") for l in p.read_text(encoding="utf-8").splitlines()[1:]]
-    return {r[0]: (r[1], r[2] if len(r) > 2 else "") for r in rows}
+    # references normalised as HTR-VT normalises training labels (amendment P-A3); predictions untouched
+    return {r[0]: (" ".join(r[1].split()) if NORM else r[1], r[2] if len(r) > 2 else "") for r in rows}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--normalise-refs", action="store_true")
     a = ap.parse_args()
     out = Path(a.out)
     if out.exists():
         sys.exit(f"{out} exists; not overwriting")
-    train = {(LINES / f"{i}.txt").read_text(encoding="utf-8").strip()
+    global NORM
+    NORM = a.normalise_refs
+    lab = lambda i: (LINES / f"{i}.txt").read_text(encoding="utf-8")  # noqa: E731
+    train = {(" ".join(lab(i).split()) if NORM else lab(i).strip())
              for i in (ROOT / "research/splits/rxhandbd_trainA.txt").read_text().split()}
     data = {k: [read(p) for p in ps] for k, ps in SETS.items()}
     ids = sorted(data["P1"][0])
