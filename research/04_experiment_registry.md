@@ -805,3 +805,12 @@ Amendments, fixed before any CVL output is seen:
 - The 50-line visual check of labels against images is done on a fixed random sample (seed 0) before any model is run.
 - Built by `research/scripts/prepare_cvl.py` (summary in `data/processed/cvl/summary.json`, local only). Calibration set: 1,327 lines, 27 writers, 10,292 words, 55,960 characters. Test set: 8,847 lines, 283 writers, 68,137 words, 376,754 characters. Dropped: German text 216 + 2,244 lines; outside the IAM alphabet 69 + 737; no word labels 12 + 21. Kept lines with skipped (unlabelled punctuation) positions: 520 + 495.
 - 50-line visual check (seed 0, done 2026-12-20 before any model output): 47 of 50 labels match the ink apart from the expected missing punctuation. Three problems: 0390-1-4 is labelled "with" where the writer wrote "without" (the label follows the source text, so some CVL labels describe the printed passage, not the ink); 0255-3-9 labels the hyphenated "Volltransistor-Rechenautomat" as two words with a space; 0027-2-0's line image contains ink from the next line. Labels are used as distributed; this label noise is reported as a limitation of the CVL numbers.
+
+### EXP-P1 / EXP-P1s results (2026-12-20, validation-A only; `research/results/EXP-P1`)
+All six runs finished (20,000 iterations each; EXP-P1-S2 resumed once after an interruption, logged above). Best checkpoints: P1 iterations 8,000/11,500/10,000; P1s 14,000/10,000/11,500.
+- P0 (IAM model, no prescription training): CER 51.83%, word accuracy 2.99%.
+- P1 (fine-tuned from IAM): CER 12.36% (12.64/12.38/12.05), word accuracy 57.62%, case-folded 68.24%, unseen-name word accuracy 16.14%.
+- P1s (same training from random initialisation, lr 1e-3 per P-A2): CER 14.53% (14.92/13.81/14.86), word accuracy 55.83%, unseen-name 9.82%.
+- Paired image bootstrap (seeds pooled): P1 - P0 CER -39.47 points [-41.88, -37.09], p < 0.0001 -> P1 adopted as registered. P1 - P1s CER -2.18 points [-3.23, -1.13], p < 0.0001; word accuracy +1.79 [-0.97, +4.63] (not significant).
+- The unseen-name count here is 95 (labels absent from train-A, exact string match); the 93 quoted on 2026-12-19 was counted case-folded. Both are descriptive; no decision depends on them.
+- Reading: IAM pre-training lowers character error on prescriptions by about 2 points and every P1 seed beats every P1s seed, but whole-word accuracy is not separated at this validation size. Unseen-name accuracy is low for both (16% vs 10%), which is the motivation for lexicon decoding in EXP-P2.
