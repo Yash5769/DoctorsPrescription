@@ -1,0 +1,17 @@
+% figures/fig_trade.tex -- included from main.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.72\columnwidth,xlabel={Wrong real drug, \% of outputs},
+  ylabel={Exact reads, \%},xmin=0,xmax=47,ymin=10,ymax=72,legend pos=south east,legend style={font=\scriptsize},
+  tick label style={font=\scriptsize},label style={font=\footnotesize},grid=major,grid style={gray!20}]
+\addplot[mark=*,mark size=1.4pt,blue!70!black] table[x=wrd,y=exact]{figures/trade_val.dat};
+\addplot[mark=square*,mark size=1.4pt,red!70!black] table[x=wrd,y=exact]{figures/trade_testA.dat};
+\addplot[mark=triangle*,mark size=1.8pt,green!45!black] table[x=wrd,y=exact]{figures/trade_dbd.dat};
+\legend{RxHandBD val-A,RxHandBD test-A,Doctor's BD test}
+\end{axis}
+\end{tikzpicture}
+\caption{Exact reads against the wrong-real-drug rate for each decoder: free reading (leftmost point of each curve),
+hybrid lexicon decoding with $\delta=0,1,2,4,8,16$, and forced lexicon decoding (rightmost). Data from the saved
+predictions of each run.}\label{fig:trade}
+\end{figure}

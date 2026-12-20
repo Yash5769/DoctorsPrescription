@@ -1,0 +1,20 @@
+% tables/tab_impl.tex -- included from main.tex
+\begin{table}[t]
+\caption{Stage-2 settings}\label{tab:impl}
+\centering\footnotesize
+\begin{tabular}{ll}
+\toprule
+Item & Value\\
+\midrule
+Initialisation & IAM HTR-VT seeds 1--3 (EMA weights)\\
+Input & grey, ink crop, width $\times1.5$, height 64, width 512\\
+Output units & 81 (79 IAM characters, \%, blank)\\
+Optimiser & SAM + AdamW, weight decay 0.5\\
+Schedule & 20,000 it., batch 32, peak $10^{-4}$, warm-up 1,000, cosine\\
+Regularisation & span mask 0.4, HTR-VT augmentation, EMA\\
+Selection & lowest val-A CER, every 500 iterations\\
+Decoding & sequence-level ensemble, lexicon, $\delta=8$\\
+Confidence & per-character likelihood, Platt on val-A\\
+\bottomrule
+\end{tabular}
+\end{table}

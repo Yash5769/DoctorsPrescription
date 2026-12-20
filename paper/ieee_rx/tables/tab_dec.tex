@@ -1,0 +1,20 @@
+% tables/tab_dec.tex -- included from main.tex
+\begin{table}[t]
+\caption{Decoding on val-A. WRD: outputs that are a different real drug (Eq.~\eqref{eq:wrd})}\label{tab:dec}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Decoder & CER \% & Exact \% & Case-fold. \% & WRD \%\\
+\midrule
+Frame ensemble, greedy & 13.35 & 53.36 & 61.43 & 10.54\\
+Frame ensemble, hybrid $\delta=8$ & 10.86 & 66.82 & 76.91 & 18.83\\
+\midrule
+Sequence ensemble, free reading & 11.78 & 60.31 & 70.18 & 11.43\\
+\quad hybrid $\delta=2$ & 11.12 & 63.23 & 73.77 & 13.00\\
+\quad hybrid $\delta=4$ & 10.86 & 65.02 & 75.34 & 14.80\\
+\quad hybrid $\delta=8$ (adopted) & \textbf{10.53} & \textbf{67.26} & \textbf{77.58} & 17.26\\
+\quad hybrid $\delta=16$ & 11.25 & 67.04 & 77.35 & 21.08\\
+\quad forced lexicon ($\delta=\infty$) & 12.37 & 66.37 & 76.46 & 23.54\\
+\bottomrule
+\end{tabular}
+\end{table}

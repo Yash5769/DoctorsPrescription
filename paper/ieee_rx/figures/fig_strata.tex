@@ -1,0 +1,17 @@
+% figures/fig_strata.tex -- included from main.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,width=\columnwidth,height=0.6\columnwidth,bar width=7pt,ymin=0,ymax=100,
+  symbolic x coords={seen,unseen,all},xtick=data,ylabel={Case-insensitive exact, \%},
+  legend style={font=\scriptsize,at={(0.98,0.98)},anchor=north east},tick label style={font=\scriptsize},
+  label style={font=\footnotesize},nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,
+  /pgf/number format/precision=1},enlarge x limits=0.25]
+\addplot[fill=blue!55] table[x=group,y=valcf]{figures/strata.dat};
+\addplot[fill=red!55] table[x=group,y=testcf]{figures/strata.dat};
+\legend{val-A,test-A}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy of the adopted reader on names seen and unseen in training. Test-A has 52\% unseen names, val-A
+21\%, which accounts for most of the difference in the ``all'' bars (Table~\ref{tab:gap}).}\label{fig:strata}
+\end{figure}

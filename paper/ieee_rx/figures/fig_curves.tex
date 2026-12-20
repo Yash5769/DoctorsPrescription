@@ -1,0 +1,20 @@
+% figures/fig_curves.tex -- included from main.tex
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth,height=0.62\columnwidth,xlabel={Training iteration},ylabel={val-A CER, \%},
+  ymin=10,ymax=40,xmin=0,xmax=20000,legend style={font=\scriptsize},tick label style={font=\scriptsize},
+  label style={font=\footnotesize},grid=major,grid style={gray!20},scaled x ticks=false,
+  xticklabel style={/pgf/number format/1000 sep={,}}]
+\addplot[thick,blue!70!black] table[x=iter,y=p1]{figures/curves_p1.dat};
+\addplot[thick,dashed,red!70!black] table[x=iter,y=p1s]{figures/curves_p1.dat};
+\addplot[thin,blue!40,forget plot] table[x=iter,y=p1max]{figures/curves_p1.dat};
+\addplot[thin,red!40,dashed,forget plot] table[x=iter,y=p1smax]{figures/curves_p1.dat};
+\legend{Fine-tuned from IAM,From scratch}
+\end{axis}
+\end{tikzpicture}
+\caption{Validation CER during training, mean of three seeds (thin lines: worst seed). Values are as logged during
+training, with references before the whitespace correction (about 0.15 points higher), and the curves show every
+validation point, not the best checkpoint of Table~\ref{tab:transfer}. The from-scratch curve starts near 100\% and is
+cut at 40\%.}\label{fig:curves}
+\end{figure}

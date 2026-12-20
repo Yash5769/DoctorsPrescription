@@ -1,0 +1,19 @@
+% tables/tab_gap.tex -- included from main.tex
+\begin{table}[t]
+\caption{Seen and unseen names: val-A reweighted to the test-A mix (adopted decoder; stratified bootstrap CI)}\label{tab:gap}
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & Case-insensitive \% & Exact \% & WRD \%\\
+\midrule
+val-A, seen (353) & 89.8 & 79.3 & 9.9\\
+val-A, unseen (93) & 31.2 & 21.5 & 45.2\\
+val-A, as split & 77.6 & 67.3 & 17.3\\
+val-A, reweighted & 59.1 [54.2, 64.7] & 49.0 [44.3, 54.0] & 28.4 [22.7, 33.5]\\
+\midrule
+test-A, seen (531) & 78.0 & 56.3 & 15.1\\
+test-A, unseen (584) & 44.5 & 24.3 & 43.2\\
+test-A, all & 60.4 & 39.6 & 29.8\\
+\bottomrule
+\end{tabular}
+\end{table}

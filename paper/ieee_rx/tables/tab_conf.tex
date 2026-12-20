@@ -1,0 +1,23 @@
+% tables/tab_conf.tex -- included from main.tex
+\begin{table}[t]
+\caption{Confidence for the adopted decoder on val-A (case-folded errors)}\label{tab:conf}
+\centering\footnotesize
+\begin{tabular}{lc}
+\toprule
+Score & AURC \%\\
+\midrule
+Candidate posterior & 24.49\\
+Margin to best different candidate & 24.23\\
+Seed agreement & 15.52\\
+Per-character likelihood & \textbf{13.27}\\
+Oracle & 2.75\\
+\midrule
+\multicolumn{2}{l}{Per-character likelihood: risk (WRD among accepted) at coverage}\\
+100\% & 22.42 (17.26)\\
+90\% & 19.45 (14.21)\\
+80\% & 15.97 (12.32)\\
+70\% & 13.78 (11.86)\\
+50\% & 13.45 (12.56)\\
+\bottomrule
+\end{tabular}
+\end{table}

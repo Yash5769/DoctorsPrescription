@@ -1,0 +1,20 @@
+% tables/tab_lit.tex -- included from main.tex
+\begin{table}[t]
+\caption{What prescription-reading studies measure}\label{tab:lit}
+\centering\scriptsize
+\begin{tabular}{p{2.3cm}p{2.4cm}p{2.6cm}}
+\toprule
+Study & Data & Safety measure, abstention\\
+\midrule
+Paul et al.~\cite{paul2023weakly} & 9,645 private, doctor-disjoint & Name Jaccard; none\\
+Tabassum et al.~\cite{tabassum2022medwords} & 480 terms, on-line & Accuracy; none\\
+Roy et al.~\cite{roy2026yolotrocr} & BD crops + dictionary & Exact match; none\\
+Deng~\cite{deng2026lexicon} & Clinical lexicon & WER; flags high-risk words\\
+ocr-lasa-safety~\cite{ocrlasa2026} & RxHandBD, Doctor's BD & Wrong-drug rate; none\\
+Rosheta~\cite{mohamed2026rosheta} & 2,000 Egyptian & F1 vs pharmacists; none\\
+RxScribe Bench~\cite{rxscribe2026} & Indian outpatient & Hallucination axis; none\\
+Jayaraman~\cite{jayaraman2026ondevice} & 15 synthetic & Unsafe outputs; rule backstop\\
+This work & RxHandBD (val-A, test-A) & WRD, risk--coverage, calibrated abstention\\
+\bottomrule
+\end{tabular}
+\end{table}

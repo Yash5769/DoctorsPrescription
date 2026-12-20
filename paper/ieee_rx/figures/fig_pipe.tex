@@ -1,0 +1,20 @@
+% figures/fig_pipe.tex -- included from main.tex
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,node distance=4mm,
+  box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,text width=21mm,fill=gray!6},
+  arr/.style={-{Stealth[length=2mm]},semithick}]
+\node[box](iam){IAM lines\\6,482 (train)};
+\node[box,right=of iam](pre){HTR-VT, 3 seeds\\trained on IAM};
+\node[box,right=of pre](ft){Fine-tune each seed\\on 4,017 RxHandBD\\words (+\% unit)};
+\node[box,right=of ft](seq){Sequence-level\\ensemble, Eq.~(\ref{eq:seq})};
+\node[box,right=of seq](lex){Lexicon decoding\\with margin $\delta$,\\Eq.~(\ref{eq:hybrid})};
+\node[box,right=of lex](conf){Per-character\\likelihood + Platt;\\accept or abstain};
+\node[box,below=6mm of ft,text width=24mm](prep){Grey, ink crop,\\width $\times1.5$, height 64};
+\node[box,below=6mm of lex,text width=24mm](list){Drug list (15,101 names)\\+ training labels};
+\foreach \a/\b in {iam/pre,pre/ft,ft/seq,seq/lex,lex/conf} \draw[arr](\a)--(\b);
+\draw[arr](prep)--(ft); \draw[arr](list)--(lex);
+\end{tikzpicture}
+\caption{The prescription reader (schematic, not a result). Every setting in the bottom row and every
+$\delta$, ensemble and confidence choice was fixed on val-A before the single test read.}\label{fig:pipe}
+\end{figure*}

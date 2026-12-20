@@ -90,7 +90,7 @@ CNN--RNN--CTC models~\cite{shi2017crnn,puigcerver2017} reach 4.62\% character er
 compact recipe~\cite{retsinas2024best}. Transformer recognisers either rely on large synthetic pretraining, as TrOCR
 (2.89\%)~\cite{li2021trocr} and DTrOCR (2.38\%)~\cite{fujitake2023dtrocr}, or are adapted to train on the target data
 alone: HTR-VT replaces patch embedding with a ResNet feature extractor and adds sharpness-aware minimisation and span
-masking, reaching 4.7\% on IAM~\cite{li2024htrvt,foret2021sam,he2016resnet}. We use HTR-VT because it needs no external
+masking, reaching 4.7\% on IAM~\cite{li2024htrvt,foret2021sam,he2016resnet}. Self-attention recognisers trained on IAM alone reach 7.62\% CER, and 4.67\% with synthetic data~\cite{kang2022pay}; self-attention encoders have also been paired with CTC on large internal data~\cite{diaz2021rethinking}. Vision transformers~\cite{dosovitskiy2021vit} need such adaptations to train on small handwriting sets: HTR-ConvText adds convolution inside the encoder and reaches 4.0\%~\cite{truc2025convtext}, and detection-based recognition reaches 5.46--5.99\%~\cite{baena2024dtlr}. We use HTR-VT because it needs no external
 pretraining data, so the only source of transfer in our study is the IAM stage, which we can measure.
 
 \subsection{Prescription and medical-word recognition}
@@ -108,10 +108,13 @@ prescriptions~\cite{jayaraman2026ondevice}.
 
 \subsection{Confidence and rejection}
 Rejecting uncertain words was studied for HMM handwriting
-recognisers~\cite{bertolami2006rejection,koerich2004rejection,pitrelli2003confidence}. Selective classification fixes a
+recognisers~\cite{bertolami2006rejection}. Selective classification fixes a
 target risk and rejects inputs to meet it~\cite{geifman2017selective}, and temperature or Platt scaling repairs the
-calibration of neural networks~\cite{guo2017calibration,niculescu2005probabilities}. Scene-text and handwriting
-recognisers are usually overconfident~\cite{slossberg2023calibration,ayllon2024calibration}. In our IAM stage the
+calibration of neural networks~\cite{guo2017calibration}. Scene-text and handwriting
+recognisers are usually overconfident~\cite{slossberg2023calibration,ayllon2024calibration}, and learned word-level
+confidence modules outperform the CTC softmax for speech recognisers~\cite{naowarat2023ctcconf}. For vision-language
+OCR, abstention has been driven by geometric risk control~\cite{gong2026grc} and by probes on internal
+representations~\cite{yao2025probes}. In our IAM stage the
 best confidence score and calibrator differed between two recognisers, and posterior confidence weakened once a
 language model changed the output; both observations motivate measuring confidence again for the adapted reader with
 its own decoder.
@@ -142,25 +145,7 @@ accepted subset, risk that falls as coverage is reduced.
 % =====================================================================================================
 \section{Method}\label{sec:method}
 Fig.~\ref{fig:pipe} shows the reader end to end.
-\begin{figure*}[t]
-\centering
-\begin{tikzpicture}[font=\scriptsize,node distance=4mm,
-  box/.style={draw,rounded corners=2pt,align=center,minimum height=9mm,text width=21mm,fill=gray!6},
-  arr/.style={-{Stealth[length=2mm]},semithick}]
-\node[box](iam){IAM lines\\6,482 (train)};
-\node[box,right=of iam](pre){HTR-VT, 3 seeds\\trained on IAM};
-\node[box,right=of pre](ft){Fine-tune each seed\\on 4,017 RxHandBD\\words (+\% unit)};
-\node[box,right=of ft](seq){Sequence-level\\ensemble, Eq.~(\ref{eq:seq})};
-\node[box,right=of seq](lex){Lexicon decoding\\with margin $\delta$,\\Eq.~(\ref{eq:hybrid})};
-\node[box,right=of lex](conf){Per-character\\likelihood + Platt;\\accept or abstain};
-\node[box,below=6mm of ft,text width=24mm](prep){Grey, ink crop,\\width $\times1.5$, height 64};
-\node[box,below=6mm of lex,text width=24mm](list){Drug list (15,101 names)\\+ training labels};
-\foreach \a/\b in {iam/pre,pre/ft,ft/seq,seq/lex,lex/conf} \draw[arr](\a)--(\b);
-\draw[arr](prep)--(ft); \draw[arr](list)--(lex);
-\end{tikzpicture}
-\caption{The prescription reader (schematic, not a result). Every setting in the bottom row and every
-$\delta$, ensemble and confidence choice was fixed on val-A before the single test read.}\label{fig:pipe}
-\end{figure*}
+\input{figures/fig_pipe}
 
 \subsection{Stage 1: training on IAM}
 HTR-VT~\cite{li2024htrvt} resizes a grey image to height 64 with its aspect ratio kept and pads it to width 512. A
@@ -248,29 +233,11 @@ Each experiment was written into a version-controlled registry with its decision
 is read once with all settings fixed. Two choices were added after a validation result and are reported as such: the
 sequence-level ensemble, after the frame-level ensemble underperformed single seeds, and the comparison of four
 confidence scores, after the registered score ranked errors poorly. Three seeds were trained wherever training is
-involved. Differences are tested with a paired bootstrap over images (10,000 resamples). Training used one RTX~3070
+involved. Differences are tested with a paired bootstrap over images (10,000 resamples)~\cite{efron1993bootstrap}. Training used one RTX~3070
 (8\,GB) in bfloat16; a fine-tuning run of 20,000 iterations took about 2.3 hours. The lexicon search runs on the CPU.
 Table~\ref{tab:impl} lists the settings.
 
-\begin{table}[t]
-\caption{Stage-2 settings}\label{tab:impl}
-\centering\footnotesize
-\begin{tabular}{ll}
-\toprule
-Item & Value\\
-\midrule
-Initialisation & IAM HTR-VT seeds 1--3 (EMA weights)\\
-Input & grey, ink crop, width $\times1.5$, height 64, width 512\\
-Output units & 81 (79 IAM characters, \%, blank)\\
-Optimiser & SAM + AdamW, weight decay 0.5\\
-Schedule & 20,000 it., batch 32, peak $10^{-4}$, warm-up 1,000, cosine\\
-Regularisation & span mask 0.4, HTR-VT augmentation, EMA\\
-Selection & lowest val-A CER, every 500 iterations\\
-Decoding & sequence-level ensemble, lexicon, $\delta=8$\\
-Confidence & per-character likelihood, Platt on val-A\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_impl}
 
 % =====================================================================================================
 \section{Results}\label{sec:results}
@@ -287,39 +254,9 @@ from-scratch seed. Exact-word accuracy was 1.9 points higher, an interval that i
 largest gain is on the 93 names absent from train-A: 17.2\% against 10.0\% read exactly, a subset too small for its own
 test.
 
-\begin{table}[t]
-\caption{IAM stage and fine-tuning on val-A, mean over three seeds (single models, greedy)}\label{tab:transfer}
-\centering\footnotesize
-\begin{tabular}{lcccc}
-\toprule
-Model & CER \% & Exact \% & Exact, case-folded \% & Unseen names \%\\
-\midrule
-IAM model, no fine-tuning & 51.78 & 2.99 & 4.33 & 2.51\\
-From scratch & 14.39 & 56.13 & 65.99 & 10.04\\
-Fine-tuned from IAM & \textbf{12.21} & \textbf{58.00} & \textbf{68.61} & \textbf{17.20}\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_transfer}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=0.62\columnwidth,xlabel={Training iteration},ylabel={val-A CER, \%},
-  ymin=10,ymax=40,xmin=0,xmax=20000,legend style={font=\scriptsize},tick label style={font=\scriptsize},
-  label style={font=\footnotesize},grid=major,grid style={gray!20},scaled x ticks=false,
-  xticklabel style={/pgf/number format/1000 sep={,}}]
-\addplot[thick,blue!70!black] table[x=iter,y=p1]{figures/curves_p1.dat};
-\addplot[thick,dashed,red!70!black] table[x=iter,y=p1s]{figures/curves_p1.dat};
-\addplot[thin,blue!40,forget plot] table[x=iter,y=p1max]{figures/curves_p1.dat};
-\addplot[thin,red!40,dashed,forget plot] table[x=iter,y=p1smax]{figures/curves_p1.dat};
-\legend{Fine-tuned from IAM,From scratch}
-\end{axis}
-\end{tikzpicture}
-\caption{Validation CER during training, mean of three seeds (thin lines: worst seed). Values are as logged during
-training, with references before the whitespace correction (about 0.15 points higher), and the curves show every
-validation point, not the best checkpoint of Table~\ref{tab:transfer}. The from-scratch curve starts near 100\% and is
-cut at 40\%.}\label{fig:curves}
-\end{figure}
+\input{figures/fig_curves}
 
 Adding the 3,120 Doctor's BD training images to fine-tuning (three seeds) gave a mean validation CER of 12.39\%
 against 12.21\%, short of the registered 0.5-point improvement, so the RxHandBD-only seeds were kept.
@@ -331,25 +268,7 @@ the blank win, and characters are deleted (``monas'' became ``onas''; the ensemb
 3,014--3,017 per seed). Averaging sequence likelihoods (Eq.~\eqref{eq:seq}) avoids this and raised exact reads to
 60.3\% (Table~\ref{tab:dec}).
 
-\begin{table}[t]
-\caption{Decoding on val-A. WRD: outputs that are a different real drug (Eq.~\eqref{eq:wrd})}\label{tab:dec}
-\centering\footnotesize
-\begin{tabular}{lcccc}
-\toprule
-Decoder & CER \% & Exact \% & Case-fold. \% & WRD \%\\
-\midrule
-Frame ensemble, greedy & 13.35 & 53.36 & 61.43 & 10.54\\
-Frame ensemble, hybrid $\delta=8$ & 10.86 & 66.82 & 76.91 & 18.83\\
-\midrule
-Sequence ensemble, free reading & 11.78 & 60.31 & 70.18 & 11.43\\
-\quad hybrid $\delta=2$ & 11.12 & 63.23 & 73.77 & 13.00\\
-\quad hybrid $\delta=4$ & 10.86 & 65.02 & 75.34 & 14.80\\
-\quad hybrid $\delta=8$ (adopted) & \textbf{10.53} & \textbf{67.26} & \textbf{77.58} & 17.26\\
-\quad hybrid $\delta=16$ & 11.25 & 67.04 & 77.35 & 21.08\\
-\quad forced lexicon ($\delta=\infty$) & 12.37 & 66.37 & 76.46 & 23.54\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_dec}
 
 Lexicon decoding with $\delta=8$ added 6.95 points of exact reads over the free reading (95\% CI $[+4.48,+9.64]$) and
 lowered CER to 10.53\%. Forcing the lexicon was worse on every measure: lower accuracy, higher CER, and 23.5\% of
@@ -366,28 +285,7 @@ per-character likelihood (Eq.~\eqref{eq:cchar}) ranked best (13.3\%), ahead of s
 scaling on val-A its calibration error was 3.7\% (5.6\% and 8.0\% when fitted on one half of val-A and measured on the
 other).
 
-\begin{table}[t]
-\caption{Confidence for the adopted decoder on val-A (case-folded errors)}\label{tab:conf}
-\centering\footnotesize
-\begin{tabular}{lc}
-\toprule
-Score & AURC \%\\
-\midrule
-Candidate posterior & 24.49\\
-Margin to best different candidate & 24.23\\
-Seed agreement & 15.52\\
-Per-character likelihood & \textbf{13.27}\\
-Oracle & 2.75\\
-\midrule
-\multicolumn{2}{l}{Per-character likelihood: risk (WRD among accepted) at coverage}\\
-100\% & 22.42 (17.26)\\
-90\% & 19.45 (14.21)\\
-80\% & 15.97 (12.32)\\
-70\% & 13.78 (11.86)\\
-50\% & 13.45 (12.56)\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_conf}
 
 Abstention helps up to about 70\% coverage, where error falls from 22.4\% to 13.8\%, and then stops helping. The
 remaining accepted errors are almost all different real drugs (11.9\% of accepted words at 70\% coverage): the model
@@ -400,26 +298,7 @@ label-free threshold, which held near its target on IAM, consequently accepts no
 The fixed configuration was applied once to the 1,115 RxHandBD test images and once to the 780 Doctor's BD test images
 (Table~\ref{tab:test}); no Doctor's BD image was used in training.
 
-\begin{table}[t]
-\caption{Single test read with all settings fixed on val-A}\label{tab:test}
-\centering\footnotesize
-\begin{tabular}{lcccc}
-\toprule
-Decoder & CER \% & Exact \% & Case-fold. \% & WRD \%\\
-\midrule
-\multicolumn{5}{l}{RxHandBD test-A (1,115; 52\% unseen names)}\\
-Single seeds (mean) & 28.09 & 34.08 & 51.42 & --\\
-Sequence ensemble, free & 27.24 & 35.43 & 53.63 & 16.77\\
-Hybrid $\delta=8$ (adopted) & \textbf{26.25} & \textbf{39.55} & \textbf{60.45} & 29.78\\
-Forced lexicon & 27.82 & 36.41 & 56.41 & 43.59\\
-\midrule
-\multicolumn{5}{l}{Doctor's BD test (780; all names in the lexicon)}\\
-Sequence ensemble, free & 29.29 & 17.69 & 26.03 & 2.18\\
-Hybrid $\delta=8$ (adopted) & 20.73 & 47.82 & 65.51 & 23.46\\
-Forced lexicon & 19.27 & 51.67 & 70.38 & 29.62\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_test}
 
 Accuracy on RxHandBD test is far below validation (39.6\% against 67.3\% exact). Val-A was drawn from the official
 training set, where names repeat: 21\% of its images carry a name absent from train-A, against 52\% of test images.
@@ -432,102 +311,15 @@ read worse on test (78.0\% against 89.8\% case-insensitive) and unseen names bet
 validation images), so part of the overall match is these shifts cancelling. RxHandBD has no writer identifiers, so a
 writer shift cannot be tested.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[ybar,width=\columnwidth,height=0.6\columnwidth,bar width=7pt,ymin=0,ymax=100,
-  symbolic x coords={seen,unseen,all},xtick=data,ylabel={Case-insensitive exact, \%},
-  legend style={font=\scriptsize,at={(0.98,0.98)},anchor=north east},tick label style={font=\scriptsize},
-  label style={font=\footnotesize},nodes near coords,nodes near coords style={font=\tiny,/pgf/number format/fixed,
-  /pgf/number format/precision=1},enlarge x limits=0.25]
-\addplot[fill=blue!55] table[x=group,y=valcf]{figures/strata.dat};
-\addplot[fill=red!55] table[x=group,y=testcf]{figures/strata.dat};
-\legend{val-A,test-A}
-\end{axis}
-\end{tikzpicture}
-\caption{Accuracy of the adopted reader on names seen and unseen in training. Test-A has 52\% unseen names, val-A
-21\%, which accounts for most of the difference in the ``all'' bars (Table~\ref{tab:gap}).}\label{fig:strata}
-\end{figure}
+\input{figures/fig_strata}
 
-\begin{table}[t]
-\caption{Seen and unseen names: val-A reweighted to the test-A mix (adopted decoder; stratified bootstrap CI)}\label{tab:gap}
-\centering\footnotesize
-\begin{tabular}{lccc}
-\toprule
- & Case-insensitive \% & Exact \% & WRD \%\\
-\midrule
-val-A, seen (353) & 89.8 & 79.3 & 9.9\\
-val-A, unseen (93) & 31.2 & 21.5 & 45.2\\
-val-A, as split & 77.6 & 67.3 & 17.3\\
-val-A, reweighted & 59.1 [54.2, 64.7] & 49.0 [44.3, 54.0] & 28.4 [22.7, 33.5]\\
-\midrule
-test-A, seen (531) & 78.0 & 56.3 & 15.1\\
-test-A, unseen (584) & 44.5 & 24.3 & 43.2\\
-test-A, all & 60.4 & 39.6 & 29.8\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_gap}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=0.72\columnwidth,xlabel={Wrong real drug, \% of outputs},
-  ylabel={Exact reads, \%},xmin=0,xmax=47,ymin=10,ymax=72,legend pos=south east,legend style={font=\scriptsize},
-  tick label style={font=\scriptsize},label style={font=\footnotesize},grid=major,grid style={gray!20}]
-\addplot[mark=*,mark size=1.4pt,blue!70!black] table[x=wrd,y=exact]{figures/trade_val.dat};
-\addplot[mark=square*,mark size=1.4pt,red!70!black] table[x=wrd,y=exact]{figures/trade_testA.dat};
-\addplot[mark=triangle*,mark size=1.8pt,green!45!black] table[x=wrd,y=exact]{figures/trade_dbd.dat};
-\legend{RxHandBD val-A,RxHandBD test-A,Doctor's BD test}
-\end{axis}
-\end{tikzpicture}
-\caption{Exact reads against the wrong-real-drug rate for each decoder: free reading (leftmost point of each curve),
-hybrid lexicon decoding with $\delta=0,1,2,4,8,16$, and forced lexicon decoding (rightmost). Data from the saved
-predictions of each run.}\label{fig:trade}
-\end{figure}
+\input{figures/fig_trade}
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[width=\columnwidth,height=0.66\columnwidth,xlabel={Coverage (accepted words), \%},
-  ylabel={\% of accepted words},xmin=5,xmax=100,ymin=0,ymax=45,legend columns=2,
-  legend style={font=\tiny,at={(0.02,0.98)},anchor=north west},tick label style={font=\scriptsize},
-  label style={font=\footnotesize},grid=major,grid style={gray!20}]
-\addplot[thick,blue!70!black] table[x=cov,y=risk]{figures/riskcov_val.dat};
-\addplot[thick,red!70!black] table[x=cov,y=risk]{figures/riskcov_testA.dat};
-\addplot[thick,green!45!black] table[x=cov,y=risk]{figures/riskcov_dbd.dat};
-\addplot[dashed,blue!70!black] table[x=cov,y=wrd]{figures/riskcov_val.dat};
-\addplot[dashed,red!70!black] table[x=cov,y=wrd]{figures/riskcov_testA.dat};
-\addplot[dashed,green!45!black] table[x=cov,y=wrd]{figures/riskcov_dbd.dat};
-\legend{Error val-A,Error test-A,Error Doctor's BD,WRD val-A,WRD test-A,WRD Doctor's BD}
-\end{axis}
-\end{tikzpicture}
-\caption{Risk--coverage of the adopted reader: words are accepted in order of calibrated per-character likelihood.
-Solid: case-insensitive error among accepted words; dashed: share of accepted words that are a different real drug.}
-\label{fig:riskcov}
-\end{figure}
+\input{figures/fig_riskcov}
 
-\begin{figure}[t]
-\centering\scriptsize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{cc}
-\includegraphics[height=7mm]{figures/examples/P0694.png} & \includegraphics[height=7mm]{figures/examples/P0731.png}\\
-Dexter $\to$ Dexter & vigorex $\to$ vigorex\\[1mm]
-\multicolumn{2}{c}{(a) correct without the lexicon}\\[1.5mm]
-\includegraphics[height=7mm]{figures/examples/P0155.png} & \includegraphics[height=7mm]{figures/examples/P0599.png}\\
-Follison: Follisou $\to$ Follison & Anfree: Anfnee $\to$ Anfree\\[1mm]
-\multicolumn{2}{c}{(b) corrected by lexicon decoding}\\[1.5mm]
-\includegraphics[height=7mm]{figures/examples/P0900.png} & \includegraphics[height=7mm]{figures/examples/P0846.png}\\
-gascon: Gaoron $\to$ Garcon & demelon: Derolon $\to$ Derolon\\[1mm]
-\multicolumn{2}{c}{(c) a different real drug}\\[1.5mm]
-\includegraphics[height=7mm]{figures/examples/P0458.png} & \includegraphics[height=7mm]{figures/examples/P0930.png}\\
-xyflo: Xyflo $\to$ Xyflo & Fenix-v: Fenix-v $\to$ Fenix-V\\[1mm]
-\multicolumn{2}{c}{(d) wrong only in case}\\
-\end{tabular}
-\caption{RxHandBD test-A images (after ink cropping and width stretching), two drawn at random from each outcome class
-(seed 0). Text: label: free reading $\to$ output. Class sizes among 1,115 images: (a) 374, (b) 67, (c) 332, (d) 233.
-Some counted errors may be label problems: the writer of (d, left) wrote a capital X, and the ink of (c, right) appears
-closer to the output than to its label.}\label{fig:examples}
-\end{figure}
+\input{figures/fig_examples}
 
 Fig.~\ref{fig:trade} plots exact accuracy against the wrong-real-drug rate for every decoder on the three sets.
 Lexicon decoding with the margin added 4.1 exact points on RxHandBD test (95\% CI $[+2.5,+5.7]$) and 30.1 on Doctor's
@@ -551,25 +343,7 @@ leave training unchanged and measure how decoding and abstention move the same q
 lexicon decoding, gained 6.1 points of exact reads and raised WRD by 12.1 points, and on RxHandBD test it gained 1.0
 point and raised WRD by 26.8 points, a cost that accuracy alone does not show.
 
-\begin{table}[t]
-\caption{What prescription-reading studies measure}\label{tab:lit}
-\centering\scriptsize
-\begin{tabular}{p{2.3cm}p{2.4cm}p{2.6cm}}
-\toprule
-Study & Data & Safety measure, abstention\\
-\midrule
-Paul et al.~\cite{paul2023weakly} & 9,645 private, doctor-disjoint & Name Jaccard; none\\
-Tabassum et al.~\cite{tabassum2022medwords} & 480 terms, on-line & Accuracy; none\\
-Roy et al.~\cite{roy2026yolotrocr} & BD crops + dictionary & Exact match; none\\
-Deng~\cite{deng2026lexicon} & Clinical lexicon & WER; flags high-risk words\\
-ocr-lasa-safety~\cite{ocrlasa2026} & RxHandBD, Doctor's BD & Wrong-drug rate; none\\
-Rosheta~\cite{mohamed2026rosheta} & 2,000 Egyptian & F1 vs pharmacists; none\\
-RxScribe Bench~\cite{rxscribe2026} & Indian outpatient & Hallucination axis; none\\
-Jayaraman~\cite{jayaraman2026ondevice} & 15 synthetic & Unsafe outputs; rule backstop\\
-This work & RxHandBD (val-A, test-A) & WRD, risk--coverage, calibrated abstention\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{tables/tab_lit}
 
 \section{Computational cost}\label{sec:cost}
 The recogniser has 53.5\,M parameters. On the IAM stage one seed took 11--16 hours to train and a fine-tuning run 2.3

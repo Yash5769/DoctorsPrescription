@@ -1,0 +1,14 @@
+% tables/tab_transfer.tex -- included from main.tex
+\begin{table}[t]
+\caption{IAM stage and fine-tuning on val-A, mean over three seeds (single models, greedy)}\label{tab:transfer}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Model & CER \% & Exact \% & Exact, case-folded \% & Unseen names \%\\
+\midrule
+IAM model, no fine-tuning & 51.78 & 2.99 & 4.33 & 2.51\\
+From scratch & 14.39 & 56.13 & 65.99 & 10.04\\
+Fine-tuned from IAM & \textbf{12.21} & \textbf{58.00} & \textbf{68.61} & \textbf{17.20}\\
+\bottomrule
+\end{tabular}
+\end{table}

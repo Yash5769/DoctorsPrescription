@@ -1,0 +1,23 @@
+% figures/fig_examples.tex -- included from main.tex
+\begin{figure}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{cc}
+\includegraphics[height=7mm]{figures/examples/P0694.png} & \includegraphics[height=7mm]{figures/examples/P0731.png}\\
+Dexter $\to$ Dexter & vigorex $\to$ vigorex\\[1mm]
+\multicolumn{2}{c}{(a) correct without the lexicon}\\[1.5mm]
+\includegraphics[height=7mm]{figures/examples/P0155.png} & \includegraphics[height=7mm]{figures/examples/P0599.png}\\
+Follison: Follisou $\to$ Follison & Anfree: Anfnee $\to$ Anfree\\[1mm]
+\multicolumn{2}{c}{(b) corrected by lexicon decoding}\\[1.5mm]
+\includegraphics[height=7mm]{figures/examples/P0900.png} & \includegraphics[height=7mm]{figures/examples/P0846.png}\\
+gascon: Gaoron $\to$ Garcon & demelon: Derolon $\to$ Derolon\\[1mm]
+\multicolumn{2}{c}{(c) a different real drug}\\[1.5mm]
+\includegraphics[height=7mm]{figures/examples/P0458.png} & \includegraphics[height=7mm]{figures/examples/P0930.png}\\
+xyflo: Xyflo $\to$ Xyflo & Fenix-v: Fenix-v $\to$ Fenix-V\\[1mm]
+\multicolumn{2}{c}{(d) wrong only in case}\\
+\end{tabular}
+\caption{RxHandBD test-A images (after ink cropping and width stretching), two drawn at random from each outcome class
+(seed 0). Text: label: free reading $\to$ output. Class sizes among 1,115 images: (a) 374, (b) 67, (c) 332, (d) 233.
+Some counted errors may be label problems: the writer of (d, left) wrote a capital X, and the ink of (c, right) appears
+closer to the output than to its label.}\label{fig:examples}
+\end{figure}
