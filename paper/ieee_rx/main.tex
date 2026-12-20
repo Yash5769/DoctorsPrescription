@@ -1,0 +1,416 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+
+\newcommand{\cer}{\mathrm{CER}}
+
+\begin{document}
+
+\title{Reading Handwritten Medicine Names with an IAM-Pretrained Vision Transformer: Sequence-Level Ensembling,
+Lexicon Decoding and the Wrong-Drug Problem}
+
+\author{Yash~Srivastava%
+\thanks{Y. Srivastava, e-mail: yashsri4321@gmail.com.}}
+
+\markboth{Manuscript draft, December 2026}{Srivastava: Reading Handwritten Medicine Names}
+
+\maketitle
+
+\begin{abstract}
+A machine reader of handwritten prescriptions is useful only if it reads medicine names exactly and, when it cannot,
+says so instead of writing another real drug. We adapt HTR-VT, a vision transformer for handwritten text recognition,
+to the RxHandBD word images of Bangladeshi prescriptions in two stages under a protocol registered before each run.
+The recogniser is first trained on IAM English handwriting (4.18\% test character error rate with a three-seed ensemble
+and language model) and then fine-tuned on 4,017 prescription words. On 446 validation words, IAM pre-training lowered
+character error from 14.39\% (same training from random initialisation) to 12.21\% (difference $-2.18$ points, 95\% CI
+$[-3.23,-1.14]$); without fine-tuning the IAM model read 3\% of names exactly. Averaging the three seeds frame by frame
+deleted characters, because independently fine-tuned seeds place their CTC peaks up to a frame apart; averaging each
+seed's sequence likelihood instead raised exact reads from about 58\% for single seeds to 60.3\%. Decoding against a
+national drug list plus the training labels, with a likelihood margin that keeps the free reading when no entry fits,
+raised exact reads to 67.3\% (77.6\% ignoring case) and lowered character error to 10.5\%. The same step raised the
+share of outputs that were a different real drug from 11.4\% to 17.3\%. The best confidence score, the per-character
+sequence likelihood, cut error from 22.4\% to 13.8\% at 70\% coverage, but confidently wrong real-drug names kept the
+error above 13\% at any coverage. Test-set results are pending the single registered test read.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Handwritten text recognition, medical prescriptions, vision transformer, transfer learning, connectionist temporal
+classification, lexicon decoding, ensembling, selective prediction, medication safety.
+\end{IEEEkeywords}
+
+% =====================================================================================================
+\section{Introduction}
+\IEEEPARstart{H}{andwritten} prescriptions remain common in South Asia, and a medicine name that is misread can reach
+the patient as a different drug. Recent benchmarks show how often machine readers do this. On 2,000 Egyptian
+prescriptions, three pharmacists reached 94.3\% medication identification F1 while the best of 20 vision-language
+models reached 35.3\%, and the models' wrong names were real drugs from other therapeutic
+classes~\cite{mohamed2026rosheta}. RxScribe Bench scores a fabricated drug separately from a misread dose because the
+two carry different clinical risk~\cite{rxscribe2026}. A review of 20 prescription-reading studies estimates that raw
+OCR passes on about 59\% of errors that form a valid but wrong word~\cite{karunathilaka2026review}.
+
+Two facts shape the problem for a dedicated recogniser. Public prescription handwriting is scarce: the largest open
+word-level set, RxHandBD, has 5,578 images~\cite{islam2026rxhandbd}, far fewer than the general handwriting corpora on
+which modern recognisers are trained. And the usual fix for a near-miss reading, snapping it to the closest entry of a
+drug dictionary~\cite{roy2026yolotrocr,deng2026lexicon}, turns some unreadable words into confident wrong drugs, which
+Deng notes is the dangerous case~\cite{deng2026lexicon}.
+
+This paper follows a two-stage plan. We first train and evaluate recognisers on the IAM database of English
+handwriting~\cite{marti2002iam}, where writer-independent splits and large training data exist, and choose the HTR-VT
+vision transformer~\cite{li2024htrvt}. We then adapt it to RxHandBD prescription words and ask four questions, each
+answered on validation data under a decision rule fixed before the run: how much the IAM stage helps; how three
+independently fine-tuned seeds are best combined; how much a drug lexicon helps and how many wrong real drugs it
+creates; and whether the model's own confidence can withhold those wrong drugs.
+
+% =====================================================================================================
+\section{Related work}\label{sec:related}
+\subsection{Handwritten text recognition}
+Connectionist temporal classification (CTC) trains a recogniser from unsegmented transcriptions~\cite{graves2006ctc}.
+CNN--RNN--CTC models~\cite{shi2017crnn,puigcerver2017} reach 4.62\% character error rate (CER) on IAM lines in a recent
+compact recipe~\cite{retsinas2024best}. Transformer recognisers either rely on large synthetic pretraining, as TrOCR
+(2.89\%)~\cite{li2021trocr} and DTrOCR (2.38\%)~\cite{fujitake2023dtrocr}, or are adapted to train on the target data
+alone: HTR-VT replaces patch embedding with a ResNet feature extractor and adds sharpness-aware minimisation and span
+masking, reaching 4.7\% on IAM~\cite{li2024htrvt,foret2021sam,he2016resnet}. We use HTR-VT because it needs no external
+pretraining data, so the only source of transfer in our study is the IAM stage, which we can measure.
+
+\subsection{Prescription and medical-word recognition}
+RxHandBD provides 5,578 word crops (1,559 distinct entries) from Bangladeshi prescriptions~\cite{islam2026rxhandbd}, and
+the Doctor's Handwritten Prescription BD set holds word crops of 78 drug names~\cite{rahim2026doctorbd}. On-line
+handwriting of 480 medical terms has been recognised at 93.0\% accuracy~\cite{tabassum2022medwords}. A YOLO and TrOCR
+pipeline with a Bangladesh-specific dictionary raised exact-match accuracy on medicine crops from 73.6\% to
+75.2\%~\cite{roy2026yolotrocr}. Paul et al.\ extracted medicine names from 9,645 private prescriptions with a
+doctor-disjoint split~\cite{paul2023weakly}, and the BCD dataset holds 13,916 lines of Brazilian clinical
+forms~\cite{rocha2026bcd}. Deng's lexicon post-processing lowered WER from 8.5\% to 3.2\% and flags high-risk
+words~\cite{deng2026lexicon}. A code release on look-alike drug names reduces a confusable wrong-drug rate on RxHandBD
+and Doctor's BD through margin-ranking fine-tuning, at a cost in correct reads~\cite{ocrlasa2026}. An on-device reader
+cut unsafe outputs from 45 to 1 with a rule-based backstop on 49 photographs of 15 synthetic
+prescriptions~\cite{jayaraman2026ondevice}.
+
+\subsection{Confidence and rejection}
+Rejecting uncertain words was studied for HMM handwriting
+recognisers~\cite{bertolami2006rejection,koerich2004rejection,pitrelli2003confidence}. Selective classification fixes a
+target risk and rejects inputs to meet it~\cite{geifman2017selective}, and temperature or Platt scaling repairs the
+calibration of neural networks~\cite{guo2017calibration,niculescu2005probabilities}. Scene-text and handwriting
+recognisers are usually overconfident~\cite{slossberg2023calibration,ayllon2024calibration}. In our IAM stage the
+best confidence score and calibrator differed between two recognisers, and posterior confidence weakened once a
+language model changed the output; both observations motivate measuring confidence again for the adapted reader with
+its own decoder.
+
+% =====================================================================================================
+\section{Gap and problem formulation}\label{sec:gap}
+Published prescription readers report average accuracy of a single model; we found none that measures what transfer
+from general handwriting contributes against an equal from-scratch control, none that reports how many outputs are a
+different valid drug before and after lexicon decoding, and none that reports risk against coverage for an abstaining
+reader (Table~\ref{tab:lit}). Our earlier systematic search of 1,682 unique records found no prescription reader that
+reports calibration or risk--coverage.
+
+Let $x$ be a word image and $y\in\mathcal{A}^{*}$ its transcription over the alphabet $\mathcal{A}$ (79 IAM characters
+plus \%). A reader returns a string $\hat{y}(x)$ and a confidence $c(x)\in[0,1]$; for a threshold $\tau$ it accepts $x$
+if $c(x)\ge\tau$. With a lexicon $\mathcal{L}$ of valid drug strings, compared case-insensitively, we track on a test set
+$D$
+\begin{align}
+\mathrm{acc} &= \tfrac{1}{|D|}\textstyle\sum_{x\in D}\mathbf{1}[\hat{y}(x)=y],\label{eq:acc}\\
+\mathrm{WRD} &= \tfrac{1}{|D|}\textstyle\sum_{x\in D}\mathbf{1}\big[\hat{y}(x)\neq_{\mathrm{cf}}y \wedge
+\hat{y}(x)\in_{\mathrm{cf}}\mathcal{L}\big],\label{eq:wrd}\\
+\mathrm{cov}(\tau)&=\tfrac{|A_\tau|}{|D|},\quad
+\mathrm{risk}(\tau)=\tfrac{1}{|A_\tau|}\textstyle\sum_{x\in A_\tau}\mathbf{1}[\hat{y}(x)\neq_{\mathrm{cf}}y],\label{eq:risk}
+\end{align}
+where $A_\tau=\{x:c(x)\ge\tau\}$ and the subscript cf marks case-folded comparison. WRD, the wrong-real-drug rate, counts
+the outputs a pharmacist could dispense as a different medicine. The goal is high accuracy and low WRD, and, for the
+accepted subset, risk that falls as coverage is reduced.
+
+% =====================================================================================================
+\section{Method}\label{sec:method}
+\subsection{Stage 1: training on IAM}
+HTR-VT~\cite{li2024htrvt} resizes a grey image to height 64 with its aspect ratio kept and pads it to width 512. A
+ResNet-18 stem~\cite{he2016resnet} produces $N=128$ column features of dimension $d=768$, four transformer
+encoder blocks with six heads model their context, and a linear layer gives frame posteriors $p_t(k\mid x)$ over the
+alphabet and the CTC blank. Training minimises the CTC loss
+\begin{equation}
+\mathcal{L}_{\mathrm{CTC}}(x,y)=-\log P(y\mid x)=-\log\!\!\sum_{\pi\in\mathcal{B}^{-1}(y)}\prod_{t=1}^{N}p_t(\pi_t\mid x),
+\label{eq:ctc}
+\end{equation}
+where $\mathcal{B}$ removes repeated labels and blanks~\cite{graves2006ctc}, with sharpness-aware
+minimisation~\cite{foret2021sam}, span masking and an exponential moving average of the weights. We trained three seeds
+on the IAM Aachen split (6,482 training lines). With a three-seed ensemble and a character 6-gram language model the
+system reaches 4.18\% CER and 14.58\% WER on the 2,915 test lines of 161 unseen writers; a CNN--BiLSTM--CTC system
+trained under the same protocol reaches 4.53\%. The IAM-stage protocol and results are reported in full
+separately; here the three IAM checkpoints are the starting points.
+
+\subsection{Stage 2: adaptation to prescription words}
+RxHandBD crops are $512\times512$ squares into which wide words were squeezed. We convert to grey, crop to the ink
+bounding box (Otsu threshold, 4-pixel margin) and stretch the width by a factor $f$ before HTR-VT's own resizing; $f$ was
+chosen from $\{1.0,1.5,2.0,3.0\}$ by zero-shot validation CER. The IAM output layer has 80 units; one unit is added
+for \%, which occurs in 9 labels. HTR-VT normalises its output logits with a parameter-free layer norm over all frames
+and classes, so a new unit initialised far from the others rescales every logit; a first pilot initialised at bias
+$-10$ collapsed (validation CER 100\%). The new unit is therefore initialised as the mean of the existing non-blank
+units. Each IAM seed is fine-tuned with the HTR-VT recipe for 20,000 iterations at batch 32 (peak learning rate
+$10^{-4}$, 1,000 warm-up iterations, cosine decay), keeping the checkpoint with the lowest validation CER. The control
+trains the same network from random initialisation with the from-scratch peak rate $10^{-3}$.
+
+\subsection{Combining seeds}
+The usual CTC ensemble averages frame posteriors, $\bar{p}_t=\frac{1}{S}\sum_s p^{(s)}_t$. It assumes that the seeds
+emit each character at the same frame. Our seeds were fine-tuned from different IAM models and do not satisfy this
+(Section~\ref{sec:res-dec}), so we also score whole strings: for a candidate $w$,
+\begin{equation}
+\ell(w\mid x)=\frac{1}{S}\sum_{s=1}^{S}\log P^{(s)}(w\mid x),\label{eq:seq}
+\end{equation}
+with each $P^{(s)}$ computed by Eq.~\eqref{eq:ctc} under seed $s$. This is independent of where each seed places its
+peaks. The free reading $g$ is the seed's greedy output with the highest $\ell$.
+
+\subsection{Lexicon decoding with a margin}
+The lexicon holds the 15,101 brand and generic names of the Bangladesh medicinal products list, each in four case
+forms (as listed, lower, title, upper), and the 4,017 training labels as written. Of the validation labels, 85.0\% are
+lexicon entries when case is ignored. Candidates are the 200 names closest to $g$ in normalised edit distance, and the
+best lexicon entry is $w^{*}=\arg\max_w\ell(w\mid x)$ over their case forms. Forcing $w^{*}$ for every image would
+also force the 15\% of words that are not in the lexicon, such as ``Tab.'' prefixes, combination names and the writers'
+own spellings, onto some drug name. The hybrid rule keeps the free reading unless the lexicon entry is almost as
+likely:
+\begin{equation}
+\hat{y}=\begin{cases}w^{*} & \text{if } \ell(w^{*}\mid x)\ge\ell(g\mid x)-\delta,\\ g & \text{otherwise,}\end{cases}
+\label{eq:hybrid}
+\end{equation}
+with $\delta$ chosen from $\{0,1,2,4,8,16,\infty\}$ on validation; $\delta=\infty$ is forced lexicon decoding and the
+free reading alone is the case without a lexicon.
+
+\subsection{Confidence and abstention}
+Four scores were compared for the output $\hat{y}$: the posterior of $\hat{y}$ among the scored candidates
+(softmax of $\ell$), the share of seeds whose greedy reading equals $\hat{y}$, the per-character likelihood
+\begin{equation}
+c_{\mathrm{char}}(x)=\exp\big(\ell(\hat{y}\mid x)/|\hat{y}|\big),\label{eq:cchar}
+\end{equation}
+and a margin between $\hat{y}$ and the best different candidate. The score with the lowest area under the risk--coverage
+curve (AURC) on validation is calibrated by Platt scaling,
+$c(x)=\sigma\!\big(a\log\frac{c_{\mathrm{char}}}{1-c_{\mathrm{char}}}+b\big)$, fitted on validation. As in the IAM
+stage, a label-free threshold for a target risk $r$ is the lowest $\tau$ with
+$\frac{1}{|A_\tau|}\sum_{x\in A_\tau}(1-c(x))\le r$, which needs no labels from the data it is applied to.
+
+% =====================================================================================================
+\section{Data}\label{sec:data}
+\textbf{RxHandBD}~\cite{islam2026rxhandbd} (v3 raw, CC BY 4.0) has an official training set of 4,463 and test set of
+1,115 word images. We split the training set into train-A (4,017) and val-A (446) at random (seed 20261219), keeping 23
+groups of near-duplicate images (difference hash within 2 bits) on one side. Val-A has 276 distinct labels; 93 images
+carry a label that does not occur in train-A. No writer or doctor identifiers exist, so no writer-independent claim is
+made. Label files can end in spaces (2 in val-A, 28 in train-A); all references are whitespace-normalised before
+scoring, the same normalisation HTR-VT applies to its training targets. Test-A is the official test set; an earlier
+model of ours was evaluated on a resized copy of it before this protocol, so test-A results are reported as
+inspected, not confirmatory.
+
+\textbf{Doctor's BD}~\cite{rahim2026doctorbd} has 3,120/780/780 training, validation and test crops of 78 names; every
+test name occurs in training. \textbf{The Bangladesh medicinal products list} (CC BY 4.0) gives 21,361 products with
+13,625 brand and 1,507 generic names.
+
+% =====================================================================================================
+\section{Experimental protocol and implementation}\label{sec:setup}
+Each experiment was written into a version-controlled registry with its decision rule before it ran; every choice
+(width factor, adoption of fine-tuning, decoder, $\delta$, confidence score, calibrator) was made on val-A, and test-A
+is read once with all settings fixed. Two choices were added after a validation result and are reported as such: the
+sequence-level ensemble, after the frame-level ensemble underperformed single seeds, and the comparison of four
+confidence scores, after the registered score ranked errors poorly. Three seeds were trained wherever training is
+involved. Differences are tested with a paired bootstrap over images (10,000 resamples). Training used one RTX~3070
+(8\,GB) in bfloat16; a fine-tuning run of 20,000 iterations took about 2.3 hours. The lexicon search runs on the CPU.
+Table~\ref{tab:impl} lists the settings.
+
+\begin{table}[t]
+\caption{Stage-2 settings}\label{tab:impl}
+\centering\footnotesize
+\begin{tabular}{ll}
+\toprule
+Item & Value\\
+\midrule
+Initialisation & IAM HTR-VT seeds 1--3 (EMA weights)\\
+Input & grey, ink crop, width $\times1.5$, height 64, width 512\\
+Output units & 81 (79 IAM characters, \%, blank)\\
+Optimiser & SAM + AdamW, weight decay 0.5\\
+Schedule & 20,000 it., batch 32, peak $10^{-4}$, warm-up 1,000, cosine\\
+Regularisation & span mask 0.4, HTR-VT augmentation, EMA\\
+Selection & lowest val-A CER, every 500 iterations\\
+Decoding & sequence-level ensemble, lexicon, $\delta=8$\\
+Confidence & per-character likelihood, Platt on val-A\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================================
+\section{Results}\label{sec:results}
+All numbers in this section are on val-A (446 images).
+
+\subsection{Zero-shot reading and the IAM stage}
+Without prescription training the IAM model read medicine names as near-misses (``Indiver'' as ``gndivel'') and
+reached 51.8\% CER and 3.0\% exact reads at the chosen width factor $f=1.5$, which gave the lowest CER for every
+seed. Table~\ref{tab:transfer} compares fine-tuning from IAM with training from scratch. Fine-tuning from IAM lowered
+CER by 2.18 points (95\% CI $[-3.23,-1.14]$, $p<0.001$) and every fine-tuned seed had lower CER than every
+from-scratch seed. Exact-word accuracy was 1.9 points higher, an interval that includes zero ($[-0.97,+4.71]$). The
+largest gain is on the 93 names absent from train-A: 17.2\% against 10.0\% read exactly, a subset too small for its own
+test.
+
+\begin{table}[t]
+\caption{IAM stage and fine-tuning on val-A, mean over three seeds (single models, greedy)}\label{tab:transfer}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Model & CER \% & Exact \% & Exact, case-folded \% & Unseen names \%\\
+\midrule
+IAM model, no fine-tuning & 51.78 & 2.99 & 4.33 & 2.51\\
+From scratch & 14.39 & 56.13 & 65.99 & 10.04\\
+Fine-tuned from IAM & \textbf{12.21} & \textbf{58.00} & \textbf{68.61} & \textbf{17.20}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% EXP-P1d (adding Doctor's BD training images) is running; its result and adoption decision are added here.
+
+\subsection{Combining seeds and lexicon decoding}\label{sec:res-dec}
+Averaging frame posteriors of the three fine-tuned seeds gave 53.4\% exact reads, below every single seed
+(57.6--58.3\%). The seeds' first non-blank frames differ by a median of one frame; averaging two half-height peaks lets
+the blank win, and characters are deleted (``monas'' became ``onas''; the ensemble emitted 2,943 characters against
+3,014--3,017 per seed). Averaging sequence likelihoods (Eq.~\eqref{eq:seq}) avoids this and raised exact reads to
+60.3\% (Table~\ref{tab:dec}).
+
+\begin{table}[t]
+\caption{Decoding on val-A. WRD: outputs that are a different real drug (Eq.~\eqref{eq:wrd})}\label{tab:dec}
+\centering\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Decoder & CER \% & Exact \% & Case-fold. \% & WRD \%\\
+\midrule
+Frame ensemble, greedy & 13.35 & 53.36 & 61.43 & 10.54\\
+Frame ensemble, hybrid $\delta=8$ & 10.86 & 66.82 & 76.91 & 18.83\\
+\midrule
+Sequence ensemble, free reading & 11.78 & 60.31 & 70.18 & 11.43\\
+\quad hybrid $\delta=2$ & 11.12 & 63.23 & 73.77 & 13.00\\
+\quad hybrid $\delta=4$ & 10.86 & 65.02 & 75.34 & 14.80\\
+\quad hybrid $\delta=8$ (adopted) & \textbf{10.53} & \textbf{67.26} & \textbf{77.58} & 17.26\\
+\quad hybrid $\delta=16$ & 11.25 & 67.04 & 77.35 & 21.08\\
+\quad forced lexicon ($\delta=\infty$) & 12.37 & 66.37 & 76.46 & 23.54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lexicon decoding with $\delta=8$ added 6.95 points of exact reads over the free reading (95\% CI $[+4.48,+9.64]$) and
+lowered CER to 10.53\%. Forcing the lexicon was worse on every measure: lower accuracy, higher CER, and 23.5\% of
+outputs a different real drug. Table~\ref{tab:dec} also shows the cost of the margin rule. As $\delta$ grows, accuracy
+rises to a plateau while WRD keeps rising, from 11.4\% with no lexicon to 17.3\% at the adopted setting. Most of the
+added accuracy and most of the added wrong drugs come from the same step: an image whose free reading is a near-miss is
+moved to the nearest drug name, which is right more often than not, and otherwise is a different medicine.
+
+\subsection{Confidence and abstention}
+Table~\ref{tab:conf} compares the four confidence scores. The candidate posterior, the score registered first, ranked
+errors poorly (AURC 24.5\%); a likely reason, not tested, is that the lexicon search often returns one dominant
+candidate even when it is wrong. The
+per-character likelihood (Eq.~\eqref{eq:cchar}) ranked best (13.3\%), ahead of seed agreement (15.5\%). After Platt
+scaling on val-A its calibration error was 3.7\% (5.6\% and 8.0\% when fitted on one half of val-A and measured on the
+other).
+
+\begin{table}[t]
+\caption{Confidence for the adopted decoder on val-A (case-folded errors)}\label{tab:conf}
+\centering\footnotesize
+\begin{tabular}{lc}
+\toprule
+Score & AURC \%\\
+\midrule
+Candidate posterior & 24.49\\
+Margin to best different candidate & 24.23\\
+Seed agreement & 15.52\\
+Per-character likelihood & \textbf{13.27}\\
+Oracle & 2.75\\
+\midrule
+\multicolumn{2}{l}{Per-character likelihood: risk (WRD among accepted) at coverage}\\
+100\% & 22.42 (17.26)\\
+90\% & 19.45 (14.21)\\
+80\% & 15.97 (12.32)\\
+70\% & 13.78 (11.86)\\
+50\% & 13.45 (12.56)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Abstention helps up to about 70\% coverage, where error falls from 22.4\% to 13.8\%, and then stops helping. The
+remaining accepted errors are almost all different real drugs (11.9\% of accepted words at 70\% coverage): the model
+is confident about them. Our reading, not tested directly, is that the lexicon step moves a near-miss onto a valid
+name that fits the ink well, so its likelihood stays high. The
+label-free threshold, which held near its target on IAM, consequently accepts nothing at a 5\% target and 7\% of words at
+10\%; it reports that the target cannot be met instead of meeting it falsely.
+
+\subsection{Test evaluation}\label{sec:test}
+The test read is pending. It applies the fixed configuration (three fine-tuned seeds, or the Doctor's BD variant if
+EXP-P1d is adopted; sequence-level ensemble; lexicon decoding with $\delta=8$; per-character likelihood with the
+val-A Platt fit) once to the 1,115 test-A images, and then to the 780 Doctor's BD test images, reporting CER, exact
+and case-folded accuracy, accuracy on unseen names, WRD, risk and WRD at 100, 90, 80 and 70\% coverage, and the
+label-free thresholds, with image-bootstrap intervals.
+
+% =====================================================================================================
+\section{Comparison with existing work}\label{sec:compare}
+Table~\ref{tab:lit} summarises what published prescription readers measure. Direct comparison of accuracy is not
+possible: the studies use different data, crop sizes, label sets and splits, and none reports results on our val-A or
+test-A split of RxHandBD. The closest setting is the look-alike drug-name release~\cite{ocrlasa2026}, which also uses
+RxHandBD and Doctor's BD and measures a wrong-drug rate; it changes training to separate confusable names, while we
+leave training unchanged and measure how decoding and abstention move the same quantity. Roy et al.\ report a gain of
+1.6 points from dictionary refinement~\cite{roy2026yolotrocr}; on our data the comparable step, forced lexicon
+decoding, gained 6.1 points of exact reads but raised WRD by 12.1 points, a cost that accuracy alone does not show.
+
+\begin{table}[t]
+\caption{What prescription-reading studies measure}\label{tab:lit}
+\centering\scriptsize
+\begin{tabular}{p{2.3cm}p{2.4cm}p{2.6cm}}
+\toprule
+Study & Data & Safety measure, abstention\\
+\midrule
+Paul et al.~\cite{paul2023weakly} & 9,645 private, doctor-disjoint & Name Jaccard; none\\
+Tabassum et al.~\cite{tabassum2022medwords} & 480 terms, on-line & Accuracy; none\\
+Roy et al.~\cite{roy2026yolotrocr} & BD crops + dictionary & Exact match; none\\
+Deng~\cite{deng2026lexicon} & Clinical lexicon & WER; flags high-risk words\\
+ocr-lasa-safety~\cite{ocrlasa2026} & RxHandBD, Doctor's BD & Wrong-drug rate; none\\
+Rosheta~\cite{mohamed2026rosheta} & 2,000 Egyptian & F1 vs pharmacists; none\\
+RxScribe Bench~\cite{rxscribe2026} & Indian outpatient & Hallucination axis; none\\
+Jayaraman~\cite{jayaraman2026ondevice} & 15 synthetic & Unsafe outputs; rule backstop\\
+This work & RxHandBD (val-A, test-A) & WRD, risk--coverage, calibrated abstention\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Computational cost}\label{sec:cost}
+The recogniser has 53.5\,M parameters. On the IAM stage one seed took 11--16 hours to train and a fine-tuning run 2.3
+hours. Each image needs three forward passes. Scoring a candidate string under one seed costs $O(N|w|)$ with the CTC
+forward recursion, so lexicon decoding costs about $O(3\cdot K\cdot 4\cdot N|w|)$ per image for $K=200$ names in four case
+forms, plus the edit-distance pruning over the 15,101 names. Our implementation runs this search on the CPU; its
+latency has not been measured.
+
+\section{Limitations}\label{sec:limits}
+RxHandBD has no writer or doctor identifiers, so the split is not writer-independent and test-A may share writers with
+training data. Test-A was inspected by an earlier model of ours before this protocol. Val-A has 446 images, so
+differences of one or two points in exact accuracy are not resolved, and the decoder, $\delta$ and confidence score were
+all chosen on it; two of those choices were added after a validation result. Labels follow the writers' spellings and
+sometimes include dosage-form prefixes, which no lexicon covers. The lexicon is national; Indian prescriptions would need
+another list. Only one architecture was adapted. The test read is pending.
+
+\section{Future work}\label{sec:future}
+The wrong-real-drug outputs that survive abstention are the main obstacle. Scores that use the second-best lexicon
+entry's distance in pharmacological terms, training objectives that separate look-alike names~\cite{ocrlasa2026}, and
+a test collected with doctor identifiers are the next steps. A doctor-disjoint test set of Indian prescriptions, collected under
+the same protocol, is planned.
+
+\section{Conclusion}
+On RxHandBD validation data, training a vision-transformer recogniser on general English handwriting before
+prescription words lowered character error by 2.2 points against the same training from scratch. Combining
+independently fine-tuned seeds required scoring whole strings, because their CTC peaks are not aligned. A drug lexicon
+with a likelihood margin raised exact reads from 60.3\% to 67.3\%, and also raised the share of outputs that are a
+different real drug from 11.4\% to 17.3\%. Calibrated abstention removed part of the remaining errors but not the
+confident wrong drugs. Accuracy alone overstates what a lexicon contributes to safety; a prescription reader should
+report both.
+
+\section*{Data and code availability}
+RxHandBD, Doctor's BD and the Bangladesh medicinal products list are public under CC BY 4.0; IAM is licensed for
+non-commercial research and is not redistributed. Code, configurations, split lists, the experiment registry and run
+records are in the project repository (https://github.com/Yash5769/DoctorsPrescription). No patient data were used.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
