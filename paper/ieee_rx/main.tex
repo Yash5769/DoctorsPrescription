@@ -533,7 +533,9 @@ Fig.~\ref{fig:trade} plots exact accuracy against the wrong-real-drug rate for e
 Lexicon decoding with the margin added 4.1 exact points on RxHandBD test (95\% CI $[+2.5,+5.7]$) and 30.1 on Doctor's
 BD, whose every name is in the lexicon; on both sets it also raised WRD, to 29.8\% and 23.5\%. Calibration fitted on
 val-A did not transfer: the expected calibration error of the confidence was 13.6\% on RxHandBD test against 3.7\% on
-val-A. Fig.~\ref{fig:riskcov} shows the risk--coverage curves. Risk fell from 39.6\% at full coverage to 29.4\% at 70\% coverage, with different real drugs making up 22.6\% of
+val-A. Fig.~\ref{fig:riskcov} shows the risk--coverage curves. On RxHandBD test the curve is not monotone: the 10\% of words
+with the highest confidence were wrong 39.3\% of the time, 34.8\% being a different real drug, about the error rate of
+all words. Risk fell from 39.6\% at full coverage to 29.4\% at 70\% coverage, with different real drugs making up 22.6\% of
 accepted words, and seed agreement ranked test errors better than the per-character likelihood chosen on validation
 (AURC 28.8\% against 32.0\%). On Doctor's BD the same confidence lowered WRD among accepted words from 23.5\% to 8.8\%
 at 70\% coverage and 5.6\% at 50\%. The label-free threshold accepted no word at a 5\% target on either set. Fig.~\ref{fig:examples} shows test images from each outcome.
